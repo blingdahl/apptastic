@@ -480,7 +480,7 @@ const spotSvg=()=>{if(!on.spots)return'';let g='',c='';for(const[t,,f,q,r]of SPO
   return(g?`<path d="${g}" fill="#5fa845" fill-opacity=".6" stroke="#2f6b1f" stroke-width="1" pointer-events="none"/>`:'')+(c?`<g fill="#6a3fb5" stroke="#fff" stroke-width="1.2" pointer-events="none">${c}</g>`:'')};
 const sideSvg=()=>{let h='';if(sideOn()){const d=['','','','',''];for(const s of STREETS)if(live2(s))d[s[4]||0]+=dOf(s[3]);
     const path=(x,c,w,o='')=>x?`<path d="${x}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${o?'butt':'round'}" stroke-linejoin="round" pointer-events="none" ${o}/>`:'';
-    h=path(d[4],'#2b7fb8',2)+(d[0]?`<path id="side" d="${d[0]}" fill="none" stroke="#6f6a5e" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`:'')+path(d[1],'#45423b',3)+path(d[2],'#111',2)+path(d[2],'#111',7,'stroke-dasharray="1.6 8"')+path(d[3],'#0a7f8a',3)}
+    h=path(d[4],'#2b7fb8',2)+(d[0]?`<path id="side" d="${d[0]}" fill="none" stroke="#6f6a5e" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`:'')+path(d[1],'#45423b',3.2)+path(d[1],'#fff',1.6)+path(d[2],'#111',2)+path(d[2],'#111',7,'stroke-dasharray="1.6 8"')+path(d[3],'#0a7f8a',3)}
   let hl='';if(sel&&sel.st!==undefined&&STREETS[sel.st]){const q=STREETS[sel.st];for(const s of STREETS)if(live2(s)&&s[0]===q[0]&&(s[4]||0)===(q[4]||0)&&(q[0]||s===q))hl+=dOf(s[3])}
   if(sel&&sel.spot!==undefined&&SPOTS[sel.spot]){const[x,y]=SPOTS[sel.spot][3];hl+=`M${x-11} ${y}a11 11 0 1 0 22 0a11 11 0 1 0 -22 0`}
   return h+spotSvg()+(hl?`<path d="${hl}" fill="none" stroke="#ffd400" stroke-opacity=".85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"/>`:'')};

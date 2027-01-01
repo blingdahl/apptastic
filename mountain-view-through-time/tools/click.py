@@ -174,4 +174,7 @@ views=[["The hospital on the 1961 survey map, among orchards","https://ngmdb.usg
        ["By the 1981 survey, new wings (in purple) had been added","https://ngmdb.usgs.gov/topoview/","U.S. Geological Survey, public domain. A map view, not a photograph","hosp1981"]]
 s=s.replace(old,'ph:['+''.join(json.dumps(v,ensure_ascii=False)+',' for v in views)+'["The hospital entrance in 2020"')
 s=s.replace("PICDIM={","PICDIM={hosp1961:[600,440],hosp1981:[600,440],")
+old="path(d[1],'#45423b',3)"
+assert s.count(old)==1
+s=s.replace(old,"path(d[1],'#45423b',3.2)+path(d[1],'#fff',1.6)")
 open('site/index.html','w').write(s)
