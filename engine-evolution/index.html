@@ -1,0 +1,2032 @@
+<!DOCTYPE html><html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Internal Combustion Engine Evolution: 1860s to Modern</title>
+<meta name="theme-color" content="#0b0f14" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+ <style>
+ :root {
+ --bg-main: #0b0f14;
+ --bg-panel: #111822;
+ --bg-panel-alt: #161f2c;
+ --border: #263447;
+ --border-bright: #3b516e;
+ --text-main: #e6edf5;
+ --text-muted: #8fa3bc;
+ --accent-blue: #38bdf8;
+ --accent-cyan: #22d3ee;
+ --accent-amber: #fbbf24;
+ --accent-orange: #fb923c;
+ --accent-red: #f87171;
+ --accent-green: #4ade80;
+ --accent-purple: #c084fc;
+ --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+ --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+ --radius: 10px;
+ }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: var(--font-sans);
+background-color: var(--bg-main);
+color: var(--text-main);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+overflow-x: hidden;
+}
+
+/* Header & Era Timeline */
+header {
+background: linear-gradient(180deg, #121a26 0%, #0e141d 100%);
+border-bottom: 1px solid var(--border);
+padding: 12px 20px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.header-top {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.brand-badge {
+width: 34px;
+height: 34px;
+border-radius: 8px;
+background: linear-gradient(135deg, #0ea5e9, #2563eb);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-family: var(--font-mono);
+font-size: 14px;
+box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+}
+
+.brand h1 {
+font-size: 1.05rem;
+font-weight: 700;
+letter-spacing: 0.02em;
+}
+
+.brand p {
+font-size: 0.72rem;
+color: var(--text-muted);
+font-family: var(--font-mono);
+}
+
+.era-tabs {
+display: flex;
+gap: 6px;
+overflow-x: auto;
+padding-bottom: 4px;
+scrollbar-width: thin;
+}
+
+.era-btn {
+background: var(--bg-panel-alt);
+border: 1px solid var(--border);
+color: var(--text-muted);
+padding: 8px 14px;
+border-radius: 8px;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+min-width: 150px;
+transition: all 0.2s ease;
+text-align: left;
+}
+
+.era-btn:hover {
+border-color: var(--accent-blue);
+color: var(--text-main);
+}
+
+.era-btn.active {
+background: rgba(56, 189, 248, 0.12);
+border-color: var(--accent-blue);
+color: #fff;
+box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.15);
+}
+
+.era-year {
+font-family: var(--font-mono);
+font-size: 0.7rem;
+font-weight: 700;
+color: var(--accent-cyan);
+}
+
+.era-name {
+font-size: 0.8rem;
+font-weight: 600;
+margin-top: 2px;
+white-space: nowrap;
+}
+
+/* Specs Bar */
+.specs-bar {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 8px;
+padding: 8px 20px;
+background: #0d131b;
+border-bottom: 1px solid var(--border);
+}
+
+.spec-item {
+background: rgba(255, 255, 255, 0.02);
+border: 1px solid rgba(38, 52, 71, 0.7);
+border-radius: 6px;
+padding: 6px 10px;
+}
+
+.spec-label {
+font-size: 0.65rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+color: var(--text-muted);
+font-family: var(--font-mono);
+}
+
+.spec-val {
+font-size: 0.82rem;
+font-weight: 600;
+color: var(--text-main);
+margin-top: 2px;
+}
+
+/* Main Workspace Grid */
+main {
+flex: 1;
+display: grid;
+grid-template-columns: 1fr 350px;
+gap: 12px;
+padding: 12px 20px 20px;
+max-width: 1680px;
+width: 100%;
+margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+main {
+grid-template-columns: 1fr;
+}
+}
+
+/* Diagram Panel */
+.diagram-column {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.canvas-card {
+position: relative;
+background-color: #090d12;
+background-image:
+linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+border: 1px solid var(--border);
+border-radius: var(--radius);
+overflow: hidden;
+min-height: 460px;
+display: flex;
+flex-direction: column;
+}
+
+.canvas-hud-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 10px 14px;
+background: linear-gradient(180deg, rgba(11, 15, 20, 0.92), rgba(11, 15, 20, 0));
+pointer-events: none;
+z-index: 2;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.stroke-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 5px 12px;
+border-radius: 999px;
+background: rgba(17, 24, 34, 0.9);
+border: 1px solid var(--border-bright);
+font-family: var(--font-mono);
+font-size: 0.78rem;
+font-weight: 700;
+pointer-events: auto;
+}
+
+.stroke-dot {
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: var(--accent-cyan);
+box-shadow: 0 0 10px currentColor;
+}
+
+.flow-legend {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+background: rgba(17, 24, 34, 0.85);
+border: 1px solid var(--border);
+padding: 5px 10px;
+border-radius: 999px;
+font-size: 0.7rem;
+color: var(--text-muted);
+pointer-events: auto;
+}
+
+.legend-dot {
+display: inline-block;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+margin-right: 4px;
+}
+
+#engine-svg {
+width: 100%;
+height: 100%;
+min-height: 410px;
+max-height: 540px;
+display: block;
+user-select: none;
+}
+
+.svg-part {
+cursor: pointer;
+transition: opacity 0.25s ease, filter 0.2s ease;
+}
+
+.svg-part:hover {
+filter: brightness(1.22) drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+}
+
+.svg-part.selected {
+filter: brightness(1.28) drop-shadow(0 0 10px rgba(34, 211, 238, 0.95));
+}
+
+.svg-part.part-hidden {
+opacity: 0.08;
+}
+
+/* Live Cycle Description Strip */
+.cycle-strip {
+background: var(--bg-panel);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 10px 14px;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.phase-pills {
+display: flex;
+gap: 6px;
+}
+
+.phase-pill {
+font-family: var(--font-mono);
+font-size: 0.7rem;
+font-weight: 700;
+padding: 4px 10px;
+border-radius: 6px;
+border: 1px solid var(--border);
+color: var(--text-muted);
+background: var(--bg-panel-alt);
+transition: all 0.15s ease;
+}
+
+.phase-pill.active-intake { background: rgba(56, 189, 248, 0.2); border-color: var(--accent-blue); color: var(--accent-blue); }
+.phase-pill.active-compression { background: rgba(251, 191, 36, 0.2); border-color: var(--accent-amber); color: var(--accent-amber); }
+.phase-pill.active-power { background: rgba(251, 146, 60, 0.25); border-color: var(--accent-orange); color: var(--accent-orange); }
+.phase-pill.active-exhaust { background: rgba(248, 113, 113, 0.2); border-color: var(--accent-red); color: var(--accent-red); }
+
+.cycle-desc {
+font-size: 0.82rem;
+color: var(--text-main);
+flex: 1;
+min-width: 240px;
+}
+
+/* Control Deck */
+.controls-card {
+background: var(--bg-panel);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 12px 16px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+align-items: center;
+}
+
+.control-group {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.control-label {
+display: flex;
+justify-content: space-between;
+font-size: 0.72rem;
+font-family: var(--font-mono);
+color: var(--text-muted);
+text-transform: uppercase;
+}
+
+.btn-row {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+button.ctrl-btn {
+background: var(--bg-panel-alt);
+border: 1px solid var(--border-bright);
+color: var(--text-main);
+padding: 6px 12px;
+border-radius: 6px;
+font-size: 0.78rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+
+button.ctrl-btn:hover {
+background: #203045;
+border-color: var(--accent-blue);
+}
+
+button.ctrl-btn.active {
+background: rgba(56, 189, 248, 0.2);
+border-color: var(--accent-blue);
+color: var(--accent-cyan);
+}
+
+input[type="range"] {
+-webkit-appearance: none;
+appearance: none;
+width: 100%;
+height: 6px;
+background: #1f2b3b;
+border-radius: 999px;
+outline: none;
+cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 16px;
+height: 16px;
+border-radius: 50%;
+background: var(--accent-cyan);
+border: 2px solid #0b0f14;
+box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+}
+
+/* Sidebar Inspector */
+.sidebar {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.panel {
+background: var(--bg-panel);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 14px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.panel-title {
+font-size: 0.75rem;
+font-family: var(--font-mono);
+text-transform: uppercase;
+letter-spacing: 0.08em;
+color: var(--accent-cyan);
+border-bottom: 1px solid var(--border);
+padding-bottom: 6px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.inspector-name {
+font-size: 1.05rem;
+font-weight: 700;
+color: #fff;
+}
+
+.inspector-section h4 {
+font-size: 0.72rem;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--text-muted);
+margin-bottom: 3px;
+font-family: var(--font-mono);
+}
+
+.inspector-section p {
+font-size: 0.84rem;
+line-height: 1.48;
+color: #d6e2ef;
+}
+
+.parts-list {
+display: flex;
+flex-direction: column;
+gap: 5px;
+max-height: 290px;
+overflow-y: auto;
+padding-right: 4px;
+}
+
+.part-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 6px 8px;
+border-radius: 6px;
+background: var(--bg-panel-alt);
+border: 1px solid transparent;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+
+.part-row:hover {
+border-color: var(--border-bright);
+}
+
+.part-row.selected {
+border-color: var(--accent-cyan);
+background: rgba(34, 211, 238, 0.1);
+}
+
+.part-row-name {
+font-size: 0.8rem;
+font-weight: 500;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.part-swatch {
+width: 10px;
+height: 10px;
+border-radius: 3px;
+border: 1px solid rgba(255,255,255,0.25);
+}
+
+.eye-btn {
+background: transparent;
+border: 1px solid var(--border);
+color: var(--text-muted);
+font-size: 0.68rem;
+font-family: var(--font-mono);
+padding: 2px 7px;
+border-radius: 4px;
+cursor: pointer;
+}
+
+.eye-btn.hidden {
+color: var(--accent-red);
+border-color: rgba(248, 113, 113, 0.4);
+background: rgba(248, 113, 113, 0.1);
+}
+
+/* Engineering Evolution: Limitations & Solutions Panel */
+.evolution-panel {
+background: var(--bg-panel);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 16px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.evolution-header {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+border-bottom: 1px solid var(--border);
+padding-bottom: 10px;
+}
+
+.evolution-title-group {
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+
+.evolution-kicker {
+font-family: var(--font-mono);
+font-size: 0.68rem;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+color: var(--accent-cyan);
+}
+
+.evolution-heading {
+font-size: 0.98rem;
+font-weight: 700;
+color: #fff;
+}
+
+.evolution-nav {
+display: flex;
+gap: 8px;
+}
+
+.evolution-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 12px;
+}
+
+.evo-col {
+background: var(--bg-panel-alt);
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 12px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.evo-col.solved {
+border-color: rgba(74, 222, 128, 0.35);
+background: linear-gradient(180deg, rgba(74, 222, 128, 0.06) 0%, rgba(22, 31, 44, 0.95) 100%);
+}
+
+.evo-col.limits {
+border-color: rgba(248, 113, 113, 0.35);
+background: linear-gradient(180deg, rgba(248, 113, 113, 0.06) 0%, rgba(22, 31, 44, 0.95) 100%);
+}
+
+.evo-col-title {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+font-family: var(--font-mono);
+font-size: 0.72rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+
+.evo-col.solved .evo-col-title { color: var(--accent-green); }
+.evo-col.limits .evo-col-title { color: var(--accent-red); }
+
+.evo-card {
+background: rgba(11, 15, 20, 0.55);
+border: 1px solid rgba(255, 255, 255, 0.06);
+border-radius: 6px;
+padding: 9px 10px;
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.evo-badge-row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 6px;
+}
+
+.evo-badge {
+font-family: var(--font-mono);
+font-size: 0.62rem;
+font-weight: 700;
+padding: 2px 6px;
+border-radius: 4px;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+}
+
+.badge-solved {
+background: rgba(74, 222, 128, 0.16);
+color: var(--accent-green);
+border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.badge-limit {
+background: rgba(248, 113, 113, 0.16);
+color: var(--accent-red);
+border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.badge-link {
+background: rgba(56, 189, 248, 0.14);
+color: var(--accent-blue);
+border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.evo-card-title {
+font-size: 0.84rem;
+font-weight: 600;
+color: var(--text-main);
+}
+
+.evo-card-desc {
+font-size: 0.78rem;
+line-height: 1.42;
+color: var(--text-muted);
+}
+
+
+@media (max-width: 600px) {.canvas-card {min-height: 0;}#engine-svg {height: auto;min-height: 0;}}
+</style>
+</head>
+<body> <header>
+ <div class="header-top">
+ <div class="brand">
+ <div class="brand-badge">ICE</div>
+ <div>
+ <h1>Internal Combustion Engine Evolution: 1860s to Modern</h1>
+ <p>Interactive CAD Cutaway • Flow Simulation • Exploded Assembly Inspector</p>
+ </div>
+ </div>
+ <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">
+ Crank Angle: <span id="angle-readout" style="color: var(--accent-cyan); font-weight: 700;">0°</span> &nbsp;|&nbsp;
+ RPM Sim: <span id="rpm-readout" style="color: var(--accent-amber); font-weight: 700;">180 RPM</span>
+ </div>
+ </div> <div class="era-tabs" id="era-tabs"></div>
+ </header> <section class="specs-bar" id="specs-bar"></section> <main>
+ <!-- Left Column: SVG Diagram + Live Cycle + Controls -->
+ <div class="diagram-column">
+ <div class="canvas-card">
+ <div class="canvas-hud-top">
+ <div class="stroke-badge" id="stroke-badge">
+ <span class="stroke-dot" id="stroke-dot"></span>
+ <span id="stroke-label">1. INTAKE STROKE</span>
+ </div>
+ <div class="flow-legend">
+ <span><i class="legend-dot" style="background:#38bdf8;"></i>Air / Boost</span>
+ <span><i class="legend-dot" style="background:#fbbf24;"></i>Fuel Mist</span>
+ <span><i class="legend-dot" style="background:#fb923c;"></i>Combustion</span>
+ <span><i class="legend-dot" style="background:#f87171;"></i>Exhaust</span>
+ </div>
+ </div> <svg id="engine-svg" viewBox="0 0 820 480" preserveAspectRatio="xMidYMid meet">
+ <defs>
+ <linearGradient id="metalBlock" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#334155" />
+ <stop offset="100%" stop-color="#1e293b" />
+ </linearGradient>
+ <linearGradient id="metalPiston" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0%" stop-color="#cbd5e1" />
+ <stop offset="50%" stop-color="#94a3b8" />
+ <stop offset="100%" stop-color="#64748b" />
+ </linearGradient>
+ <linearGradient id="metalBrass" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#d97706" />
+ <stop offset="100%" stop-color="#78350f" />
+ </linearGradient>
+ <linearGradient id="metalCopper" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#fb923c" />
+ <stop offset="100%" stop-color="#9a3412" />
+ </linearGradient>
+ <radialGradient id="sparkGlow" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+ <stop offset="40%" stop-color="#fde047" stop-opacity="0.9" />
+ <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+ </radialGradient>
+ <radialGradient id="flywheelGrad" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stop-color="#475569" />
+ <stop offset="70%" stop-color="#334155" />
+ <stop offset="100%" stop-color="#0f172a" />
+ </radialGradient>
+ </defs> <!-- Dashed explosion guide lines layer -->
+<g id="layer-guides" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"></g>
+ <!-- Chamber gas fill --> <rect id="chamber-gas" x="345" y="130" width="130" height="80" rx="4" fill="#38bdf8" opacity="0.15" /> <!-- Static/Explodable Architecture Layer -->
+<g id="layer-back"></g> <!-- Moving Kinematics Layer (Crank, Rod, Piston, Valves, Cams, Turbo wheel) -->
+<g id="layer-moving"></g> <!-- Front/Overlay Architecture Layer (Manifolds, Valve Cover, Spark/Injector) -->
+<g id="layer-front"></g> <!-- Animated Flow Particles Layer -->
+<g id="layer-flow"></g> <!-- Technical Annotations -->
+<g id="layer-labels"></g>
+
+
+ </div> <div class="cycle-strip">
+ <div class="phase-pills">
+ <span class="phase-pill" id="pill-intake">1. INTAKE</span>
+ <span class="phase-pill" id="pill-compression">2. COMPRESSION</span>
+ <span class="phase-pill" id="pill-power">3. POWER</span>
+ <span class="phase-pill" id="pill-exhaust">4. EXHAUST</span>
+ </div>
+ <div class="cycle-desc" id="cycle-desc">
+ Piston moves downward creating a vacuum that draws fresh air/fuel mixture into the cylinder.
+ </div>
+ </div> <div class="controls-card">
+ <div class="control-group">
+ <div class="control-label">
+ <span>Playback Controls</span>
+ <span id="speed-val">1.0x</span>
+ </div>
+ <div class="btn-row">
+ <button class="ctrl-btn active" id="btn-play">Pause</button>
+ <button class="ctrl-btn" id="btn-step">Step Stroke</button>
+ <button class="ctrl-btn active" id="btn-flow">Flow: ON</button>
+ </div>
+ <input type="range" id="speed-slider" min="0.1" max="2.0" step="0.1" value="1.0" />
+ </div> <div class="control-group">
+ <div class="control-label">
+ <span>Explode / Take It Apart</span>
+ <span id="explode-val">0% Assembled</span>
+ </div>
+ <input type="range" id="explode-slider" min="0" max="100" step="1" value="0" />
+ <div class="btn-row">
+ <button class="ctrl-btn" id="btn-assemble">Assemble (0%)</button>
+ <button class="ctrl-btn" id="btn-explode">Explode (100%)</button>
+ <button class="ctrl-btn" id="btn-reset-parts">Show All Parts</button>
+ </div>
+ </div>
+ </div> <!-- Engineering Evolution: Limitations & Solutions Panel --> <section class="evolution-panel" id="evolution-panel">
+ <div class="evolution-header">
+ <div class="evolution-title-group">
+ <span class="evolution-kicker">Engineering Evolution: Limitations &amp; Solutions</span>
+ <h2 class="evolution-heading" id="evo-heading">How This Era Advanced the Engine</h2>
+ </div>
+ <div class="evolution-nav">
+ <button class="ctrl-btn" id="btn-prev-era">&larr; Previous Era</button>
+ <button class="ctrl-btn active" id="btn-next-era">Next Era &rarr;</button>
+ </div>
+ </div>
+ <div class="evolution-grid" id="evo-grid"></div>
+ </section>
+ </div> <!-- Right Column: Part Inspector & Parts Toggle List --> <aside class="sidebar">
+ <div class="panel">
+ <div class="panel-title">
+ <span>Component Inspector</span>
+ <span style="color: var(--text-muted); font-size: 0.65rem;">Click any part</span>
+ </div>
+ <div class="inspector-name" id="insp-name">Piston & Rings</div>
+ <div class="inspector-section">
+ <h4>Primary Purpose</h4>
+ <p id="insp-purpose">Moves up and down inside the cylinder, compressing the air-fuel mixture and transferring the explosive force of combustion to the connecting rod.</p>
+ </div>
+ <div class="inspector-section">
+ <h4>Historical Evolution</h4>
+ <p id="insp-history">Early engines used heavy cast-iron pistons. Modern engines use lightweight forged aluminum alloys with low-friction coatings and precision compression rings.</p>
+ </div>
+ </div> <div class="panel" style="flex: 1;">
+ <div class="panel-title">
+ <span>Engine Components</span>
+ <span id="parts-count" style="color: var(--text-muted);">0 parts</span>
+ </div>
+ <div class="parts-list" id="parts-list"></div>
+ </div>
+ </aside>
+ </main> <script>
+ // =========================================================================
+ // 1. ENGINE ERA DEFINITIONS & HISTORICAL DATA
+ // =========================================================================
+ const ENGINES = {
+ otto1876: {
+ id: "otto1876",
+ year: "1876",
+ shortName: "Otto 4-Stroke",
+ fullName: "1876 Otto Silent Gas Engine",
+ specs: {
+ "Compression Ratio": "2.5 : 1",
+ "Fuel System": "Coal Gas / Air Mixing",
+ "Ignition": "Slide-Valve Open Flame",
+ "Valvetrain": "Slide Valve (Intake/Ign.) + Exhaust",
+ "Milestone": "First practical 4-stroke cycle"
+ },
+ valvetrain: "slide",
+ hasFlywheel: true,
+ hasTurbo: false,
+ hasPushrods: false,
+ hasOverheadCams: false,
+ defaultPart: "slideValve",
+ evolution: {
+ solvedTitle: "Historic Starting Point (Baseline)",
+ solved: [
+ {
+ tag: "BREAKTHROUGH",
+ title: "First Practical 4-Stroke Cycle",
+ desc: "Separated intake, compression, power, and exhaust into four distinct strokes inside a single cylinder—dramatically improving efficiency over non-compressing atmospheric engines."
+ }
+ ],
+ limitsTitle: "Key Limitations of the 1876 Otto",
+ limits: [
+ {
+ tag: "WEIGHT",
+ title: "Massive Stationary Footprint",
+ desc: "Weighed tons and required bolted concrete foundations, making it unusable for mobile vehicles.",
+ solvedBy: "Solved by 1886 Benz → Horizontal Lightweight Layout"
+ },
+ {
+ tag: "IGNITION",
+ title: "Slide-Valve Flame & Low RPM Ceiling",
+ desc: "Open-flame slide valves could be extinguished by high compression and wore quickly, capping RPM very low.",
+ solvedBy: "Solved by 1886 Benz → Trembler-Coil Electric Spark"
+ },
+ {
+ tag: "BREATHING",
+ title: "Atmospheric Intake Limitations",
+ desc: "Relied solely on ambient pressure and fixed coal-gas pipes with crude air-fuel mixing.",
+ solvedBy: "Solved by 1886 Benz → Evaporative Carburetor"
+ },
+ {
+ tag: "OUTPUT",
+ title: "Poor Power-to-Weight Ratio",
+ desc: "Produced minimal horsepower relative to its huge cast-iron bulk.",
+ solvedBy: "Solved by 1886 Benz → Compact Automotive Packaging"
+ }
+ ]
+ },
+ parts: [
+ {
+ id: "flywheel", name: "Heavy External Flywheel", swatch: "#475569", explode: [-175, 25],
+ purpose: "Stores rotational kinetic energy during the power stroke and uses momentum to carry the engine through the exhaust, intake, and compression strokes.",
+ history: "Because single-cylinder 19th-century engines only fired once every 720°, massive cast-iron flywheels were essential to prevent stalling."
+ },
+ {
+ id: "block", name: "Cast-Iron Cylinder Block", swatch: "#334155", explode: [0, 0],
+ purpose: "Forms the rigid structural housing and combustion chamber that withstands internal gas pressure.",
+ history: "Stationary 1876 engines used thick, heavy cast iron bolted to concrete floors."
+ },
+ {
+ id: "piston", name: "Long Cast-Iron Piston", swatch: "#94a3b8", explode: [0, -10],
+ purpose: "Compresses the coal-gas/air mixture and receives expanding combustion force to drive the crankshaft.",
+ history: "Early pistons were long, heavy cylinders with crude sealing rings lubricated by dripping oil."
+ },
+ {
+ id: "conrod", name: "Connecting Rod", swatch: "#64748b", explode: [0, 65],
+ purpose: "Links the reciprocating piston to the rotating crankshaft, converting straight-line motion into torque.",
+ history: "Machined from heavy wrought iron and bolted with brass journal bearings."
+ },
+ {
+ id: "crank", name: "Crankshaft", swatch: "#475569", explode: [0, 120],
+ purpose: "Converts linear piston thrust into smooth rotational output power.",
+ history: "Often exposed to open air on early stationary engines with manual oil cups."
+ },
+ {
+ id: "slideValve", name: "Flame Slide Valve", swatch: "#d97706", explode: [-130, -90],
+ purpose: "A sliding brass plate that alternates between admitting fresh coal gas/air and carrying a small pilot flame to ignite the compressed charge.",
+ history: "Predated reliable electric spark plugs. Quickly abandoned in the 1880s because high compression blew out the flame."
+ },
+ {
+ id: "exhaustValve", name: "Poppet Exhaust Valve", swatch: "#f87171", explode: [130, -75],
+ purpose: "Opens during the exhaust stroke to vent spent combustion gases out of the cylinder.",
+ history: "Driven by a mechanical cam on the side-shaft; one of the few 1876 concepts still used today."
+ }
+ ]
+ },
+
+ benz1886: {
+ id: "benz1886",
+ year: "1886",
+shortName: "Benz Motorwagen",
+fullName: "1886 Benz Patent-Motorwagen",
+specs: {
+"Compression Ratio": "3.0 : 1",
+"Fuel System": "Surface Evaporator Carburetor",
+"Ignition": "Electric Buzz-Coil Spark",
+"Valvetrain": "Atmospheric Intake + Cam Exhaust",
+"Milestone": "First purpose-built automobile engine"
+},
+valvetrain: "benz",
+hasFlywheel: true,
+hasTurbo: false,
+hasPushrods: false,
+hasOverheadCams: false,
+defaultPart: "carb",
+evolution: {
+solvedTitle: "How It Addressed the 1876 Otto",
+solved: [
+{
+tag: "SOLVED WEIGHT",
+title: "Compact Lightweight Horizontal Layout",
+desc: "Re-engineered from a concrete-mounted stationary block into a compact, lightweight engine small enough to power a 265 kg three-wheeled carriage."
+},
+{
+tag: "SOLVED IGNITION",
+title: "Trembler-Coil Electric Spark Ignition",
+desc: "Replaced the fragile open-flame slide valve with a battery-powered buzz-coil spark plug, enabling safer operation and higher compression."
+},
+{
+tag: "SOLVED FUELING",
+title: "Evaporative Surface Carburetor",
+desc: "Eliminated fixed coal-gas pipes by vaporizing portable liquid ligroin fuel directly into incoming air."
+}
+],
+limitsTitle: "Key Limitations of the 1886 Benz",
+limits: [
+{
+tag: "VIBRATION",
+title: "Single-Cylinder Pulsing & Vibration",
+desc: "Firing only once every 720° created harsh torque pulses requiring a massive spoked flywheel.",
+solvedBy: "Solved by 1920s Flathead → 4-Cylinder Continuous Power"
+},
+{
+tag: "POWER",
+title: "Low Output (~0.75 hp)",
+desc: "Modest displacement and atmospheric intake valves struggled to push the vehicle up steep hills.",
+solvedBy: "Solved by 1920s Flathead → Multi-Cylinder Displacement"
+},
+{
+tag: "DURABILITY",
+title: "Exposed Open-Crank Oiling & Cooling Limits",
+desc: "Total-loss drip oiling flung grease openly, and the evaporative water jacket boiled dry over time.",
+solvedBy: "Solved by 1920s Flathead → Enclosed Crankcase & Liquid Cooling"
+},
+{
+tag: "COMPRESSION",
+title: "Low Compression Ratio (~3.0:1)",
+desc: "Crude fuel and weak metallurgy capped thermal efficiency and power extraction.",
+solvedBy: "Solved by 1920s Flathead → Integrated Cast-Iron Block"
+}
+]
+},
+parts: [
+{
+id: "flywheel", name: "Exposed Spoked Flywheel", swatch: "#475569", explode: [-175, 25],
+purpose: "Smooths out single-cylinder power pulses and doubled as the manual hand-crank starter wheel.",
+history: "Mounted horizontally on the original Motorwagen to reduce steering torque—also acting like a giant gyroscope."
+},
+{
+id: "block", name: "Water-Jacketed Block", swatch: "#334155", explode: [0, 0],
+purpose: "Houses the single cylinder and uses an evaporative water jacket (no radiator!) to keep temperatures down.",
+history: "Cooling water simply boiled away into steam and had to be topped off periodically."
+},
+{
+id: "piston", name: "Piston & Drip-Oil Skirt", swatch: "#94a3b8", explode: [0, -10],
+purpose: "Reciprocates inside the cylinder to execute the 4-stroke cycle.",
+history: "Open crankcase allowed oil drips directly onto the cylinder wall and bearings."
+},
+{
+id: "conrod", name: "Connecting Rod", swatch: "#64748b", explode: [0, 65],
+purpose: "Transfers downward power stroke force from the piston pin to the crankshaft journal.",
+history: "Lighter than stationary engines so the entire vehicle weighed only ~265 kg."
+},
+{
+id: "crank", name: "Open Crankshaft", swatch: "#475569", explode: [0, 120],
+purpose: "Outputs rotary power to the belt-and-chain transmission.",
+history: "Had no sealed oil pan; relied on total-loss drip lubricators."
+},
+{
+id: "carb", name: "Surface Carburetor", swatch: "#fbbf24", explode: [-145, -80],
+purpose: "Draws air over warm liquid ligroin (early gasoline) so it evaporates into a combustible vapor.",
+history: "A major leap over fixed coal-gas pipes, allowing self-contained mobile transportation."
+},
+{
+id: "spark", name: "Buzz-Coil Spark Plug", swatch: "#38bdf8", explode: [0, -135],
+purpose: "Creates a continuous high-voltage electric arc to ignite the compressed air-fuel charge.",
+history: "Eliminated the open flame slide-valve, unlocking higher RPM and safer automotive use."
+},
+{
+id: "exhaustValve", name: "Exhaust Valve & Rocker", swatch: "#f87171", explode: [130, -75],
+purpose: "Pushes burned exhaust gas out of the cylinder.",
+history: "Controlled mechanically via a cam gear turning at half crankshaft speed."
+}
+]
+},
+
+flathead1920: {
+id: "flathead1920",
+year: "1920s",
+shortName: "Flathead L-Head",
+fullName: "1920s Flathead (L-Head) Inline-4",
+specs: {
+"Compression Ratio": "4.5 : 1",
+"Fuel System": "Updraft Carburetor",
+"Ignition": "Mechanical Distributor",
+"Valvetrain": "Side-Valve (In-Block L-Head)",
+"Milestone": "Mass-produced reliable automotive engine"
+},
+valvetrain: "flathead",
+hasFlywheel: false,
+hasTurbo: false,
+hasPushrods: false,
+hasOverheadCams: false,
+defaultPart: "head",
+evolution: {
+solvedTitle: "How It Addressed the 1886 Benz",
+solved: [
+{
+tag: "SOLVED VIBRATION",
+title: "Four Cylinders for Smoother Continuous Power",
+desc: "A firing pulse every 180° delivered dramatically smoother acceleration and allowed a much smaller flywheel."
+},
+{
+tag: "SOLVED OILING",
+title: "Enclosed Crankcase & Lubrication",
+desc: "Sealed the crankshaft inside a pan using splash and pressurized oiling to keep bearings clean and protected."
+},
+{
+tag: "SOLVED COOLING",
+title: "Full Liquid Cooling System",
+desc: "Circulated coolant continuously through water jackets and a radiator instead of boiling water away."
+},
+{
+tag: "SOLVED PACKAGING",
+title: "Compact Integrated Block",
+desc: "Unified cylinders, coolant passages, and valve guides into one durable, mass-producible cast-iron block."
+}
+],
+limitsTitle: "Key Limitations of the 1920s Flathead",
+limits: [
+{
+tag: "AIRFLOW",
+title: "Side-Valve L-Head Breathing Restriction",
+desc: "Air and fuel had to make a sharp 90° turn from the side pocket into the cylinder, severely choking airflow and RPM.",
+solvedBy: "Solved by 1960s OHV V8 → Overhead Valves in Head"
+},
+{
+tag: "KNOCK",
+title: "Poor Combustion Chamber Shape",
+desc: "The elongated L-shaped chamber caused uneven flame travel and knocking, capping compression ratios around 4.5:1.",
+solvedBy: "Solved by 1960s OHV V8 → Compact Chambers & Higher Compression"
+},
+{
+tag: "HEAT",
+title: "Overheating & Trapped Exhaust Heat",
+desc: "Exhaust ports ran directly through the engine block, soaking coolant jackets with extreme heat under load.",
+solvedBy: "Solved by 1960s OHV V8 → Head-Mounted Exhaust Ports"
+}
+]
+},
+parts: [
+{
+id: "block", name: "Cast-Iron Block (Side Valves)", swatch: "#334155", explode: [0, 0],
+purpose: "Houses both the cylinders AND the valves side-by-side inside the block casting.",
+history: "Putting valves inside the block kept manufacturing simple and cheap, dominating the 1910s–1930s (e.g., Ford Model T & A)."
+},
+{
+id: "head", name: "Flat Cast-Iron Cylinder Head", swatch: "#475569", explode: [0, -110],
+purpose: "A simple flat lid bolted over the block forming the L-shaped combustion chamber.",
+history: "Because there were no valves in the head, removing it for carbon scraping took very little time."
+},
+{
+id: "piston", name: "Aluminum/Iron Piston", swatch: "#94a3b8", explode: [0, -10],
+purpose: "Draws air-fuel in, compresses it, and captures combustion force.",
+history: "By the late 1920s, multi-cylinder engines had smoother balance and smaller flywheels."
+},
+{
+id: "conrod", name: "Forged Connecting Rod", swatch: "#64748b", explode: [0, 65],
+purpose: "Connects piston to crankshaft.",
+history: "Pressurized oil lubrication began replacing crude splash-only lubrication."
+},
+{
+id: "crank", name: "Counterweighted Crankshaft", swatch: "#475569", explode: [0, 120],
+purpose: "Converts reciprocating thrust to rotation across 4 cylinders.",
+history: "Counterweights dramatically reduced vibration compared to single-cylinder engines."
+},
+{
+id: "intakeValve", name: "Side Intake Valve", swatch: "#38bdf8", explode: [-125, -40],
+purpose: "Slides upward inside the block to admit air-fuel vapor from the updraft carburetor.",
+history: "Air had to make a sharp 90° turn over the cylinder wall, limiting breathing and RPM."
+},
+{
+id: "exhaustValve", name: "Side Exhaust Valve", swatch: "#f87171", explode: [125, -40],
+purpose: "Releases spent combustion gases from the side pocket.",
+history: "Exhaust heat concentrated inside the block, causing flatheads to run hot under heavy load."
+},
+{
+id: "spark", name: "Distributor-Fed Spark Plug", swatch: "#fbbf24", explode: [0, -155],
+purpose: "Receives timed high-voltage pulses from a rotating mechanical distributor cap.",
+history: "Replaced individual buzz coils with a single ignition coil distributed to all cylinders."
+}
+]
+},
+
+ohv1960: {
+id: "ohv1960",
+year: "1960s",
+shortName: "OHV Pushrod V8",
+fullName: "1960s Overhead Valve (OHV) Pushrod V8",
+specs: {
+"Compression Ratio": "9.5 : 1",
+"Fuel System": "4-Barrel Carburetor",
+"Ignition": "Coil & Mechanical Distributor",
+"Valvetrain": "Central Cam + Pushrods + Rockers",
+"Milestone": "Compact high-torque overhead valve breathing"
+},
+valvetrain: "ohv",
+hasFlywheel: false,
+hasTurbo: false,
+hasPushrods: true,
+hasOverheadCams: false,
+defaultPart: "pushrod",
+evolution: {
+solvedTitle: "How It Addressed the 1920s Flathead",
+solved: [
+{
+tag: "SOLVED AIRFLOW",
+title: "Overhead Valves in the Cylinder Head",
+desc: "Placed intake and exhaust valves directly above the piston for straighter ports and dramatically better volumetric efficiency."
+},
+{
+tag: "SOLVED KNOCK",
+title: "Compact Chambers & Higher Compression",
+desc: "A tighter combustion chamber enabled ~9.5:1 compression ratios, unlocking much stronger power and torque per liter."
+},
+{
+tag: "SOLVED PACKAGING",
+title: "V8 Packaging for High Displacement & Torque",
+desc: "One central cam nestled between two cylinder banks kept the V8 compact while delivering effortless low-end torque."
+}
+],
+limitsTitle: "Key Limitations of the 1960s OHV V8",
+limits: [
+{
+tag: "RPM LIMIT",
+title: "Heavy Reciprocating Valvetrain & Valve Float",
+desc: "Long pushrods, lifters, and rocker arms add reciprocating mass that causes valves to lose cam contact at high RPM.",
+solvedBy: "Solved by Modern DOHC → Overhead Cams (No Pushrods)"
+},
+{
+tag: "TIMING",
+title: "Fixed Cam Timing Compromise",
+desc: "A single fixed camshaft forced engineers to trade off smooth low-end torque against high-RPM horsepower.",
+solvedBy: "Solved by Modern DOHC → Variable Valve Timing (VVT)"
+},
+{
+tag: "EFFICIENCY",
+title: "Crude Carburetion & High Emissions",
+desc: "Mechanical carburetors couldn't meter fuel precisely across altitudes and loads, hurting fuel economy and tailpipe emissions.",
+solvedBy: "Solved by Modern GDI → Direct Injection & Turbo Downsizing"
+}
+]
+},
+parts: [
+{
+id: "valveCover", name: "Stamped Steel Valve Cover", swatch: "#2563eb", explode: [0, -165],
+purpose: "Seals oil inside the top of the cylinder head while protecting the rocker arms and valve springs.",
+history: "Often chromed or painted in bright muscle-car colors."
+},
+{
+id: "head", name: "OHV Cylinder Head", swatch: "#475569", explode: [0, -95],
+purpose: "Places valves directly above the piston for much straighter, higher-flow intake and exhaust ports.",
+history: "Allowed a huge jump in compression ratios and horsepower compared to Flathead engines."
+},
+{
+id: "block", name: "V8 Engine Block", swatch: "#334155", explode: [0, 0],
+purpose: "Supports the cylinder bores and houses the single central camshaft.",
+history: "Because the cam sits low in the V-valley, OHV V8s are remarkably compact and lightweight."
+},
+{
+id: "pushrod", name: "Pushrods & Rocker Arms", swatch: "#fbbf24", explode: [135, -80],
+purpose: "Long steel rods that transfer upward motion from the low camshaft up to pivoting rocker arms that push the valves open.",
+history: "Classic American V8 architecture—simple, durable, and low-end torque friendly."
+},
+{
+id: "piston", name: "High-Compression Piston", swatch: "#94a3b8", explode: [0, -10],
+purpose: "Compresses the mixture to nearly 10:1 for explosive power.",
+history: "Short-stroke oversquare designs allowed V8s to rev cleanly."
+},
+{
+id: "conrod", name: "Forged Steel Conrod", swatch: "#64748b", explode: [0, 65],
+purpose: "Handles much higher combustion pressures than earlier engines.",
+history: "Paired with full-pressure bearing oil galleries."
+},
+{
+id: "crank", name: "Cross-Plane Crankshaft", swatch: "#475569", explode: [0, 120],
+purpose: "Produces smooth power pulses every 90° of rotation and the iconic V8 rumble.",
+history: "A hallmark of 1960s performance engineering."
+},
+{
+id: "intakeValve", name: "Overhead Intake Valve", swatch: "#38bdf8", explode: [-120, -95],
+purpose: "Opens directly into the top of the combustion chamber for unrestricted airflow.",
+history: "Fed by a 4-barrel carburetor with secondary barrels for wide-open throttle."
+},
+{
+id: "exhaustValve", name: "Overhead Exhaust Valve", swatch: "#f87171", explode: [120, -95],
+purpose: "Clears spent exhaust gases rapidly after combustion.",
+history: "Direct overhead routing dramatically improved engine cooling."
+},
+{
+id: "spark", name: "Spark Plug (High-Voltage)", swatch: "#c084fc", explode: [-65, -155],
+purpose: "Ignites the compressed fuel/air charge just before Top Dead Center (advance timing).",
+history: "Still triggered by a distributor with vacuum and centrifugal advance."
+}
+]
+},
+
+modern: {
+id: "modern",
+year: "Modern",
+shortName: "Turbo DOHC GDI",
+fullName: "Modern Turbocharged DOHC Direct-Injection I4",
+specs: {
+"Compression Ratio": "10.5 : 1 (+ Boost)",
+"Fuel System": "High-Pressure Direct Injection (GDI)",
+"Ignition": "ECU Coil-on-Plug",
+"Valvetrain": "Dual Overhead Cam (4 Valves/Cyl)",
+"Milestone": "Maximum efficiency, power density & low emissions"
+},
+valvetrain: "dohc",
+hasFlywheel: false,
+hasTurbo: true,
+hasPushrods: false,
+hasOverheadCams: true,
+defaultPart: "turbo",
+evolution: {
+solvedTitle: "How It Addressed the 1960s OHV V8",
+solved: [
+{
+tag: "SOLVED VALVETRAIN",
+title: "DOHC (4 Valves/Cyl) & Variable Valve Timing",
+desc: "Eliminated heavy pushrods and rockers while letting the ECU continuously adjust cam phasing for torque down low and breathing up top."
+},
+{
+tag: "SOLVED DENSITY",
+title: "Turbocharging for High Power Density",
+desc: "Recycled exhaust gas spins a turbine to pack dense, intercooled air into a small 4-cylinder block—matching older V8 power with far less weight."
+},
+{
+tag: "SOLVED EFFICIENCY",
+title: "High-Pressure Direct Injection (GDI)",
+desc: "Sprays atomized fuel directly into the chamber at 2,000+ PSI, cooling the charge to resist knock while slashing fuel consumption and emissions."
+}
+],
+limitsTitle: "Current Limitations of Modern Turbo DOHC GDI",
+limits: [
+{
+tag: "COMPLEXITY",
+title: "Higher Complexity & Maintenance Cost",
+desc: "Dozens of sensors, variable timing actuators, high-pressure pumps, and turbo oil lines make repairs more expensive."
+},
+{
+tag: "THERMAL",
+title: "Turbo Lag & Heat Management",
+desc: "Exhaust-driven boost can briefly lag on sudden throttle input and generates intense under-hood heat requiring dedicated cooling."
+},
+{
+tag: "DEPOSITS",
+title: "Intake Valve Carbon Buildup",
+desc: "Because GDI bypasses the intake port, fuel no longer washes oil vapor off the backs of intake valves unless paired with port injection."
+},
+{
+tag: "TOLERANCES",
+title: "Tighter Manufacturing Tolerances",
+desc: "Requires exact synthetic oil grades and strict maintenance intervals to protect precision bearings and tiny oil passages."
+}
+]
+},
+parts: [
+{
+id: "valveCover", name: "Composite Valve Cover", swatch: "#1d4ed8", explode: [0, -170],
+purpose: "Lightweight acoustic-damping cover sealing the dual overhead camshafts.",
+history: "Houses mounts for individual coil-on-plug ignition packs."
+},
+{
+id: "cams", name: "Dual Overhead Cams (DOHC)", swatch: "#22d3ee", explode: [0, -135],
+purpose: "Two camshafts sitting directly above the valves—one dedicated to intake, one to exhaust—enabling variable valve timing (VVT).",
+history: "Eliminates heavy pushrods and rockers so the engine can rev smoothly and optimize efficiency at any speed."
+},
+{
+id: "head", name: "Aluminum 4-Valve Head", swatch: "#475569", explode: [0, -90],
+purpose: "Houses dual intake/exhaust ports, central spark plug, and direct fuel injector.",
+history: "Die-cast aluminum sheds heat rapidly and cuts overall weight."
+},
+{
+id: "block", name: "Aluminum Block (Closed-Deck)", swatch: "#334155", explode: [0, 0],
+purpose: "Ultra-rigid lightweight housing engineered for high turbocharger boost pressures.",
+history: "Plasma-coated or cast-iron cylinder liners reduce friction."
+},
+{
+id: "turbo", name: "Turbocharger & Intercooler", swatch: "#38bdf8", explode: [170, 5],
+purpose: "Spun by waste exhaust gas to force compressed, cooled fresh air into the intake—dramatically increasing power from a small engine.",
+history: "Allows a tiny 1.5L–2.0L modern engine to outperform a massive 1960s V8 while using half the fuel."
+},
+{
+id: "injector", name: "Direct Fuel Injector (GDI)", swatch: "#fbbf24", explode: [-125, -110],
+purpose: "Sprays ultra-fine atomized fuel directly into the cylinder at over 2,000 PSI, timed to the millisecond by the ECU.",
+history: "Cools the combustion chamber, prevents knocking, and eliminates carburetors entirely."
+},
+{
+id: "spark", name: "Coil-on-Plug Ignition", swatch: "#c084fc", explode: [0, -185],
+purpose: "Individual ECU-controlled ignition coil sitting directly atop the spark plug for precise timing.",
+history: "Eliminated all moving distributor parts and spark plug wires."
+},
+{
+id: "piston", name: "Low-Friction Aluminum Piston", swatch: "#94a3b8", explode: [0, -10],
+purpose: "Shaped with a precision bowl to swirl directly injected fuel and withstand turbo boost.",
+history: "Uses thin low-tension rings to minimize parasitic drag."
+},
+{
+id: "conrod", name: "Powder-Forged Conrod", swatch: "#64748b", explode: [0, 65],
+purpose: "Lightweight high-strength link transferring torque to the crankshaft.",
+history: "Fracture-split caps ensure microscopic alignment accuracy."
+},
+{
+id: "crank", name: "Precision Crankshaft", swatch: "#475569", explode: [0, 120],
+purpose: "Converts piston thrust into rotational output with minimal vibration.",
+history: "Paired with crank position sensors feeding real-time RPM data to the ECU."
+},
+{
+id: "intakeValve", name: "Intake Valve Pair", swatch: "#38bdf8", explode: [-100, -90],
+purpose: "Admits pressurized, intercooled air from the turbocharger.",
+history: "Four valves per cylinder maximize curtain area for breathing."
+},
+{
+id: "exhaustValve", name: "Exhaust Valve Pair", swatch: "#f87171", explode: [100, -90],
+purpose: "Directs hot high-velocity exhaust gas straight into the turbocharger turbine.",
+history: "Sodium-filled stems help dissipate extreme turbo heat."
+}
+]
+}
+};
+
+// =========================================================================
+// 2. APPLICATION STATE
+// =========================================================================
+const state = {
+eraId: "modern",
+angle: 0, // 0 to 720 degrees (full 4-stroke cycle)
+isPlaying: true,
+speed: 1.0,
+showFlow: true,
+explodePct: 0, // 0 to 100
+selectedPart: "turbo",
+hiddenParts: new Set(),
+lastTime: performance.now(),
+particles: []
+};
+
+// Kinematics Constants (SVG coordinates centered at x = 410)
+const CX = 410;
+const CRANK_Y = 340;
+const CRANK_R = 46;
+const ROD_LEN = 128;
+const PISTON_W = 118;
+const PISTON_H = 56;
+const HEAD_Y = 122;
+
+// SVG helper
+const SVG_NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent = null) {
+const node = document.createElementNS(SVG_NS, tag);
+for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+if (parent) parent.appendChild(node);
+return node;
+}
+
+// =========================================================================
+// 3. UI INITIALIZATION
+// =========================================================================
+function buildEraTabs() {
+const container = document.getElementById("era-tabs");
+container.innerHTML = "";
+Object.values(ENGINES).forEach(eng => {
+const btn = document.createElement("button");
+btn.className = "era-btn" + (eng.id === state.eraId ? " active" : "");
+btn.innerHTML = `<span class="era-year">${eng.year}</span><span class="era-name">${eng.shortName}</span>`;
+btn.addEventListener("click", () => selectEra(eng.id));
+container.appendChild(btn);
+});
+}
+
+function renderSpecs() {
+const eng = ENGINES[state.eraId];
+const bar = document.getElementById("specs-bar");
+bar.innerHTML = "";
+Object.entries(eng.specs).forEach(([k, v]) => {
+const div = document.createElement("div");
+div.className = "spec-item";
+div.innerHTML = `<div class="spec-label">${k}</div><div class="spec-val">${v}</div>`;
+bar.appendChild(div);
+});
+}
+
+const ERA_ORDER = Object.keys(ENGINES);
+
+function renderEvolutionPanel() {
+const eng = ENGINES[state.eraId];
+const evo = eng.evolution;
+const idx = ERA_ORDER.indexOf(state.eraId);
+
+document.getElementById("evo-heading").textContent = `${eng.year} ${eng.shortName} — Limitations & Next-Era Solutions`;
+
+const prevBtn = document.getElementById("btn-prev-era");
+const nextBtn = document.getElementById("btn-next-era");
+prevBtn.disabled = idx <= 0;
+prevBtn.style.opacity = idx <= 0 ? "0.4" : "1";
+prevBtn.style.cursor = idx <= 0 ? "not-allowed" : "pointer";
+nextBtn.disabled = idx >= ERA_ORDER.length - 1;
+nextBtn.style.opacity = idx >= ERA_ORDER.length - 1 ? "0.4" : "1";
+nextBtn.style.cursor = idx >= ERA_ORDER.length - 1 ? "not-allowed" : "pointer";
+
+const grid = document.getElementById("evo-grid");
+grid.innerHTML = "";
+
+const solvedCol = document.createElement("div");
+solvedCol.className = "evo-col solved";
+solvedCol.innerHTML = ` <div class="evo-col-title">
+ <span>${evo.solvedTitle}</span>
+ <span>&#10003;</span>
+ </div>
+ ${evo.solved.map(item => `
+ <div class="evo-card">
+ <div class="evo-badge-row">
+ <span class="evo-badge badge-solved">${item.tag}</span>
+ </div>
+ <div class="evo-card-title">${item.title}</div>
+ <div class="evo-card-desc">${item.desc}</div>
+ </div>
+ `).join("")}
+ `;
+
+const limitsCol = document.createElement("div");
+limitsCol.className = "evo-col limits";
+limitsCol.innerHTML = ` <div class="evo-col-title">
+ <span>${evo.limitsTitle}</span>
+ <span>!</span>
+ </div>
+ ${evo.limits.map(item => `
+ <div class="evo-card">
+ <div class="evo-badge-row">
+ <span class="evo-badge badge-limit">${item.tag}</span>
+ ${item.solvedBy ? `<span class="evo-badge badge-link">${item.solvedBy}</span>` : ""}
+ </div>
+ <div class="evo-card-title">${item.title}</div>
+ <div class="evo-card-desc">${item.desc}</div>
+ </div>
+ `).join("")}
+ `;
+
+grid.appendChild(solvedCol);
+grid.appendChild(limitsCol);
+}
+
+function renderPartsList() {
+const eng = ENGINES[state.eraId];
+const list = document.getElementById("parts-list");
+list.innerHTML = "";
+document.getElementById("parts-count").textContent = `${eng.parts.length} parts`;
+
+eng.parts.forEach(p => {
+const row = document.createElement("div");
+row.className = "part-row" + (state.selectedPart === p.id ? " selected" : "");
+const isHidden = state.hiddenParts.has(p.id);
+
+row.innerHTML = ` <div class="part-row-name">
+ <span class="part-swatch" style="background:${p.swatch}"></span>
+ <span>${p.name}</span>
+ </div>
+ <button class="eye-btn ${isHidden ? "hidden" : ""}" data-id="${p.id}">
+ ${isHidden ? "Hidden" : "Hide"}
+ </button>
+ `;
+
+row.addEventListener("click", (e) => {
+if (e.target.classList.contains("eye-btn")) {
+e.stopPropagation();
+if (state.hiddenParts.has(p.id)) state.hiddenParts.delete(p.id);
+else state.hiddenParts.add(p.id);
+renderPartsList();
+return;
+}
+selectPart(p.id);
+});
+
+list.appendChild(row);
+});
+}
+
+function selectPart(partId) {
+const eng = ENGINES[state.eraId];
+
+const part = eng.parts.find(p => p.id === partId) || eng.parts[0];
+
+state.selectedPart = part.id;
+document.getElementById("insp-name").textContent = part.name;
+document.getElementById("insp-purpose").textContent = part.purpose;
+document.getElementById("insp-history").textContent = part.history;
+renderPartsList();
+}
+
+function selectEra(eraId) {
+state.eraId = eraId;
+state.hiddenParts.clear();
+state.particles = [];
+state.selectedPart = ENGINES[eraId].defaultPart;
+buildEraTabs();
+renderSpecs();
+renderEvolutionPanel();
+selectPart(state.selectedPart);
+buildEngineSVG();
+}
+
+// =========================================================================
+// 4. SVG SCENE BUILDER (Rebuilt per Era)
+// =========================================================================
+let svgRefs = {};
+
+function getPartExplode(partId) {
+const eng = ENGINES[state.eraId];
+const p = eng.parts.find(item => item.id === partId);
+if (!p) return [0, 0];
+const f = state.explodePct / 100;
+return [p.explode[0] * f, p.explode[1] * f];
+}
+
+function makePartGroup(parent, partId) {
+const g = el("g", { class: "svg-part", "data-part": partId }, parent);
+g.addEventListener("click", (e) => {
+e.stopPropagation();
+selectPart(partId);
+});
+return g;
+}
+
+function buildEngineSVG() {
+const eng = ENGINES[state.eraId];
+const layerBack = document.getElementById("layer-back");
+const layerMoving = document.getElementById("layer-moving");
+const layerFront = document.getElementById("layer-front");
+const layerLabels = document.getElementById("layer-labels");
+const layerGuides = document.getElementById("layer-guides");
+
+layerBack.innerHTML = "";
+layerMoving.innerHTML = "";
+layerFront.innerHTML = "";
+layerLabels.innerHTML = "";
+layerGuides.innerHTML = "";
+svgRefs = { guides: [] };
+
+// 1. Flywheel (1876 & 1886)
+if (eng.hasFlywheel) {
+const fwG = makePartGroup(layerBack, "flywheel");
+el("circle", { cx: CX - 135, cy: CRANK_Y, r: 92, fill: "url(#flywheelGrad)", stroke: "#64748b", "stroke-width": 8 }, fwG);
+el("circle", { cx: CX - 135, cy: CRANK_Y, r: 72, fill: "none", stroke: "#1e293b", "stroke-width": 6 }, fwG);
+for (let i = 0; i < 6; i++) {
+const a = (i * Math.PI) / 3;
+el("line", {
+x1: CX - 135, y1: CRANK_Y,
+x2: CX - 135 + Math.cos(a) * 78,
+y2: CRANK_Y + Math.sin(a) * 78,
+stroke: "#64748b", "stroke-width": 9, "stroke-linecap": "round"
+}, fwG);
+}
+el("circle", { cx: CX - 135, cy: CRANK_Y, r: 16, fill: "#94a3b8" }, fwG);
+svgRefs.flywheel = fwG;
+svgRefs.guides.push({ id: "flywheel", x: CX - 135, y: CRANK_Y });
+}
+
+// 2. Cylinder Block
+const blockG = makePartGroup(layerBack, "block");
+// Outer walls
+el("path", {
+d: `M ${CX - 95} ${HEAD_Y} L ${CX - 95} ${CRANK_Y + 60} L ${CX + 95} ${CRANK_Y + 60} L ${CX + 95} ${HEAD_Y}
+L ${CX + 63} ${HEAD_Y} L ${CX + 63} ${CRANK_Y - 10} L ${CX - 63} ${CRANK_Y - 10} L ${CX - 63} ${HEAD_Y} Z`,
+fill: "url(#metalBlock)", stroke: "#475569", "stroke-width": 2
+}, blockG);
+// Cooling water jackets hints
+el("rect", { x: CX - 86, y: HEAD_Y + 20, width: 14, height: 120, rx: 4, fill: "#0ea5e9", opacity: "0.2" }, blockG);
+el("rect", { x: CX + 72, y: HEAD_Y + 20, width: 14, height: 120, rx: 4, fill: "#0ea5e9", opacity: "0.2" }, blockG);
+// Crankcase interior dark arch
+el("circle", { cx: CX, cy: CRANK_Y, r: 70, fill: "#0f172a", stroke: "#334155", "stroke-width": 2 }, blockG);
+svgRefs.block = blockG;
+
+// Intake & Exhaust Ports / Manifolds
+if (eng.valvetrain === "flathead") {
+// Side-valve L-Head pockets
+el("path", { d: `M ${CX - 165} ${HEAD_Y + 55} L ${CX - 63} ${HEAD_Y + 55} L ${CX - 63} ${HEAD_Y + 12} L ${CX - 165} ${HEAD_Y + 12} Z`, fill: "#1e293b", stroke: "#38bdf8", "stroke-width": 1.5, opacity: 0.7 }, blockG);
+el("path", { d: `M ${CX + 63} ${HEAD_Y + 55} L ${CX + 165} ${HEAD_Y + 55} L ${CX + 165} ${HEAD_Y + 12} L ${CX + 63} ${HEAD_Y + 12} Z`, fill: "#1e293b", stroke: "#f87171", "stroke-width": 1.5, opacity: 0.7 }, blockG);
+} else {
+// Overhead runners
+el("path", { d: `M ${CX - 220} ${HEAD_Y - 38} Q ${CX - 90} ${HEAD_Y - 38} ${CX - 42} ${HEAD_Y + 4}`, fill: "none", stroke: "#38bdf8", "stroke-width": 24, opacity: 0.25 }, layerBack);
+el("path", { d: `M ${CX + 42} ${HEAD_Y + 4} Q ${CX + 90} ${HEAD_Y - 38} ${CX + 220} ${HEAD_Y - 38}`, fill: "none", stroke: "#f87171", "stroke-width": 24, opacity: 0.25 }, layerBack);
+}
+
+// 3. Cylinder Head (if present)
+if (eng.parts.some(p => p.id === "head")) {
+const headG = makePartGroup(layerFront, "head");
+el("rect", {
+x: CX - 102, y: HEAD_Y - 46, width: 204, height: 46, rx: 6,
+fill: "url(#metalBlock)", stroke: "#64748b", "stroke-width": 2
+}, headG);
+svgRefs.head = headG;
+svgRefs.guides.push({ id: "head", x: CX, y: HEAD_Y - 24 });
+}
+
+// 4. Valve Cover (OHV & DOHC)
+if (eng.parts.some(p => p.id === "valveCover")) {
+const vcG = makePartGroup(layerFront, "valveCover");
+el("path", {
+d: `M ${CX - 96} ${HEAD_Y - 46} L ${CX - 82} ${HEAD_Y - 82} L ${CX + 82} ${HEAD_Y - 82} L ${CX + 96} ${HEAD_Y - 46} Z`,
+fill: eng.id === "modern" ? "#1d4ed8" : "#2563eb", stroke: "#60a5fa", "stroke-width": 2, opacity: 0.85
+}, vcG);
+svgRefs.valveCover = vcG;
+svgRefs.guides.push({ id: "valveCover", x: CX, y: HEAD_Y - 64 });
+}
+
+// 5. Dual Overhead Cams (Modern)
+if (eng.hasOverheadCams) {
+const camG = makePartGroup(layerMoving, "cams");
+const cLeft = el("g", {}, camG);
+el("circle", { cx: CX - 38, cy: HEAD_Y - 62, r: 16, fill: "#0e7490", stroke: "#22d3ee", "stroke-width": 2.5 }, cLeft);
+el("ellipse", { cx: CX - 38, cy: HEAD_Y - 52, rx: 6, ry: 11, fill: "#67e8f9" }, cLeft);
+const cRight = el("g", {}, camG);
+el("circle", { cx: CX + 38, cy: HEAD_Y - 62, r: 16, fill: "#0e7490", stroke: "#22d3ee", "stroke-width": 2.5 }, cRight);
+el("ellipse", { cx: CX + 38, cy: HEAD_Y - 52, rx: 6, ry: 11, fill: "#67e8f9" }, cRight);
+svgRefs.cams = camG;
+svgRefs.camLeft = cLeft;
+svgRefs.camRight = cRight;
+svgRefs.guides.push({ id: "cams", x: CX, y: HEAD_Y - 62 });
+}
+
+// 6. Pushrod & Rocker (1960s OHV)
+if (eng.hasPushrods) {
+const prG = makePartGroup(layerFront, "pushrod");
+el("line", { x1: CX + 110, y1: HEAD_Y + 95, x2: CX + 72, y2: HEAD_Y - 64, stroke: "#fbbf24", "stroke-width": 5, "stroke-linecap": "round" }, prG);
+el("circle", { cx: CX + 110, cy: HEAD_Y + 102, r: 11, fill: "#b45309", stroke: "#fde68a", "stroke-width": 2 }, prG);
+el("line", { x1: CX + 35, y1: HEAD_Y - 64, x2: CX + 78, y2: HEAD_Y - 64, stroke: "#f59e0b", "stroke-width": 7, "stroke-linecap": "round" }, prG);
+el("circle", { cx: CX + 56, cy: HEAD_Y - 64, r: 5, fill: "#fff" }, prG);
+svgRefs.pushrod = prG;
+svgRefs.guides.push({ id: "pushrod", x: CX + 90, y: HEAD_Y });
+}
+
+// 7. Special Era Hardware (Slide Valve / Carb / Injector / Turbo)
+if (eng.parts.some(p => p.id === "slideValve")) {
+const svG = makePartGroup(layerFront, "slideValve");
+el("rect", { x: CX - 132, y: HEAD_Y + 12, width: 32, height: 68, rx: 4, fill: "url(#metalBrass)", stroke: "#fde68a", "stroke-width": 2 }, svG);
+el("circle", { cx: CX - 144, cy: HEAD_Y + 46, r: 8, fill: "#fb923c" }, svG); // Pilot flame
+svgRefs.slideValve = svG;
+svgRefs.guides.push({ id: "slideValve", x: CX - 116, y: HEAD_Y + 46 });
+}
+
+if (eng.parts.some(p => p.id === "carb")) {
+const carbG = makePartGroup(layerFront, "carb");
+el("rect", { x: CX - 172, y: HEAD_Y - 62, width: 52, height: 54, rx: 6, fill: "url(#metalBrass)", stroke: "#fcd34d", "stroke-width": 2 }, carbG);
+el("rect", { x: CX - 166, y: HEAD_Y - 26, width: 40, height: 14, rx: 2, fill: "#fbbf24", opacity: 0.7 }, carbG);
+svgRefs.carb = carbG;
+svgRefs.guides.push({ id: "carb", x: CX - 146, y: HEAD_Y - 35 });
+}
+
+if (eng.parts.some(p => p.id === "injector")) {
+const injG = makePartGroup(layerFront, "injector");
+el("line", { x1: CX - 56, y1: HEAD_Y - 40, x2: CX - 26, y2: HEAD_Y + 8, stroke: "#fbbf24", "stroke-width": 8, "stroke-linecap": "round" }, injG);
+el("circle", { cx: CX - 56, cy: HEAD_Y - 40, r: 6, fill: "#fde68a" }, injG);
+svgRefs.injector = injG;
+svgRefs.guides.push({ id: "injector", x: CX - 42, y: HEAD_Y - 18 });
+}
+
+if (eng.hasTurbo) {
+const turboG = makePartGroup(layerFront, "turbo");
+// Snail housing
+el("circle", { cx: CX + 205, cy: HEAD_Y + 35, r: 42, fill: "#1e293b", stroke: "#38bdf8", "stroke-width": 3 }, turboG);
+el("circle", { cx: CX + 205, cy: HEAD_Y + 35, r: 30, fill: "#0f172a", stroke: "#f87171", "stroke-width": 2 }, turboG);
+// Spinning impeller blades
+const wheel = el("g", {}, turboG);
+for (let i = 0; i < 8; i++) {
+const a = (i * Math.PI) / 4;
+el("line", {
+x1: CX + 205, y1: HEAD_Y + 35,
+x2: CX + 205 + Math.cos(a) * 26,
+y2: HEAD_Y + 35 + Math.sin(a) * 26,
+stroke: "#38bdf8", "stroke-width": 3
+}, wheel);
+}
+// Intercooler badge box
+el("rect", { x: CX + 170, y: HEAD_Y + 95, width: 70, height: 28, rx: 4, fill: "#0f172a", stroke: "#38bdf8", "stroke-width": 2 }, turboG);
+const tText = el("text", { x: CX + 205, y: HEAD_Y + 113, "text-anchor": "middle", fill: "#38bdf8", "font-size": "9", "font-family": "monospace" }, turboG);
+tText.textContent = "INTERCOOLER";
+svgRefs.turbo = turboG;
+svgRefs.turboWheel = wheel;
+svgRefs.guides.push({ id: "turbo", x: CX + 205, y: HEAD_Y + 35 });
+}
+
+// 8. Valves (Intake & Exhaust)
+if (eng.parts.some(p => p.id === "intakeValve")) {
+const ivG = makePartGroup(layerMoving, "intakeValve");
+el("line", { x1: CX - 36, y1: HEAD_Y - 48, x2: CX - 36, y2: HEAD_Y + 6, stroke: "#38bdf8", "stroke-width": 5 }, ivG);
+el("rect", { x: CX - 52, y: HEAD_Y + 4, width: 32, height: 7, rx: 2, fill: "#38bdf8" }, ivG);
+svgRefs.intakeValve = ivG;
+svgRefs.guides.push({ id: "intakeValve", x: CX - 36, y: HEAD_Y });
+}
+
+if (eng.parts.some(p => p.id === "exhaustValve")) {
+const evG = makePartGroup(layerMoving, "exhaustValve");
+el("line", { x1: CX + 36, y1: HEAD_Y - 48, x2: CX + 36, y2: HEAD_Y + 6, stroke: "#f87171", "stroke-width": 5 }, evG);
+el("rect", { x: CX + 20, y: HEAD_Y + 4, width: 32, height: 7, rx: 2, fill: "#f87171" }, evG);
+svgRefs.exhaustValve = evG;
+svgRefs.guides.push({ id: "exhaustValve", x: CX + 36, y: HEAD_Y });
+}
+
+// 9. Spark Plug / Ignition
+if (eng.parts.some(p => p.id === "spark")) {
+const spG = makePartGroup(layerFront, "spark");
+el("rect", { x: CX - 6, y: HEAD_Y - 62, width: 12, height: 62, rx: 3, fill: "#e2e8f0", stroke: "#c084fc", "stroke-width": 2 }, spG);
+el("line", { x1: CX, y1: HEAD_Y, x2: CX, y2: HEAD_Y + 10, stroke: "#fde047", "stroke-width": 3 }, spG);
+svgRefs.spark = spG;
+svgRefs.guides.push({ id: "spark", x: CX, y: HEAD_Y - 25 });
+}
+
+// Combustion Flash Glow
+svgRefs.sparkFlash = el("circle", { cx: CX, cy: HEAD_Y + 26, r: 58, fill: "url(#sparkGlow)", opacity: 0 }, layerFront);
+
+// 10. Crankshaft (Moving)
+const crankG = makePartGroup(layerMoving, "crank");
+const crankInner = el("g", {}, crankG);
+el("circle", { cx: CX, cy: CRANK_Y, r: 56, fill: "#1e293b", stroke: "#64748b", "stroke-width": 4 }, crankInner);
+el("path", { d: `M ${CX - 22} ${CRANK_Y} L ${CX + 22} ${CRANK_Y} L ${CX + 14} ${CRANK_Y - CRANK_R} L ${CX - 14} ${CRANK_Y - CRANK_R} Z`, fill: "#475569", stroke: "#94a3b8", "stroke-width": 2 }, crankInner);
+el("circle", { cx: CX, cy: CRANK_Y - CRANK_R, r: 10, fill: "#cbd5e1" }, crankInner);
+el("circle", { cx: CX, cy: CRANK_Y, r: 12, fill: "#94a3b8" }, crankInner);
+svgRefs.crank = crankG;
+svgRefs.crankInner = crankInner;
+svgRefs.guides.push({ id: "crank", x: CX, y: CRANK_Y });
+
+// 11. Connecting Rod (Moving)
+const rodG = makePartGroup(layerMoving, "conrod");
+svgRefs.rodLine = el("line", { x1: CX, y1: 220, x2: CX, y2: CRANK_Y - CRANK_R, stroke: "#94a3b8", "stroke-width": 16, "stroke-linecap": "round" }, rodG);
+svgRefs.rodCore = el("line", { x1: CX, y1: 220, x2: CX, y2: CRANK_Y - CRANK_R, stroke: "#475569", "stroke-width": 6, "stroke-linecap": "round" }, rodG);
+svgRefs.conrod = rodG;
+svgRefs.rodCore = svgRefs.rodCore;
+svgRefs.guides.push({ id: "conrod", x: CX, y: CRANK_Y - 70 });
+
+// 12. Piston (Moving)
+const pistonG = makePartGroup(layerMoving, "piston");
+const pistonBody = el("g", {}, pistonG);
+el("rect", { x: CX - PISTON_W / 2, y: 0, width: PISTON_W, height: PISTON_H, rx: 6, fill: "url(#metalPiston)", stroke: "#e2e8f0", "stroke-width": 2 }, pistonBody);
+// Compression Rings
+el("line", { x1: CX - PISTON_W / 2 + 2, y1: 10, x2: CX + PISTON_W / 2 - 2, y2: 10, stroke: "#0f172a", "stroke-width": 2.5 }, pistonBody);
+el("line", { x1: CX - PISTON_W / 2 + 2, y1: 18, x2: CX + PISTON_W / 2 - 2, y2: 18, stroke: "#0f172a", "stroke-width": 2.5 }, pistonBody);
+// Wrist pin
+el("circle", { cx: CX, cy: PISTON_H - 18, r: 9, fill: "#334155", stroke: "#cbd5e1", "stroke-width": 2 }, pistonBody);
+svgRefs.piston = pistonG;
+svgRefs.pistonBody = pistonBody;
+svgRefs.guides.push({ id: "piston", x: CX, y: 210 });
+
+// Labels
+const lbls = [
+[CX - 185, HEAD_Y - 56, "INTAKE"],
+[CX + 150, HEAD_Y - 56, "EXHAUST"],
+[CX, CRANK_Y + 95, eng.fullName.toUpperCase()]
+];
+lbls.forEach(([x, y, txt]) => {
+const t = el("text", { x, y, "text-anchor": "middle", fill: "#64748b", "font-size": "11", "font-weight": "700" }, layerLabels);
+t.textContent = txt;
+});
+}
+
+// =========================================================================
+// 5. GAS FLOW PARTICLE ENGINE
+// =========================================================================
+function updateParticles(dt, strokeIndex) {
+const layer = document.getElementById("layer-flow");
+if (!state.showFlow) {
+layer.innerHTML = "";
+return;
+}
+
+const eng = ENGINES[state.eraId];
+// Spawn new particles based on current stroke
+if (Math.random() < 0.45 * state.speed) {
+if (strokeIndex === 0) {
+// Intake: cool air cyan + amber fuel mist
+state.particles.push({
+x: CX - 190, y: HEAD_Y - 38 + (Math.random() * 14 - 7),
+vx: 110 + Math.random() * 40, vy: 20,
+color: Math.random() < 0.35 ? "#fbbf24" : "#38bdf8",
+r: Math.random() * 3 + 2.5, life: 1.0, phase: "intake"
+});
+} else if (strokeIndex === 3) {
+// Exhaust: smoky red pushed outward
+state.particles.push({
+x: CX + 35, y: HEAD_Y + 25,
+vx: 95 + Math.random() * 40, vy: -35 - Math.random() * 20,
+color: "#f87171", r: Math.random() * 3.5 + 2.5, life: 1.0, phase: "exhaust"
+});
+}
+}
+
+layer.innerHTML = "";
+state.particles.forEach(p => {
+p.x += p.vx * dt * state.speed;
+p.y += p.vy * dt * state.speed;
+if (p.phase === "intake" && p.x > CX - 45) {
+p.vy = 95;
+p.vx *= 0.65;
+}
+if (p.phase === "exhaust" && p.x > CX + 90) {
+p.vy = eng.hasTurbo ? 45 : -25;
+}
+p.life -= dt * 0.9 * state.speed;
+if (p.life > 0) {
+el("circle", { cx: p.x, cy: p.y, r: p.r, fill: p.color, opacity: p.life.toFixed(2) }, layer);
+}
+});
+state.particles = state.particles.filter(p => p.life > 0);
+}
+
+// =========================================================================
+// 6. MAIN 60FPS ANIMATION LOOP
+// =========================================================================
+function animate(now) {
+const dt = Math.min(0.05, (now - state.lastTime) / 1000);
+state.lastTime = now;
+
+if (state.isPlaying) {
+state.angle = (state.angle + dt * 110 * state.speed) % 720;
+}
+
+const theta = (state.angle * Math.PI) / 180;
+const strokeIndex = Math.floor(state.angle / 180); // 0:Intake, 1:Comp, 2:Power, 3:Exhaust
+
+// Slider-crank exact kinematics
+const crankPinX = CX + Math.sin(theta) * CRANK_R;
+const crankPinY = CRANK_Y - Math.cos(theta) * CRANK_R;
+const dx = crankPinX - CX;
+const wristPinY = crankPinY - Math.sqrt(Math.max(0, ROD_LEN * ROD_LEN - dx * dx));
+const pistonTopY = wristPinY - (PISTON_H - 18);
+
+// Update chamber gas rectangle & color
+const gas = document.getElementById("chamber-gas");
+const gasH = Math.max(8, pistonTopY - HEAD_Y);
+gas.setAttribute("y", HEAD_Y);
+gas.setAttribute("height", gasH);
+
+const strokeColors = ["#38bdf8", "#fbbf24", "#fb923c", "#f87171"];
+const strokeNames = ["1. INTAKE STROKE", "2. COMPRESSION STROKE", "3. POWER STROKE", "4. EXHAUST STROKE"];
+const strokeDescs = [
+"Piston moves downward creating a vacuum. Intake valve opens to pull in fresh air and atomized fuel.",
+"Both valves seal shut. Piston rises, squeezing the trapped air-fuel mixture into high pressure and temperature.",
+"Ignition fires just before Top Dead Center! Expanding combustion gases violently drive the piston downward.",
+"Exhaust valve opens as the piston rises again, sweeping spent combustion gases out through the exhaust manifold."
+];
+
+gas.setAttribute("fill", strokeColors[strokeIndex]);
+gas.setAttribute("opacity", strokeIndex === 2 ? "0.48" : (strokeIndex === 1 ? "0.32" : "0.22"));
+
+// Flash glow on early Power Stroke
+if (svgRefs.sparkFlash) {
+const flashIntensity = (state.angle >= 352 && state.angle <= 405)
+? Math.max(0, 1 - Math.abs(state.angle - 370) / 30)
+: 0;
+svgRefs.sparkFlash.setAttribute("opacity", flashIntensity.toFixed(2));
+}
+
+// Move Piston, Rod, Crank
+if (svgRefs.pistonBody) svgRefs.pistonBody.setAttribute("transform", `translate(0, ${pistonTopY})`);
+if (svgRefs.rodLine) {
+svgRefs.rodLine.setAttribute("x1", CX);
+svgRefs.rodLine.setAttribute("y1", wristPinY);
+svgRefs.rodLine.setAttribute("x2", crankPinX);
+svgRefs.rodLine.setAttribute("y2", crankPinY);
+svgRefs.rodCore.setAttribute("x1", CX);
+svgRefs.rodCore.setAttribute("y1", wristPinY);
+svgRefs.rodCore.setAttribute("x2", crankPinX);
+svgRefs.rodCore.setAttribute("y2", crankPinY);
+}
+if (svgRefs.crankInner) svgRefs.crankInner.setAttribute("transform", `rotate(${state.angle}, ${CX}, ${CRANK_Y})`);
+
+// Valve lift animation (Intake open on 0–180°, Exhaust open on 540–720°)
+const inLift = strokeIndex === 0 ? Math.sin(((state.angle % 180) * Math.PI) / 180) * 14 : 0;
+const exLift = strokeIndex === 3 ? Math.sin(((state.angle % 180) * Math.PI) / 180) * 14 : 0;
+
+// Apply Explode Vectors + Visibility + Highlight to all part groups
+const layerGuides = document.getElementById("layer-guides");
+layerGuides.innerHTML = "";
+
+Object.entries(svgRefs).forEach(([id, node]) => {
+if (!node || !node.classList || !node.classList.contains("svg-part")) return;
+const [ox, oy] = getPartExplode(id);
+let extraY = 0;
+if (id === "intakeValve") extraY = inLift;
+if (id === "exhaustValve") extraY = exLift;
+node.setAttribute("transform", `translate(${ox}, ${oy + extraY})`);
+
+node.classList.toggle("selected", state.selectedPart === id);
+node.classList.toggle("part-hidden", state.hiddenParts.has(id));
+});
+
+// Zoom out as the engine comes apart so no part leaves the canvas
+const f = state.explodePct / 100;
+document.getElementById("engine-svg").setAttribute("viewBox", `0 ${-140 * f} ${820 + 20 * f} ${480 + 190 * f}`);
+
+// Draw dashed explosion guide lines when exploded
+if (state.explodePct > 3 && svgRefs.guides) {
+svgRefs.guides.forEach(g => {
+const [ox, oy] = getPartExplode(g.id);
+if (Math.hypot(ox, oy) > 4) {
+el("line", { x1: g.x, y1: g.y, x2: g.x + ox, y2: g.y + oy }, layerGuides);
+}
+});
+}
+
+// Spin DOHC Cams (half crank speed) & Turbo Wheel (high speed)
+if (svgRefs.camLeft) svgRefs.camLeft.setAttribute("transform", `rotate(${state.angle * 0.5}, ${CX - 38}, ${HEAD_Y - 62})`);
+if (svgRefs.camRight) svgRefs.camRight.setAttribute("transform", `rotate(${state.angle * 0.5 + 90}, ${CX + 38}, ${HEAD_Y - 62})`);
+if (svgRefs.turboWheel) svgRefs.turboWheel.setAttribute("transform", `rotate(${state.angle * 3.5}, ${CX + 205}, ${HEAD_Y + 35})`);
+
+// Update Particles
+updateParticles(dt, strokeIndex);
+
+// Update HUD readouts
+document.getElementById("angle-readout").textContent = `${Math.round(state.angle)}°`;
+document.getElementById("rpm-readout").textContent = `${Math.round(180 * state.speed)} RPM`;
+document.getElementById("stroke-label").textContent = strokeNames[strokeIndex];
+document.getElementById("stroke-dot").style.background = strokeColors[strokeIndex];
+document.getElementById("stroke-dot").style.color = strokeColors[strokeIndex];
+document.getElementById("cycle-desc").textContent = strokeDescs[strokeIndex];
+
+const pills = ["intake", "compression", "power", "exhaust"];
+pills.forEach((p, idx) => {
+const node = document.getElementById(`pill-${p}`);
+node.className = "phase-pill" + (idx === strokeIndex ?  ` active-${p}` : "");
+});
+
+requestAnimationFrame(animate);
+}
+
+// =========================================================================
+// 7. CONTROL LISTENERS
+// =========================================================================
+document.getElementById("btn-play").addEventListener("click", (e) => {
+state.isPlaying = !state.isPlaying;
+e.target.textContent = state.isPlaying ? "Pause" : "Play";
+e.target.classList.toggle("active", state.isPlaying);
+});
+
+document.getElementById("btn-step").addEventListener("click", () => {
+state.isPlaying = false;
+document.getElementById("btn-play").textContent = "Play";
+document.getElementById("btn-play").classList.remove("active");
+state.angle = (Math.floor(state.angle / 180) + 1) * 180 % 720;
+});
+
+document.getElementById("btn-flow").addEventListener("click", (e) => {
+state.showFlow = !state.showFlow;
+e.target.textContent = state.showFlow ? "Flow: ON" : "Flow: OFF";
+e.target.classList.toggle("active", state.showFlow);
+});
+
+document.getElementById("speed-slider").addEventListener("input", (e) => {
+state.speed = parseFloat(e.target.value);
+document.getElementById("speed-val").textContent = `${state.speed.toFixed(1)}x`;
+});
+
+const explodeSlider = document.getElementById("explode-slider");
+const updateExplodeUI = (val) => {
+state.explodePct = val;
+explodeSlider.value = val;
+document.getElementById("explode-val").textContent =
+val === 0 ? "0% Assembled" : val === 100 ? "100% Disassembled" : `${val}% Exploded`;
+};
+explodeSlider.addEventListener("input", (e) => updateExplodeUI(parseInt(e.target.value, 10)));
+document.getElementById("btn-assemble").addEventListener("click", () => updateExplodeUI(0));
+document.getElementById("btn-explode").addEventListener("click", () => updateExplodeUI(100));
+document.getElementById("btn-reset-parts").addEventListener("click", () => {
+state.hiddenParts.clear();
+renderPartsList();
+});
+
+document.getElementById("btn-prev-era").addEventListener("click", () => {
+const idx = ERA_ORDER.indexOf(state.eraId);
+if (idx > 0) selectEra(ERA_ORDER[idx - 1]);
+});
+
+document.getElementById("btn-next-era").addEventListener("click", () => {
+const idx = ERA_ORDER.indexOf(state.eraId);
+if (idx < ERA_ORDER.length - 1) selectEra(ERA_ORDER[idx + 1]);
+});
+
+// Boot
+selectEra("modern");
+requestAnimationFrame(animate);
+</script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,816 @@
+{
+  "otto1876": {
+    "id": "otto1876",
+    "year": "1876",
+    "shortName": "Otto 4-Stroke",
+    "fullName": "1876 Otto Silent Gas Engine",
+    "specs": {
+      "Compression Ratio": "2.5 : 1",
+      "Fuel System": "Coal Gas / Air Mixing",
+      "Ignition": "Slide-Valve Open Flame",
+      "Valvetrain": "Slide Valve (Intake/Ign.) + Exhaust",
+      "Milestone": "First practical 4-stroke cycle"
+    },
+    "valvetrain": "slide",
+    "hasFlywheel": true,
+    "hasTurbo": false,
+    "hasPushrods": false,
+    "hasOverheadCams": false,
+    "defaultPart": "slideValve",
+    "evolution": {
+      "solvedTitle": "Historic Starting Point (Baseline)",
+      "solved": [
+        {
+          "tag": "BREAKTHROUGH",
+          "title": "First Practical 4-Stroke Cycle",
+          "desc": "Separated intake, compression, power, and exhaust into four distinct strokes inside a single cylinder—dramatically improving efficiency over non-compressing atmospheric engines."
+        }
+      ],
+      "limitsTitle": "Key Limitations of the 1876 Otto",
+      "limits": [
+        {
+          "tag": "WEIGHT",
+          "title": "Massive Stationary Footprint",
+          "desc": "Weighed tons and required bolted concrete foundations, making it unusable for mobile vehicles.",
+          "solvedBy": "Solved by 1886 Benz → Horizontal Lightweight Layout"
+        },
+        {
+          "tag": "IGNITION",
+          "title": "Slide-Valve Flame & Low RPM Ceiling",
+          "desc": "Open-flame slide valves could be extinguished by high compression and wore quickly, capping RPM very low.",
+          "solvedBy": "Solved by 1886 Benz → Trembler-Coil Electric Spark"
+        },
+        {
+          "tag": "BREATHING",
+          "title": "Atmospheric Intake Limitations",
+          "desc": "Relied solely on ambient pressure and fixed coal-gas pipes with crude air-fuel mixing.",
+          "solvedBy": "Solved by 1886 Benz → Evaporative Carburetor"
+        },
+        {
+          "tag": "OUTPUT",
+          "title": "Poor Power-to-Weight Ratio",
+          "desc": "Produced minimal horsepower relative to its huge cast-iron bulk.",
+          "solvedBy": "Solved by 1886 Benz → Compact Automotive Packaging"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "flywheel",
+        "name": "Heavy External Flywheel",
+        "swatch": "#475569",
+        "explode": [
+          -175,
+          25
+        ],
+        "purpose": "Stores rotational kinetic energy during the power stroke and uses momentum to carry the engine through the exhaust, intake, and compression strokes.",
+        "history": "Because single-cylinder 19th-century engines only fired once every 720°, massive cast-iron flywheels were essential to prevent stalling."
+      },
+      {
+        "id": "block",
+        "name": "Cast-Iron Cylinder Block",
+        "swatch": "#334155",
+        "explode": [
+          0,
+          0
+        ],
+        "purpose": "Forms the rigid structural housing and combustion chamber that withstands internal gas pressure.",
+        "history": "Stationary 1876 engines used thick, heavy cast iron bolted to concrete floors."
+      },
+      {
+        "id": "piston",
+        "name": "Long Cast-Iron Piston",
+        "swatch": "#94a3b8",
+        "explode": [
+          0,
+          -10
+        ],
+        "purpose": "Compresses the coal-gas/air mixture and receives expanding combustion force to drive the crankshaft.",
+        "history": "Early pistons were long, heavy cylinders with crude sealing rings lubricated by dripping oil."
+      },
+      {
+        "id": "conrod",
+        "name": "Connecting Rod",
+        "swatch": "#64748b",
+        "explode": [
+          0,
+          65
+        ],
+        "purpose": "Links the reciprocating piston to the rotating crankshaft, converting straight-line motion into torque.",
+        "history": "Machined from heavy wrought iron and bolted with brass journal bearings."
+      },
+      {
+        "id": "crank",
+        "name": "Crankshaft",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          120
+        ],
+        "purpose": "Converts linear piston thrust into smooth rotational output power.",
+        "history": "Often exposed to open air on early stationary engines with manual oil cups."
+      },
+      {
+        "id": "slideValve",
+        "name": "Flame Slide Valve",
+        "swatch": "#d97706",
+        "explode": [
+          -130,
+          -90
+        ],
+        "purpose": "A sliding brass plate that alternates between admitting fresh coal gas/air and carrying a small pilot flame to ignite the compressed charge.",
+        "history": "Predated reliable electric spark plugs. Quickly abandoned in the 1880s because high compression blew out the flame."
+      },
+      {
+        "id": "exhaustValve",
+        "name": "Poppet Exhaust Valve",
+        "swatch": "#f87171",
+        "explode": [
+          130,
+          -75
+        ],
+        "purpose": "Opens during the exhaust stroke to vent spent combustion gases out of the cylinder.",
+        "history": "Driven by a mechanical cam on the side-shaft; one of the few 1876 concepts still used today."
+      }
+    ]
+  },
+  "benz1886": {
+    "id": "benz1886",
+    "year": "1886",
+    "shortName": "Benz Motorwagen",
+    "fullName": "1886 Benz Patent-Motorwagen",
+    "specs": {
+      "Compression Ratio": "3.0 : 1",
+      "Fuel System": "Surface Evaporator Carburetor",
+      "Ignition": "Electric Buzz-Coil Spark",
+      "Valvetrain": "Atmospheric Intake + Cam Exhaust",
+      "Milestone": "First purpose-built automobile engine"
+    },
+    "valvetrain": "benz",
+    "hasFlywheel": true,
+    "hasTurbo": false,
+    "hasPushrods": false,
+    "hasOverheadCams": false,
+    "defaultPart": "carb",
+    "evolution": {
+      "solvedTitle": "How It Addressed the 1876 Otto",
+      "solved": [
+        {
+          "tag": "SOLVED WEIGHT",
+          "title": "Compact Lightweight Horizontal Layout",
+          "desc": "Re-engineered from a concrete-mounted stationary block into a compact, lightweight engine small enough to power a 265 kg three-wheeled carriage."
+        },
+        {
+          "tag": "SOLVED IGNITION",
+          "title": "Trembler-Coil Electric Spark Ignition",
+          "desc": "Replaced the fragile open-flame slide valve with a battery-powered buzz-coil spark plug, enabling safer operation and higher compression."
+        },
+        {
+          "tag": "SOLVED FUELING",
+          "title": "Evaporative Surface Carburetor",
+          "desc": "Eliminated fixed coal-gas pipes by vaporizing portable liquid ligroin fuel directly into incoming air."
+        }
+      ],
+      "limitsTitle": "Key Limitations of the 1886 Benz",
+      "limits": [
+        {
+          "tag": "VIBRATION",
+          "title": "Single-Cylinder Pulsing & Vibration",
+          "desc": "Firing only once every 720° created harsh torque pulses requiring a massive spoked flywheel.",
+          "solvedBy": "Solved by 1920s Flathead → 4-Cylinder Continuous Power"
+        },
+        {
+          "tag": "POWER",
+          "title": "Low Output (~0.75 hp)",
+          "desc": "Modest displacement and atmospheric intake valves struggled to push the vehicle up steep hills.",
+          "solvedBy": "Solved by 1920s Flathead → Multi-Cylinder Displacement"
+        },
+        {
+          "tag": "DURABILITY",
+          "title": "Exposed Open-Crank Oiling & Cooling Limits",
+          "desc": "Total-loss drip oiling flung grease openly, and the evaporative water jacket boiled dry over time.",
+          "solvedBy": "Solved by 1920s Flathead → Enclosed Crankcase & Liquid Cooling"
+        },
+        {
+          "tag": "COMPRESSION",
+          "title": "Low Compression Ratio (~3.0:1)",
+          "desc": "Crude fuel and weak metallurgy capped thermal efficiency and power extraction.",
+          "solvedBy": "Solved by 1920s Flathead → Integrated Cast-Iron Block"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "flywheel",
+        "name": "Exposed Spoked Flywheel",
+        "swatch": "#475569",
+        "explode": [
+          -175,
+          25
+        ],
+        "purpose": "Smooths out single-cylinder power pulses and doubled as the manual hand-crank starter wheel.",
+        "history": "Mounted horizontally on the original Motorwagen to reduce steering torque—also acting like a giant gyroscope."
+      },
+      {
+        "id": "block",
+        "name": "Water-Jacketed Block",
+        "swatch": "#334155",
+        "explode": [
+          0,
+          0
+        ],
+        "purpose": "Houses the single cylinder and uses an evaporative water jacket (no radiator!) to keep temperatures down.",
+        "history": "Cooling water simply boiled away into steam and had to be topped off periodically."
+      },
+      {
+        "id": "piston",
+        "name": "Piston & Drip-Oil Skirt",
+        "swatch": "#94a3b8",
+        "explode": [
+          0,
+          -10
+        ],
+        "purpose": "Reciprocates inside the cylinder to execute the 4-stroke cycle.",
+        "history": "Open crankcase allowed oil drips directly onto the cylinder wall and bearings."
+      },
+      {
+        "id": "conrod",
+        "name": "Connecting Rod",
+        "swatch": "#64748b",
+        "explode": [
+          0,
+          65
+        ],
+        "purpose": "Transfers downward power stroke force from the piston pin to the crankshaft journal.",
+        "history": "Lighter than stationary engines so the entire vehicle weighed only ~265 kg."
+      },
+      {
+        "id": "crank",
+        "name": "Open Crankshaft",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          120
+        ],
+        "purpose": "Outputs rotary power to the belt-and-chain transmission.",
+        "history": "Had no sealed oil pan; relied on total-loss drip lubricators."
+      },
+      {
+        "id": "carb",
+        "name": "Surface Carburetor",
+        "swatch": "#fbbf24",
+        "explode": [
+          -145,
+          -80
+        ],
+        "purpose": "Draws air over warm liquid ligroin (early gasoline) so it evaporates into a combustible vapor.",
+        "history": "A major leap over fixed coal-gas pipes, allowing self-contained mobile transportation."
+      },
+      {
+        "id": "spark",
+        "name": "Buzz-Coil Spark Plug",
+        "swatch": "#38bdf8",
+        "explode": [
+          0,
+          -135
+        ],
+        "purpose": "Creates a continuous high-voltage electric arc to ignite the compressed air-fuel charge.",
+        "history": "Eliminated the open flame slide-valve, unlocking higher RPM and safer automotive use."
+      },
+      {
+        "id": "exhaustValve",
+        "name": "Exhaust Valve & Rocker",
+        "swatch": "#f87171",
+        "explode": [
+          130,
+          -75
+        ],
+        "purpose": "Pushes burned exhaust gas out of the cylinder.",
+        "history": "Controlled mechanically via a cam gear turning at half crankshaft speed."
+      }
+    ]
+  },
+  "flathead1920": {
+    "id": "flathead1920",
+    "year": "1920s",
+    "shortName": "Flathead L-Head",
+    "fullName": "1920s Flathead (L-Head) Inline-4",
+    "specs": {
+      "Compression Ratio": "4.5 : 1",
+      "Fuel System": "Updraft Carburetor",
+      "Ignition": "Mechanical Distributor",
+      "Valvetrain": "Side-Valve (In-Block L-Head)",
+      "Milestone": "Mass-produced reliable automotive engine"
+    },
+    "valvetrain": "flathead",
+    "hasFlywheel": false,
+    "hasTurbo": false,
+    "hasPushrods": false,
+    "hasOverheadCams": false,
+    "defaultPart": "head",
+    "evolution": {
+      "solvedTitle": "How It Addressed the 1886 Benz",
+      "solved": [
+        {
+          "tag": "SOLVED VIBRATION",
+          "title": "Four Cylinders for Smoother Continuous Power",
+          "desc": "A firing pulse every 180° delivered dramatically smoother acceleration and allowed a much smaller flywheel."
+        },
+        {
+          "tag": "SOLVED OILING",
+          "title": "Enclosed Crankcase & Lubrication",
+          "desc": "Sealed the crankshaft inside a pan using splash and pressurized oiling to keep bearings clean and protected."
+        },
+        {
+          "tag": "SOLVED COOLING",
+          "title": "Full Liquid Cooling System",
+          "desc": "Circulated coolant continuously through water jackets and a radiator instead of boiling water away."
+        },
+        {
+          "tag": "SOLVED PACKAGING",
+          "title": "Compact Integrated Block",
+          "desc": "Unified cylinders, coolant passages, and valve guides into one durable, mass-producible cast-iron block."
+        }
+      ],
+      "limitsTitle": "Key Limitations of the 1920s Flathead",
+      "limits": [
+        {
+          "tag": "AIRFLOW",
+          "title": "Side-Valve L-Head Breathing Restriction",
+          "desc": "Air and fuel had to make a sharp 90° turn from the side pocket into the cylinder, severely choking airflow and RPM.",
+          "solvedBy": "Solved by 1960s OHV V8 → Overhead Valves in Head"
+        },
+        {
+          "tag": "KNOCK",
+          "title": "Poor Combustion Chamber Shape",
+          "desc": "The elongated L-shaped chamber caused uneven flame travel and knocking, capping compression ratios around 4.5:1.",
+          "solvedBy": "Solved by 1960s OHV V8 → Compact Chambers & Higher Compression"
+        },
+        {
+          "tag": "HEAT",
+          "title": "Overheating & Trapped Exhaust Heat",
+          "desc": "Exhaust ports ran directly through the engine block, soaking coolant jackets with extreme heat under load.",
+          "solvedBy": "Solved by 1960s OHV V8 → Head-Mounted Exhaust Ports"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "block",
+        "name": "Cast-Iron Block (Side Valves)",
+        "swatch": "#334155",
+        "explode": [
+          0,
+          0
+        ],
+        "purpose": "Houses both the cylinders AND the valves side-by-side inside the block casting.",
+        "history": "Putting valves inside the block kept manufacturing simple and cheap, dominating the 1910s–1930s (e.g., Ford Model T & A)."
+      },
+      {
+        "id": "head",
+        "name": "Flat Cast-Iron Cylinder Head",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          -110
+        ],
+        "purpose": "A simple flat lid bolted over the block forming the L-shaped combustion chamber.",
+        "history": "Because there were no valves in the head, removing it for carbon scraping took very little time."
+      },
+      {
+        "id": "piston",
+        "name": "Aluminum/Iron Piston",
+        "swatch": "#94a3b8",
+        "explode": [
+          0,
+          -10
+        ],
+        "purpose": "Draws air-fuel in, compresses it, and captures combustion force.",
+        "history": "By the late 1920s, multi-cylinder engines had smoother balance and smaller flywheels."
+      },
+      {
+        "id": "conrod",
+        "name": "Forged Connecting Rod",
+        "swatch": "#64748b",
+        "explode": [
+          0,
+          65
+        ],
+        "purpose": "Connects piston to crankshaft.",
+        "history": "Pressurized oil lubrication began replacing crude splash-only lubrication."
+      },
+      {
+        "id": "crank",
+        "name": "Counterweighted Crankshaft",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          120
+        ],
+        "purpose": "Converts reciprocating thrust to rotation across 4 cylinders.",
+        "history": "Counterweights dramatically reduced vibration compared to single-cylinder engines."
+      },
+      {
+        "id": "intakeValve",
+        "name": "Side Intake Valve",
+        "swatch": "#38bdf8",
+        "explode": [
+          -125,
+          -40
+        ],
+        "purpose": "Slides upward inside the block to admit air-fuel vapor from the updraft carburetor.",
+        "history": "Air had to make a sharp 90° turn over the cylinder wall, limiting breathing and RPM."
+      },
+      {
+        "id": "exhaustValve",
+        "name": "Side Exhaust Valve",
+        "swatch": "#f87171",
+        "explode": [
+          125,
+          -40
+        ],
+        "purpose": "Releases spent combustion gases from the side pocket.",
+        "history": "Exhaust heat concentrated inside the block, causing flatheads to run hot under heavy load."
+      },
+      {
+        "id": "spark",
+        "name": "Distributor-Fed Spark Plug",
+        "swatch": "#fbbf24",
+        "explode": [
+          0,
+          -155
+        ],
+        "purpose": "Receives timed high-voltage pulses from a rotating mechanical distributor cap.",
+        "history": "Replaced individual buzz coils with a single ignition coil distributed to all cylinders."
+      }
+    ]
+  },
+  "ohv1960": {
+    "id": "ohv1960",
+    "year": "1960s",
+    "shortName": "OHV Pushrod V8",
+    "fullName": "1960s Overhead Valve (OHV) Pushrod V8",
+    "specs": {
+      "Compression Ratio": "9.5 : 1",
+      "Fuel System": "4-Barrel Carburetor",
+      "Ignition": "Coil & Mechanical Distributor",
+      "Valvetrain": "Central Cam + Pushrods + Rockers",
+      "Milestone": "Compact high-torque overhead valve breathing"
+    },
+    "valvetrain": "ohv",
+    "hasFlywheel": false,
+    "hasTurbo": false,
+    "hasPushrods": true,
+    "hasOverheadCams": false,
+    "defaultPart": "pushrod",
+    "evolution": {
+      "solvedTitle": "How It Addressed the 1920s Flathead",
+      "solved": [
+        {
+          "tag": "SOLVED AIRFLOW",
+          "title": "Overhead Valves in the Cylinder Head",
+          "desc": "Placed intake and exhaust valves directly above the piston for straighter ports and dramatically better volumetric efficiency."
+        },
+        {
+          "tag": "SOLVED KNOCK",
+          "title": "Compact Chambers & Higher Compression",
+          "desc": "A tighter combustion chamber enabled ~9.5:1 compression ratios, unlocking much stronger power and torque per liter."
+        },
+        {
+          "tag": "SOLVED PACKAGING",
+          "title": "V8 Packaging for High Displacement & Torque",
+          "desc": "One central cam nestled between two cylinder banks kept the V8 compact while delivering effortless low-end torque."
+        }
+      ],
+      "limitsTitle": "Key Limitations of the 1960s OHV V8",
+      "limits": [
+        {
+          "tag": "RPM LIMIT",
+          "title": "Heavy Reciprocating Valvetrain & Valve Float",
+          "desc": "Long pushrods, lifters, and rocker arms add reciprocating mass that causes valves to lose cam contact at high RPM.",
+          "solvedBy": "Solved by Modern DOHC → Overhead Cams (No Pushrods)"
+        },
+        {
+          "tag": "TIMING",
+          "title": "Fixed Cam Timing Compromise",
+          "desc": "A single fixed camshaft forced engineers to trade off smooth low-end torque against high-RPM horsepower.",
+          "solvedBy": "Solved by Modern DOHC → Variable Valve Timing (VVT)"
+        },
+        {
+          "tag": "EFFICIENCY",
+          "title": "Crude Carburetion & High Emissions",
+          "desc": "Mechanical carburetors couldn't meter fuel precisely across altitudes and loads, hurting fuel economy and tailpipe emissions.",
+          "solvedBy": "Solved by Modern GDI → Direct Injection & Turbo Downsizing"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "valveCover",
+        "name": "Stamped Steel Valve Cover",
+        "swatch": "#2563eb",
+        "explode": [
+          0,
+          -165
+        ],
+        "purpose": "Seals oil inside the top of the cylinder head while protecting the rocker arms and valve springs.",
+        "history": "Often chromed or painted in bright muscle-car colors."
+      },
+      {
+        "id": "head",
+        "name": "OHV Cylinder Head",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          -95
+        ],
+        "purpose": "Places valves directly above the piston for much straighter, higher-flow intake and exhaust ports.",
+        "history": "Allowed a huge jump in compression ratios and horsepower compared to Flathead engines."
+      },
+      {
+        "id": "block",
+        "name": "V8 Engine Block",
+        "swatch": "#334155",
+        "explode": [
+          0,
+          0
+        ],
+        "purpose": "Supports the cylinder bores and houses the single central camshaft.",
+        "history": "Because the cam sits low in the V-valley, OHV V8s are remarkably compact and lightweight."
+      },
+      {
+        "id": "pushrod",
+        "name": "Pushrods & Rocker Arms",
+        "swatch": "#fbbf24",
+        "explode": [
+          135,
+          -80
+        ],
+        "purpose": "Long steel rods that transfer upward motion from the low camshaft up to pivoting rocker arms that push the valves open.",
+        "history": "Classic American V8 architecture—simple, durable, and low-end torque friendly."
+      },
+      {
+        "id": "piston",
+        "name": "High-Compression Piston",
+        "swatch": "#94a3b8",
+        "explode": [
+          0,
+          -10
+        ],
+        "purpose": "Compresses the mixture to nearly 10:1 for explosive power.",
+        "history": "Short-stroke oversquare designs allowed V8s to rev cleanly."
+      },
+      {
+        "id": "conrod",
+        "name": "Forged Steel Conrod",
+        "swatch": "#64748b",
+        "explode": [
+          0,
+          65
+        ],
+        "purpose": "Handles much higher combustion pressures than earlier engines.",
+        "history": "Paired with full-pressure bearing oil galleries."
+      },
+      {
+        "id": "crank",
+        "name": "Cross-Plane Crankshaft",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          120
+        ],
+        "purpose": "Produces smooth power pulses every 90° of rotation and the iconic V8 rumble.",
+        "history": "A hallmark of 1960s performance engineering."
+      },
+      {
+        "id": "intakeValve",
+        "name": "Overhead Intake Valve",
+        "swatch": "#38bdf8",
+        "explode": [
+          -120,
+          -95
+        ],
+        "purpose": "Opens directly into the top of the combustion chamber for unrestricted airflow.",
+        "history": "Fed by a 4-barrel carburetor with secondary barrels for wide-open throttle."
+      },
+      {
+        "id": "exhaustValve",
+        "name": "Overhead Exhaust Valve",
+        "swatch": "#f87171",
+        "explode": [
+          120,
+          -95
+        ],
+        "purpose": "Clears spent exhaust gases rapidly after combustion.",
+        "history": "Direct overhead routing dramatically improved engine cooling."
+      },
+      {
+        "id": "spark",
+        "name": "Spark Plug (High-Voltage)",
+        "swatch": "#c084fc",
+        "explode": [
+          -65,
+          -155
+        ],
+        "purpose": "Ignites the compressed fuel/air charge just before Top Dead Center (advance timing).",
+        "history": "Still triggered by a distributor with vacuum and centrifugal advance."
+      }
+    ]
+  },
+  "modern": {
+    "id": "modern",
+    "year": "Modern",
+    "shortName": "Turbo DOHC GDI",
+    "fullName": "Modern Turbocharged DOHC Direct-Injection I4",
+    "specs": {
+      "Compression Ratio": "10.5 : 1 (+ Boost)",
+      "Fuel System": "High-Pressure Direct Injection (GDI)",
+      "Ignition": "ECU Coil-on-Plug",
+      "Valvetrain": "Dual Overhead Cam (4 Valves/Cyl)",
+      "Milestone": "Maximum efficiency, power density & low emissions"
+    },
+    "valvetrain": "dohc",
+    "hasFlywheel": false,
+    "hasTurbo": true,
+    "hasPushrods": false,
+    "hasOverheadCams": true,
+    "defaultPart": "turbo",
+    "evolution": {
+      "solvedTitle": "How It Addressed the 1960s OHV V8",
+      "solved": [
+        {
+          "tag": "SOLVED VALVETRAIN",
+          "title": "DOHC (4 Valves/Cyl) & Variable Valve Timing",
+          "desc": "Eliminated heavy pushrods and rockers while letting the ECU continuously adjust cam phasing for torque down low and breathing up top."
+        },
+        {
+          "tag": "SOLVED DENSITY",
+          "title": "Turbocharging for High Power Density",
+          "desc": "Recycled exhaust gas spins a turbine to pack dense, intercooled air into a small 4-cylinder block—matching older V8 power with far less weight."
+        },
+        {
+          "tag": "SOLVED EFFICIENCY",
+          "title": "High-Pressure Direct Injection (GDI)",
+          "desc": "Sprays atomized fuel directly into the chamber at 2,000+ PSI, cooling the charge to resist knock while slashing fuel consumption and emissions."
+        }
+      ],
+      "limitsTitle": "Current Limitations of Modern Turbo DOHC GDI",
+      "limits": [
+        {
+          "tag": "COMPLEXITY",
+          "title": "Higher Complexity & Maintenance Cost",
+          "desc": "Dozens of sensors, variable timing actuators, high-pressure pumps, and turbo oil lines make repairs more expensive."
+        },
+        {
+          "tag": "THERMAL",
+          "title": "Turbo Lag & Heat Management",
+          "desc": "Exhaust-driven boost can briefly lag on sudden throttle input and generates intense under-hood heat requiring dedicated cooling."
+        },
+        {
+          "tag": "DEPOSITS",
+          "title": "Intake Valve Carbon Buildup",
+          "desc": "Because GDI bypasses the intake port, fuel no longer washes oil vapor off the backs of intake valves unless paired with port injection."
+        },
+        {
+          "tag": "TOLERANCES",
+          "title": "Tighter Manufacturing Tolerances",
+          "desc": "Requires exact synthetic oil grades and strict maintenance intervals to protect precision bearings and tiny oil passages."
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "valveCover",
+        "name": "Composite Valve Cover",
+        "swatch": "#1d4ed8",
+        "explode": [
+          0,
+          -170
+        ],
+        "purpose": "Lightweight acoustic-damping cover sealing the dual overhead camshafts.",
+        "history": "Houses mounts for individual coil-on-plug ignition packs."
+      },
+      {
+        "id": "cams",
+        "name": "Dual Overhead Cams (DOHC)",
+        "swatch": "#22d3ee",
+        "explode": [
+          0,
+          -135
+        ],
+        "purpose": "Two camshafts sitting directly above the valves—one dedicated to intake, one to exhaust—enabling variable valve timing (VVT).",
+        "history": "Eliminates heavy pushrods and rockers so the engine can rev smoothly and optimize efficiency at any speed."
+      },
+      {
+        "id": "head",
+        "name": "Aluminum 4-Valve Head",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          -90
+        ],
+        "purpose": "Houses dual intake/exhaust ports, central spark plug, and direct fuel injector.",
+        "history": "Die-cast aluminum sheds heat rapidly and cuts overall weight."
+      },
+      {
+        "id": "block",
+        "name": "Aluminum Block (Closed-Deck)",
+        "swatch": "#334155",
+        "explode": [
+          0,
+          0
+        ],
+        "purpose": "Ultra-rigid lightweight housing engineered for high turbocharger boost pressures.",
+        "history": "Plasma-coated or cast-iron cylinder liners reduce friction."
+      },
+      {
+        "id": "turbo",
+        "name": "Turbocharger & Intercooler",
+        "swatch": "#38bdf8",
+        "explode": [
+          170,
+          5
+        ],
+        "purpose": "Spun by waste exhaust gas to force compressed, cooled fresh air into the intake—dramatically increasing power from a small engine.",
+        "history": "Allows a tiny 1.5L–2.0L modern engine to outperform a massive 1960s V8 while using half the fuel."
+      },
+      {
+        "id": "injector",
+        "name": "Direct Fuel Injector (GDI)",
+        "swatch": "#fbbf24",
+        "explode": [
+          -125,
+          -110
+        ],
+        "purpose": "Sprays ultra-fine atomized fuel directly into the cylinder at over 2,000 PSI, timed to the millisecond by the ECU.",
+        "history": "Cools the combustion chamber, prevents knocking, and eliminates carburetors entirely."
+      },
+      {
+        "id": "spark",
+        "name": "Coil-on-Plug Ignition",
+        "swatch": "#c084fc",
+        "explode": [
+          0,
+          -185
+        ],
+        "purpose": "Individual ECU-controlled ignition coil sitting directly atop the spark plug for precise timing.",
+        "history": "Eliminated all moving distributor parts and spark plug wires."
+      },
+      {
+        "id": "piston",
+        "name": "Low-Friction Aluminum Piston",
+        "swatch": "#94a3b8",
+        "explode": [
+          0,
+          -10
+        ],
+        "purpose": "Shaped with a precision bowl to swirl directly injected fuel and withstand turbo boost.",
+        "history": "Uses thin low-tension rings to minimize parasitic drag."
+      },
+      {
+        "id": "conrod",
+        "name": "Powder-Forged Conrod",
+        "swatch": "#64748b",
+        "explode": [
+          0,
+          65
+        ],
+        "purpose": "Lightweight high-strength link transferring torque to the crankshaft.",
+        "history": "Fracture-split caps ensure microscopic alignment accuracy."
+      },
+      {
+        "id": "crank",
+        "name": "Precision Crankshaft",
+        "swatch": "#475569",
+        "explode": [
+          0,
+          120
+        ],
+        "purpose": "Converts piston thrust into rotational output with minimal vibration.",
+        "history": "Paired with crank position sensors feeding real-time RPM data to the ECU."
+      },
+      {
+        "id": "intakeValve",
+        "name": "Intake Valve Pair",
+        "swatch": "#38bdf8",
+        "explode": [
+          -100,
+          -90
+        ],
+        "purpose": "Admits pressurized, intercooled air from the turbocharger.",
+        "history": "Four valves per cylinder maximize curtain area for breathing."
+      },
+      {
+        "id": "exhaustValve",
+        "name": "Exhaust Valve Pair",
+        "swatch": "#f87171",
+        "explode": [
+          100,
+          -90
+        ],
+        "purpose": "Directs hot high-velocity exhaust gas straight into the turbocharger turbine.",
+        "history": "Sodium-filled stems help dissipate extreme turbo heat."
+      }
+    ]
+  }
+}
