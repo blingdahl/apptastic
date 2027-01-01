@@ -399,7 +399,7 @@ const MARKS=[
 {id:'sac',n:'San Antonio Shopping Center',at:[159,832],f:10,t:17,c:'town',b:'D',w:'Began in 1957 with a Sears store.',r:['mvha','u1961'],
  ph:[["The Sears store, 1961", "https://archive.org/details/cmv_001056", "Mountain View Public Library"], ["The shopping centre, about 1980", "https://archive.org/details/cmv_001065", "Mountain View Public Library"]]},
 {id:'hosp',n:'El Camino Hospital',at:[679,1570],f:11,t:17,c:'town',b:'D',w:'Completed in 1961, and drawn on that year’s survey.',r:['mvha','u1961'],
- ph:[["The hospital entrance in 2020", "https://commons.wikimedia.org/wiki/File:El-camino-hospital.jpg", "Billhpike, CC BY 4.0, via Wikimedia Commons. Cropped", "hosp"]]},
+ ph:[["The hospital on the 1961 survey map, among orchards", "https://ngmdb.usgs.gov/topoview/", "U.S. Geological Survey, public domain. A map view, not a photograph", "hosp1961"],["By the 1981 survey, new wings (in purple) had been added", "https://ngmdb.usgs.gov/topoview/", "U.S. Geological Survey, public domain. A map view, not a photograph", "hosp1981"],["The hospital entrance in 2020", "https://commons.wikimedia.org/wiki/File:El-camino-hospital.jpg", "Billhpike, CC BY 4.0, via Wikimedia Commons. Cropped", "hosp"]]},
 {id:'lake',n:'Shoreline Lake and park',at:[486,205],f:13,t:17,c:'green',b:'D',w:'The park opened in 1983, mostly on top of closed landfill.',r:['shore','u1991'],
  ph:[["Shoreline Lake from the air, 2010", "https://commons.wikimedia.org/wiki/File:Shoreline_lake.jpg", "Craig Howell, CC BY 2.0, via Wikimedia Commons. Cropped", "lake"]]},
 {id:'amp',n:'Shoreline Amphitheatre',at:ll(37.426778,-122.080733),f:13,t:17,c:'green',b:'D',w:'Opened in 1986. Fans complained of the smell of garbage in its first season.',r:['amph','mvha'],
@@ -453,7 +453,7 @@ const MARKS=[
  ph:[["The mall and pond, 1978", "https://archive.org/details/cmv_000186", "Mountain View Public Library"], ["Demolition", "https://archive.org/details/cmv_000188", "Undated. Mountain View Public Library"]]},
 ];
 
-const PICDIM={"cmv_000025": [767, 561], "cmv_000135": [767, 586], "cmv_000144": [767, 595], "cmv_000218": [767, 767], "cmv_000328": [767, 496], "cmv_000604": [767, 499], "cmv_000658": [767, 617], "cmv_000713": [767, 546], "cmv_000864": [689, 767], "cmv_000868": [767, 478], "cmv_000980": [767, 571], "cmv_001018": [767, 545], "adobe": [767, 574], "ames": [767, 539], "amp": [767, 490], "bubb": [922, 591], "chmus": [767, 544], "civic": [767, 508], "depot": [398, 303], "gplex": [767, 430], "hangar": [767, 612], "hosp": [767, 574], "lake": [767, 574], "press": [906, 598], "reng2": [519, 389], "shock": [767, 449]};
+const PICDIM={hosp1961:[600,440],hosp1981:[600,440],"cmv_000025": [767, 561], "cmv_000135": [767, 586], "cmv_000144": [767, 595], "cmv_000218": [767, 767], "cmv_000328": [767, 496], "cmv_000604": [767, 499], "cmv_000658": [767, 617], "cmv_000713": [767, 546], "cmv_000864": [689, 767], "cmv_000868": [767, 478], "cmv_000980": [767, 571], "cmv_001018": [767, 545], "adobe": [767, 574], "ames": [767, 539], "amp": [767, 490], "bubb": [922, 591], "chmus": [767, 544], "civic": [767, 508], "depot": [398, 303], "gplex": [767, 430], "hangar": [767, 612], "hosp": [767, 574], "lake": [767, 574], "press": [906, 598], "reng2": [519, 389], "shock": [767, 449]};
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // ---------- road names ----------
