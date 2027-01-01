@@ -41,5 +41,10 @@ rep("n:'Unitary Plan Wind Tunnel'","n:'Ames: Unitary Plan tunnel'")
 rep("n:'Ames wind tunnels'","n:'Ames: 40×80 and 80×120 tunnel'")
 rep("part of the Ames wind tunnels marked nearby.","separate from the 40×80 and 80×120 tunnel marked nearby.")
 rep("The Unitary Plan Wind Tunnel, which has its own pin, is one of these Ames tunnel complexes, not a separate facility from Ames.","This is one tunnel complex at Ames. The Unitary Plan tunnel, pinned nearby, is another.")
+# Civic Center story
+j=s.index("{id:'civic'");k=s.index("w:'",j);e=s.index("',r:[",k)
+s=s[:k]+"w:"+json.dumps("Opened on Castro Street in 1991: a four-storey complex holding a new City Hall and the 600-seat Mountain View Center for the Performing Arts, designed by the San Francisco firm of William Turnbull. It shares a plaza with the public library, and TheatreWorks and Peninsula Youth Theatre are among the theatre’s home companies. Pioneer Park behind it was the town’s first cemetery. The park’s rock garden was a gift from the sister city of Iwata to mark the new City Hall. The town hall of 1909, which has its own pin, served until 1959. Where the city offices sat between then and 1991 was not found. In 2026 the city asked firms to bid on remodelling City Hall and the arts centre, including accessibility and building systems, with construction aimed for late 2027. No contract award was found.",ensure_ascii=False)+s[e+1:]
+s=s[:j]+s[j:].replace("r:['mvha','wmv']","r:['mvha','wmv','ccremodel']",1)
+rep('const SRC=[\n','const SRC=[\n'+json.dumps(['ccremodel','Civic Center Remodels, Project 27-35 (CLEATUS bid listing)','https://www.cleat.ai/government/contracts/civic-center-remodels-project-27-35-5i96','A third-party copy of the city’s request for proposals.'],ensure_ascii=False)+',\n')
 open('site/index.html','w').write(s)
 print('roadfix done')
