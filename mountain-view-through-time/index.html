@@ -139,6 +139,20 @@ const GEO={"W":1340,"H":2572,"roads":{"us101":[[76.4,-2.9],[125.9,55.9],[171.4,1
 // ---------- sources ----------
 const topo=(ids,box='-13594892.8,4492629.2,-13584874.1,4496973.0')=>`https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=${box}&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B${ids}%5D%7D&f=image`;
 const SRC=[
+["imai1", "New school name honors Amy Imai (Mountain View Voice, 2021)", "https://www.mv-voice.com/news/2021/09/14/a-powerful-legacy-new-school-name-honors-community-activist-amy-imai-who-spent-wwii-in-internment-camp/", "Amy Imai’s life."],
+["imai2", "Huff no more (Mountain View Voice, 2021)", "https://www.mv-voice.com/news/2021/06/21/huff-no-more-mountain-view-whisman-board-renames-school-after-amy-imai/", "The renaming vote."],
+["huff", "Parents urge board to rename Huff (Mountain View Voice, 2020)", "https://www.mv-voice.com/news/2020/07/01/parents-urge-school-board-to-rename-huff-elementary-school/", "Who Frank Huff was."],
+["oracle", "Renaming of local school (MVHS Oracle)", "https://mvhsoracle.com/20258/features/renaming-of-local-school-prompts-reckoning-with-problematic-past", "How the renaming began."],
+["mistral", "Class in session at new Mistral Elementary (Mountain View Voice, 2015)", "https://www.mv-voice.com/news/2015/08/20/class-in-session-at-new-mistral-elementary/", "Opening of Mistral."],
+["dana", "Dana Street School (Old Mountain View Neighborhood Association)", "https://www.omvna.org/history-corner-dana-street-school/", "Edith Landels and Victorine Klein."],
+["pact15", "New school could close Stevenson PACT (Mountain View Voice, 2015)", "https://www.mv-voice.com/news/2015/02/27/new-school-could-close-down-stevenson-pact/", "Whisman, Slater and PACT."],
+["vname", "New school to be named after Jose Antonio Vargas (Mountain View Voice, 2018)", "https://www.mv-voice.com/news/2018/06/08/new-school-to-be-named-after-jose-antonio-vargas/", "The name."],
+["vground", "New Whisman school needs a name (Mountain View Voice, 2018)", "https://www.mv-voice.com/news/2018/04/26/new-whisman-school-needs-a-name/", "Groundbreaking."],
+["lah", "A History of Public Education in Los Altos Hills (Town of Los Altos Hills)", "https://www.losaltoshills.ca.gov/Archive/ViewFile/Item/55", "Loyola, Covington and Bullis."],
+["midpen", "Alta Vista and Awalt (Midpeninsula Post, 2021)", "https://midpenpost.org/2021/11/11/los-altos-alta-vista-and-awalt-meet-the-man-who-wants-to-restore-mountain-view-highs-name/", "The 1980 closure vote."],
+["greene", "Board renames two schools (Palo Alto Daily Post, 2018)", "https://padailypost.com/2018/03/28/board-renames-2-schools-terman-become-fletcher-jordans-new-name-greene/", "Greene and Fletcher."],
+["terman", "Terman Middle School (Wikipedia)", "https://en.wikipedia.org/wiki/Terman_Middle_School", "Jordan and Terman."],
+["jls", "Jane Lathrop Stanford Middle School (Wikipedia)", "https://en.wikipedia.org/wiki/Jane_Lathrop_Stanford_Middle_School", "Wilbur and JLS."],
 ["ameswt", "Moffett Field history (NASA Ames Historic Preservation)", "https://historicproperties.arc.nasa.gov/h3historysite/three", "Wind tunnel dates."],
 ["nasawt", "The world\u2019s largest wind tunnel (NASA)", "https://www.nasa.gov/image-article/behold-worlds-largest-wind-tunnel/", "The 40-by-80-foot tunnel."],
 ["mfp", "Master Facilities Plan 2019–2029, Conditions Analysis (Mountain View Whisman School District)", "https://www.mvwsd.org/district_business/facilities/master_facilities_plan_2019-2029", "Campus construction years."],
@@ -271,7 +285,8 @@ const STEPS=[
 {d:'1910s',t:'The Valley of Heart’s Delight',s:1899,pop:[1910,1161],p:[
  'By 1915 boosters were calling the county the Valley of the Heart’s Delight.[sjsu]',
  'A pickle plant opened in 1915, the same year the Prune and Apricot Exposition began.[mvha]',
- 'A 1913 state law barred many Japanese and Chinese farmers from owning land.[city]'],n:'No new survey of this decade is used. Roads are as of 1899.'},
+ 'A 1913 state law barred many Japanese and Chinese farmers from owning land.[city]',
+ 'The Dana Street School opened in June 1917, a year after Edith Landels began a kindergarten in a Castro Street storefront.[dana]'],n:'No new survey of this decade is used. Roads are as of 1899.'},
 {d:'1920s',t:'Fruit, and a failed port',s:1899,pop:[1920,1888],p:[
  'The South Shore Port Company dredged at Jagels Landing in 1920. It was bankrupt by 1927.[mvha]',
  'The high school moved to a larger campus on Castro Street in 1924.[mvha]',
@@ -283,15 +298,19 @@ const STEPS=[
 {d:'1940s',t:'War, and the first modern survey',s:1943,pop:[1940,3946],p:[
  'Japanese American residents were forcibly removed in 1942, and some lost their property for good.[city]',
  'The Navy took Moffett Field back from the Army the same year.[nasa]',
- 'The 1943 survey shows levees already enclosing much of the old marsh.[u1943]']},
+ 'The 1943 survey shows levees already enclosing much of the old marsh.[u1943]',
+ 'Escuela Avenue School, now the Castro and Mistral campus, opened in 1948.[cpark]']},
 {d:'1950s',t:'Orchards meet silicon',s:1953,pop:[1950,6563],p:[
  'Shockley’s semiconductor laboratory opened in 1956 in a former apricot shed at 391 San Antonio Road.[chm][ieee]',
  'The city adopted a charter in 1952 and began annexing nearby land.[city]',
- 'The 1953 survey still prints orchards right up to the edge of town.[u1953]']},
+ 'The 1953 survey still prints orchards right up to the edge of town.[u1953]',
+ 'New schools went up across the new neighbourhoods, among them Theuerkauf, Bubb, Monta Loma, Graham and Huff.[sfip]',
+ 'Escuela Avenue School was renamed for Mariano Castro in 1959.[cpark]']},
 {d:'1960s',t:'Nearly five times bigger in ten years',s:1961,pop:[1960,30889],p:[
  'The census count went from 6,563 in 1950 to 30,889 in 1960.[census]',
  'The Stevens Creek Freeway, Highway 85, opened in December 1965.[w85][ca85]',
- 'In 1969 Bailey Avenue was widened into a six-lane road, now Shoreline Boulevard. 115 families were displaced.[city]']},
+ 'In 1969 Bailey Avenue was widened into a six-lane road, now Shoreline Boulevard. 115 families were displaced.[city]',
+ 'Awalt High School opened on Truman Avenue.[mvtl]']},
 {d:'1970s',t:'Garbage builds a park',s:1973,pop:[1970,54132],p:[
  'The city raised low bayfront land with San Francisco’s garbage, which also helped pay for the future park.[mvv]',
  'The 1973 revision is the first sheet here to show Central Expressway and the Middlefield Road link.[u1973]',
@@ -299,7 +318,8 @@ const STEPS=[
 {d:'1980s',t:'Shoreline opens',s:1981,pop:[1980,58655],p:[
  'Shoreline park opened in 1983, mostly over the closed landfill.[shore]',
  'Shoreline Amphitheatre followed in 1986.[amph]',
- 'The Rengstorff House moved to its present spot in the park in 1986.[reng]']},
+ 'The Rengstorff House moved to its present spot in the park in 1986.[reng]',
+ 'The old Mountain View High School on Castro Street closed in 1981, and Awalt took its name.[mvtl][midpen]']},
 {d:'1990s',t:'The Navy leaves, Google arrives',s:1991,pop:[1990,67460],p:[
  'The Navy handed Moffett Field to NASA in 1994.[nasa]',
  'Google moved to Mountain View in 1999.[mvha]',
@@ -311,11 +331,13 @@ const STEPS=[
 {d:'2010s',t:'Housing takes centre stage',s:1991,pop:[2010,74066],p:[
  'Voters passed rent control in 2016.[city]',
  'A 2017 plan for North Bayshore aimed for 9,850 new homes.[city]',
- 'NASA leased the airfield and Hangar One to Planetary Ventures in 2014.[nasa]'],n:'Built-up land is from the 1991 survey, the last one used. The North Bayshore office area is approximate.'},
+ 'NASA leased the airfield and Hangar One to Planetary Ventures in 2014.[nasa]',
+ 'Gabriela Mistral Elementary opened in 2015 and Jose Antonio Vargas Elementary in 2019.[mistral][vargas]'],n:'Built-up land is from the 1991 survey, the last one used. The North Bayshore office area is approximate.'},
 {d:'2020s',t:'Electric trains, restored hangar',s:1991,pop:[2020,82376],p:[
  'Google’s Bay View campus opened on 17 May 2022.[bayv]',
  'Castro Street closed to cars in 2020 and became a permanent pedestrian mall in 2022.[mvha]',
- 'Caltrain went fully electric in September 2024, and Hangar One’s restoration finished in December 2025.[cal][nasa]'],n:'Built-up land is from the 1991 survey, the last one used. Office areas are approximate.'},
+ 'Caltrain went fully electric in September 2024, and Hangar One’s restoration finished in December 2025.[cal][nasa]',
+ 'In 2021 Huff School was renamed for Amy Imai, who was born in Mountain View and held at Heart Mountain during the Second World War, after a pupil turned up Frank Huff’s views on immigration.[imai2][oracle]'],n:'Built-up land is from the 1991 survey, the last one used. Office areas are approximate.'},
 ];
 // ---------- roads, rail, water ----------
 // seg:[geometry key, from step, to step]; basis S surveyed, D documented date, A approximate
