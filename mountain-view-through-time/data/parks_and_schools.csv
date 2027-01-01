@@ -34,7 +34,7 @@ park,Greenwood Manor Park,2020s,37.36907,-122.05127,A,"Today’s park, from Open
 park,Greer Park,2020s,37.44214,-122.11808,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Henry W. Seale Park,2020s,37.43551,-122.11855,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Heritage Oaks Park,2020s,37.35901,-122.08672,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-park,Heritage Park,2020s,37.41372,-122.09192,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+park,Heritage Park,2010s,37.41372,-122.09192,D,Dedicated on 10 December 2016.
 park,Hetch-Hetchy Trail,2020s,37.4014,-122.06441,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Hillview Park,2020s,37.37997,-122.11257,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Hoover Park,2020s,37.43035,-122.12885,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
@@ -63,7 +63,7 @@ park,Murphy Park,2020s,37.38195,-122.02618,A,"Today’s park, from OpenStreetMap
 park,Nimitz School Park,2020s,37.34758,-122.03506,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Orchard Gardens Park,2020s,37.39981,-122.02382,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Ortega Park,2020s,37.34217,-122.02559,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-park,Pioneer Park,1990s,37.38951,-122.08322,S,"A park here is printed on the 1991 survey and not on the 1981 one, so it dates from between those years."
+park,Pioneer Park,1960s,37.38951,-122.08322,D,The Mountain View Cemetery was turned into Pioneer Memorial Park in 1966.
 park,Pyramid Park,2020s,37.3928,-122.05559,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Ramos Park,2020s,37.42602,-122.1095,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Redwood Square,2020s,37.37476,-122.03163,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
@@ -93,16 +93,16 @@ park,Vista Slope,2020s,37.42579,-122.08358,A,"Today’s park, from OpenStreetMap
 park,Washington Park,2020s,37.3772,-122.04056,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 park,Whisman School Park,1990s,37.40079,-122.06695,S,"A park here is printed on the 1991 survey and not on the 1981 one, so it dates from between those years."
 park,Wyandotte Park,2020s,37.417,-122.09541,A,"Today’s park, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Almond Elementary School,2020s,37.38317,-122.10115,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Alta Vista High School,1960s,37.36037,-122.06376,S,"Awalt High School, on this campus, is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
-school,Amy Imai Elementary School,1960s,37.37447,-122.07506,S,"A school on this site, then called Huff School, is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
+school,Almond Elementary School,1950s,37.38317,-122.10115,D,The Los Altos School District’s history gives 1957.
+school,Alta Vista High School,1960s,37.36037,-122.06376,A,On the campus that opened as Awalt High School in 1961. No date was found for Alta Vista itself.
+school,Amy Imai Elementary School,1950s,37.37447,-122.07506,D,"Built in 1958 as Frank L. Huff School, according to the district’s 2010 facilities plan. It was closed and partly leased out for years, then reopened in the late 1990s."
 school,Art School of San Francisco Bay,2020s,37.41414,-122.09328,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Art School of San Francisco Bay,2020s,37.4147,-122.09015,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Athena Academy,2020s,37.41484,-122.10488,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Athena Academy;Tosha,2020s,37.41484,-122.10488,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Barron Park Elementary School,2020s,37.41292,-122.13731,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Benjamin Bubb Elementary School,1960s,37.37819,-122.0818,S,"A school is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
-school,Bishop Elementary,2020s,37.38651,-122.02411,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+school,Barron Park Elementary School,1990s,37.41292,-122.13731,D,Added to the Palo Alto district in 1998.
+school,Benjamin Bubb Elementary School,1950s,37.37819,-122.0818,D,The district’s 2010 facilities plan says Bubb was built in 1953. It is first printed on the 1961 survey.
+school,Bishop Elementary,1950s,37.38651,-122.02411,A,"Opened in 1950, according to a search summary of the district’s history page."
 school,Bowman School,2020s,37.40272,-122.1279,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Bowman School (West),2020s,37.40117,-122.12908,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Bridges Community Church;Los Altos Christian Schools,2020s,37.35962,-122.10003,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
@@ -114,8 +114,8 @@ school,Challenger Middlefield Elementary School,2020s,37.42043,-122.11145,A,"Tod
 school,Challenger School - Sunnyvale,2020s,37.35534,-122.0424,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Cherry Chase Elementary School,2020s,37.36592,-122.05672,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Cogswell Polytechnical College,2020s,37.40812,-122.02393,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Covington Elementary School,2020s,37.37151,-122.10666,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Crittenden Middle School,1950s,37.41066,-122.08559,S,"A school is printed on the 1953 survey and not on the 1943 one, so it dates from between those years."
+school,Covington Elementary School,1950s,37.37151,-122.10666,D,The Los Altos School District’s history says Covington was built in 1950 as its first junior high.
+school,Crittenden Middle School,1940s,37.41066,-122.08559,D,The district’s 2010 facilities plan says the campus was built in 1948.
 school,Cumberland Elementary School,2020s,37.36662,-122.04382,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Cupertino Middle School,2020s,37.33935,-122.05814,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,De Anza School,2020s,37.43495,-122.11719,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
@@ -127,55 +127,55 @@ school,East Side Preparatory,2020s,37.46378,-122.13157,A,"Today’s school, from
 school,Eastside Preparatory School,2020s,37.46397,-122.13044,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Edison Brentwood Academy,2020s,37.46167,-122.13328,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Edison Ronald McNair Academy,2020s,37.46214,-122.1308,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Edith Landels Elementary School,1960s,37.38787,-122.07186,S,"A school is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
-school,Egan Junior High School,2020s,37.39577,-122.11636,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+school,Edith Landels Elementary School,1950s,37.38787,-122.07186,D,The district’s 2010 facilities plan says the campus was built in 1959.
+school,Egan Junior High School,1950s,37.39577,-122.11636,D,The Los Altos School District’s history gives 1957.
 school,El Carmelo Elementary School,2020s,37.42508,-122.13003,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Ellen Fletcher Middle School,2020s,37.4031,-122.12648,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Ellis Elementary School,2020s,37.36916,-122.02399,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+school,Ellen Fletcher Middle School,2020s,37.4031,-122.12648,A,"This was Terman Junior High, which closed in 1978 and reopened as a middle school in 2001. No first opening year was found, so it is shown only in the 2020s."
+school,Ellis Elementary School,1950s,37.36916,-122.02399,A,"Opened in 1953, according to a search summary of the district’s history page."
 school,FUHSD Parent Education Campus,2020s,37.3543,-122.03749,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Fairmeadow Elementary School,2020s,37.42212,-122.11725,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Foothill College,2020s,37.36131,-122.12837,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Foothill College Sunnyvale Center,2020s,37.40479,-122.02879,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Frank S. Greene Jr. Middle School,2020s,37.43847,-122.1347,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Freestyle Academy,1960s,37.36065,-122.06488,S,"Awalt High School, on this campus, is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
-school,Fremont High School,2020s,37.35402,-122.0353,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Gardner Bullis Elementary School,2020s,37.38115,-122.13044,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Georgina P. Blach Intermediate School,2020s,37.3639,-122.08169,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,German International School of Silicon Valley,1960s,37.39995,-122.06743,S,"A school on this site, then Whisman School, is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
+school,Frank S. Greene Jr. Middle School,1930s,37.43847,-122.1347,A,"Opened as Jordan Junior High. Sources disagree on the year: 1937 or 1923. It closed in 1985, reopened in 1991 and was renamed in 2018."
+school,Freestyle Academy,1960s,37.36065,-122.06488,A,On the campus that opened as Awalt High School in 1961. No date was found for Freestyle Academy itself.
+school,Fremont High School,1920s,37.35402,-122.0353,D,Opened in 1923 as West Side Union High School.
+school,Gardner Bullis Elementary School,2000s,37.38115,-122.13044,D,Opened in 2009.
+school,Georgina P. Blach Intermediate School,1950s,37.3639,-122.08169,D,The Los Altos School District’s history gives 1957.
+school,German International School of Silicon Valley,1960s,37.39995,-122.06743,D,"A school on this site, Whisman School, is printed on the 1961 survey. The German International School moved here in July 2000."
 school,Gideon Hausner Jewish Day School,2020s,37.41334,-122.10417,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Greendell Elementary School,2020s,37.41559,-122.10618,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Helios School,2020s,37.36869,-122.02683,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Henry M. Gunn High School,2020s,37.40267,-122.13423,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Hoover Elementary School,2020s,37.41855,-122.11447,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+school,Henry M. Gunn High School,1960s,37.40267,-122.13423,D,Opened in August 1964.
+school,Hoover Elementary School,1970s,37.41855,-122.11447,A,"First classes began in May 1974, at an earlier site."
 school,Hope Technology School,2020s,37.44744,-122.1179,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,International School of the Peninsula,2020s,37.42635,-122.12311,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Isaac Newton Graham Middle School,1960s,37.38176,-122.0847,S,"A school is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
-school,Jane Lathrop Stanford Middle School,2020s,37.42057,-122.11796,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Jose Antonio Vargas Elementary School,1950s,37.39431,-122.06151,S,"A school on this site, then Slater School, is printed on the 1953 survey and not on the 1943 one, so it dates from between those years."
+school,Isaac Newton Graham Middle School,1950s,37.38176,-122.0847,D,The district’s 2010 facilities plan says the campus was built in 1957.
+school,Jane Lathrop Stanford Middle School,1950s,37.42057,-122.11796,D,Founded in 1953 as Ray Lyman Wilbur Junior High.
+school,Jose Antonio Vargas Elementary School,1950s,37.39431,-122.06151,D,"The district’s Slater campus was built here in 1952. The school later closed, and the new Vargas Elementary opened in August 2019."
 school,Juana Briones Elementary School,2020s,37.40733,-122.12973,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Keeum Christian Academy,2020s,37.39929,-122.10914,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Kehillah Jewish High School,2020s,37.42485,-122.1047,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Keys School,2020s,37.41616,-122.12808,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Keys School,2020s,37.43082,-122.12749,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Khan Lab School,2020s,37.39652,-122.08399,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+school,Khan Lab School,2010s,37.39652,-122.08399,A,Khan Lab School was founded in 2014. The year it took this site was not found.
 school,Los Altos Christian Schools,2020s,37.3599,-122.10044,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Los Altos High School,1950s,37.38684,-122.10908,D,Opened in the mid-1950s (sources give 1954 to 1956). The school is printed on the 1961 survey and not on the 1953 one.
-school,Loyola Elementary School,2020s,37.36051,-122.09269,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Mariano Castro Elementary School,1950s,37.39473,-122.0937,S,"A school on this site is printed on the 1953 survey and not on the 1943 one, so it dates from between those years."
+school,Los Altos High School,1950s,37.38684,-122.10908,D,Opened in 1954 according to the Mountain View Historical Association; another source gives 1956.
+school,Loyola Elementary School,1940s,37.36051,-122.09269,D,The Los Altos School District’s history says construction began in 1949 and children were attending by that September.
+school,Mariano Castro Elementary School,1940s,37.39473,-122.0937,D,Opened in 1948 as Escuela Avenue School and renamed for Mariano Castro in 1959. The district’s 2010 facilities plan says the campus was built in 1947.
 school,Mid Peninsula Education Center,2020s,37.43936,-122.13346,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Miramonte Christian School,2020s,37.3614,-122.08104,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Miramonte School,1950s,37.39718,-122.08719,S,"A school here is printed on the 1953 survey and not on the 1943 one, so it dates from between those years."
-school,Monta Loma Elementary School,1960s,37.40888,-122.09902,S,"A school is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
+school,Monta Loma Elementary School,1950s,37.40888,-122.09902,D,"The district’s 2010 facilities plan says the school was built in 1955, with additions to 1962. It was refurbished after a fire in 1980."
 school,Montclaire Elementary School,2020s,37.34222,-122.08246,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Mountain View Academy,1950s,37.39393,-122.08524,S,"A school building on this site is printed on the 1953 survey and not on the 1943 one, so it dates from between those years."
-school,Mountain View High School,1960s,37.35905,-122.06642,S,"Awalt High School, on this campus, is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
+school,Mountain View Academy,1950s,37.39393,-122.08524,D,The Adventist academy dates from 1906; its present buildings on Shoreline Boulevard were finished in 1967. A school building here is on the 1953 survey.
+school,Mountain View High School,1960s,37.35905,-122.06642,D,"Opened in 1961 as Awalt High School. It took the Mountain View High name in 1981, when the old school on Castro Street closed."
 school,Mountain View Los Altos Adult Education,2020s,37.39854,-122.07506,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Mountain View Parent Nursery School,2020s,37.35755,-122.07027,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Mountain View-Los Altos Montessori Children's Centerter,2020s,37.39689,-122.10376,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Narobi College,2020s,37.47162,-122.13411,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Nimitz Elementary School,2020s,37.34758,-122.03577,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Oak Avenue Elementary School,2020s,37.35797,-122.07145,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Ohlone Elementary School,2020s,37.43922,-122.12281,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+school,Oak Avenue Elementary School,1950s,37.35797,-122.07145,D,The Los Altos School District’s history gives 1958.
+school,Ohlone Elementary School,1960s,37.43922,-122.12281,A,It was called Ohlones until 1971. Sources give both 1969 and 1975 for its start.
 school,Our Lady of the Rosary School,2020s,37.42687,-122.12328,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Pacific Graduate School of Psychology,2020s,37.4287,-122.10772,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Palo Alto Preparatory School,2020s,37.41729,-122.0982,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
@@ -183,17 +183,17 @@ school,Palo Verde Elementary School,2020s,37.43086,-122.11423,A,"Today’s schoo
 school,Pinewood School,2020s,37.36742,-122.10577,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Pinewood School - Lower Campus,2020s,37.36484,-122.10251,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Saint Cyprian Elementary School,2020s,37.38082,-122.05062,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Saint Francis High School,1960s,37.36883,-122.08482,S,"St Francis High is printed on the 1961 survey and not on the 1953 one, so it dates from between those years. The 1953 sheet shows St Joseph’s School on the same grounds."
-school,Saint Joseph's School,1960s,37.38505,-122.08831,S,"The school is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
+school,Saint Francis High School,1950s,37.36883,-122.08482,D,"Opened in September 1955, run by the Brothers of Holy Cross."
+school,Saint Joseph's School,1950s,37.38505,-122.08831,A,A school listing gives 1952 as the founding year. Another timeline says construction on Miramonte Avenue was in 1948.
 school,Saint Nicholas School,2020s,37.36249,-122.11624,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Saint Simon Parish School,2020s,37.34767,-122.07938,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Santa Rita Elementary School,2020s,37.39389,-122.12281,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
+school,Santa Rita Elementary School,1950s,37.39389,-122.12281,D,The Los Altos School District’s history gives 1957.
 school,School for Independant Learning,2020s,37.39938,-122.11405,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Sequoia Academy,2020s,37.42025,-122.10151,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Serra School,2020s,37.34339,-122.04435,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Silicon Valley International School,2020s,37.45247,-122.12512,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,South Peninsula Hebrew Day School,2020s,37.34974,-122.05749,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Springer Elementary School,1960s,37.37198,-122.09447,S,"A school is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
+school,Springer Elementary School,1950s,37.37198,-122.09447,D,The Los Altos School District’s history gives 1955.
 school,Stevenson PACT Elementary School,2020s,37.40352,-122.08405,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Stocklmeir School,2020s,37.34391,-122.02725,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Stratford School,2020s,37.4412,-122.13169,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
@@ -202,7 +202,7 @@ school,Stratford School Washington Park,2020s,37.37593,-122.03997,A,"Today’s s
 school,Summit Denali High School,2020s,37.39671,-122.02618,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Sunnyvale Middle School,2020s,37.36103,-122.05228,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,The Girls' Middle School,2020s,37.43551,-122.10991,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
-school,Theuerkauf Elementary School,1960s,37.40526,-122.08423,S,"A school is printed on the 1961 survey and not on the 1953 one, so it dates from between those years."
+school,Theuerkauf Elementary School,1950s,37.40526,-122.08423,D,The district’s 2010 facilities plan says the school was built in 1952.
 school,Union Academy,1950s,37.39421,-122.0847,S,"A school building on this site is printed on the 1953 survey and not on the 1943 one, so it dates from between those years."
 school,Vargas Elementary School,2020s,37.38068,-122.0482,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."
 school,Ventana School,2020s,37.36427,-122.10506,A,"Today’s school, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s."

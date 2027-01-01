@@ -28,6 +28,52 @@ for n in ['Cooper Park','Crittenden School Park','Cuesta Park','Fairmont Park','
 P['Rengstorff Park']=[10,'Began as the city Recreation Center park; its pool opened in 1959. It was renamed Rengstorff Park in 1970. The 1961 survey prints “Recreation Center” here.','D',['mvha','u1961']]
 P['Eagle Park']=[13,'Laid out on the old high school campus, which was demolished in 1987.','D',['mvha','u1991']]
 P['Shoreline Park']=[13,'Opened in 1983, mostly over a closed landfill.','D',['shore']]
+# ---- documented opening dates (research of 1 January 2027) ----
+def D(period,text,src,b='D'): return [period,text,b,src]
+PLAN='The district’s 2010 facilities plan says '
+LASD='The Los Altos School District’s history '
+DOC={
+ 'Benjamin Bubb':D(10,PLAN+'Bubb was built in 1953. It is first printed on the 1961 survey.',['sfip','u1961']),
+ 'Mariano Castro':D(9,'Opened in 1948 as Escuela Avenue School and renamed for Mariano Castro in 1959. '+PLAN+'the campus was built in 1947.',['cpark','sfip']),
+ 'Crittenden Middle':D(9,PLAN+'the campus was built in 1948.',['sfip']),
+ 'Theuerkauf':D(10,PLAN+'the school was built in 1952.',['sfip']),
+ 'Monta Loma Elementary':D(10,PLAN+'the school was built in 1955, with additions to 1962. It was refurbished after a fire in 1980.',['sfip']),
+ 'Isaac Newton Graham':D(10,PLAN+'the campus was built in 1957.',['sfip']),
+ 'Amy Imai':D(10,'Built in 1958 as Frank L. Huff School, according to the district’s 2010 facilities plan. It was closed and partly leased out for years, then reopened in the late 1990s.',['sfip']),
+ 'Edith Landels':D(10,PLAN+'the campus was built in 1959.',['sfip']),
+ 'Jose Antonio Vargas':D(10,'The district’s Slater campus was built here in 1952. The school later closed, and the new Vargas Elementary opened in August 2019.',['sfip','vargas']),
+ 'German International':D(11,'A school on this site, Whisman School, is printed on the 1961 survey. The German International School moved here in July 2000.',['u1961','gissv']),
+ 'Loyola Elementary':D(9,LASD+'says construction began in 1949 and children were attending by that September.',['lasd']),
+ 'Covington':D(10,LASD+'says Covington was built in 1950 as its first junior high.',['lasd']),
+ 'Springer':D(10,LASD+'gives 1955.',['lasd']),
+ 'Almond':D(10,LASD+'gives 1957.',['lasd']),
+ 'Santa Rita':D(10,LASD+'gives 1957.',['lasd']),
+ 'Egan':D(10,LASD+'gives 1957.',['lasd']),
+ 'Georgina P. Blach':D(10,LASD+'gives 1957.',['lasd']),
+ 'Oak Avenue':D(10,LASD+'gives 1958.',['lasd']),
+ 'Gardner Bullis':D(15,'Opened in 2009.',['lasdw']),
+ 'Los Altos High':D(10,'Opened in 1954 according to the Mountain View Historical Association; another source gives 1956.',['mvtl','lahs']),
+ 'Mountain View High School':D(11,'Opened in 1961 as Awalt High School. It took the Mountain View High name in 1981, when the old school on Castro Street closed.',['mvtl']),
+ 'Alta Vista':D(11,'On the campus that opened as Awalt High School in 1961. No date was found for Alta Vista itself.',['mvtl'],'A'),
+ 'Freestyle':D(11,'On the campus that opened as Awalt High School in 1961. No date was found for Freestyle Academy itself.',['mvtl'],'A'),
+ 'Saint Francis':D(10,'Opened in September 1955, run by the Brothers of Holy Cross.',['stfr']),
+ "Saint Joseph's School":D(10,'A school listing gives 1952 as the founding year. Another timeline says construction on Miramonte Avenue was in 1948.',['stjo'],'A'),
+ 'Mountain View Academy':D(10,'The Adventist academy dates from 1906; its present buildings on Shoreline Boulevard were finished in 1967. A school building here is on the 1953 survey.',['mva','u1953']),
+ 'Khan Lab':D(16,'Khan Lab School was founded in 2014. The year it took this site was not found.',['khan'],'A'),
+ 'Henry M. Gunn':D(11,'Opened in August 1964.',['gunn']),
+ 'Jane Lathrop Stanford':D(10,'Founded in 1953 as Ray Lyman Wilbur Junior High.',['pausd']),
+ 'Frank S. Greene':D(8,'Opened as Jordan Junior High. Sources disagree on the year: 1937 or 1923. It closed in 1985, reopened in 1991 and was renamed in 2018.',['pausd'],'A'),
+ 'Ellen Fletcher':D(17,'This was Terman Junior High, which closed in 1978 and reopened as a middle school in 2001. No first opening year was found, so it is shown only in the 2020s.',['pausd'],'A'),
+ 'Hoover Elementary':D(12,'First classes began in May 1974, at an earlier site.',['hoover'],'A'),
+ 'Barron Park Elementary':D(14,'Added to the Palo Alto district in 1998.',['pausd']),
+ 'Ohlone':D(11,'It was called Ohlones until 1971. Sources give both 1969 and 1975 for its start.',['pausd'],'A'),
+ 'Bishop':D(10,'Opened in 1950, according to a search summary of the district’s history page.',['sesd'],'A'),
+ 'Ellis':D(10,'Opened in 1953, according to a search summary of the district’s history page.',['sesd'],'A'),
+ 'Fremont High':D(7,'Opened in 1923 as West Side Union High School.',['fremont']),
+ 'Homestead':D(11,'Opened in 1962, according to a search summary of the high school district’s history page.',['fuhsd'],'A'),
+}
+PDOC={'Pioneer Park':D(11,'The Mountain View Cemetery was turned into Pioneer Memorial Park in 1966.',['mvtl']),
+ 'Heritage Park':D(16,'Dedicated on 10 December 2016.',['jlee'])}
 places=json.load(open('wide/places.preclick.json'))
 for p in places:
     kind,name=p[0],p[1]
@@ -36,6 +82,8 @@ for p in places:
     else:
         for k,v in S.items():
             if name.startswith(k): d=v
+    for k,v in (DOC if kind=='school' else PDOC).items():
+        if name.startswith(k): d=v
     if not d: d=[17,f'Today’s {kind}, from OpenStreetMap. No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s.','A',['osm']]
     p[2]=d[0]; p[5:]=d[1:]
 json.dump(places,open('site/places.json','w'),separators=(',',':'),ensure_ascii=False)
@@ -103,4 +151,9 @@ for rid,txt,src in [('central','It became a county expressway around 1962.','cex
     a=s.index("{id:'%s',"%rid); w=s.index(",w:'",a)+4; e=s.index("'",w); assert '\\' not in s[w:e]
     r=s.index("r:[",e)+3
     s=s[:w]+s[w:e]+' '+txt+s[e:r]+"'%s',"%src+s[r:]
+a=s.index("{id:'losaltos',"); w=s.index(",w:'",a)+4; e=s.index("'",w); s=s[:w]+'Southern Pacific built this line, the Mayfield Cutoff, between 1906 and 1908. Los Altos was planned around it: the first station in 1907 was two boxcars, and a depot followed in 1913. Peninsular Railway trolleys shared the route, running hourly from 1910 until about 1934 (sources give 1933 to 1935). Steam-era commuter trains continued after them, and service through Los Altos ended in January 1964. Freight included traffic on a private spur to Kaiser Cement’s Permanente quarry, and the southern part still serves as a freight line. North of there the rails came up, and Foothill Expressway was being built on the route by 1966. It is on the 1943, 1953 and 1961 surveys.'+s[e:]
+r=s.index("r:[",w); e=s.index("]",r); s=s[:r]+"r:['mayfcut','lastn','penin','u1943','u1961','u1973'"+s[e:]
+NEW={'sfip': ('Student Facilities Improvement Plan, 2010 (Mountain View Whisman School District)', 'https://cdnsm5-ss12.sharpschool.com/UserFiles/Servers/Server_418774/File/District%20Business/Facilities/School%20Facilities%20Master%20Plan/sfip_presented_to_board_6may2010.pdf', 'School construction years.'), 'lasd': ('Our History (Los Altos School District)', 'https://www.lasdschools.org/ourhistory', 'School opening years.'), 'lasdw': ('Los Altos School District (Wikipedia)', 'https://en.wikipedia.org/wiki/Los_Altos_School_District', 'Gardner Bullis opening.'), 'mvtl': ('Mountain View History Timeline (Mountain View Historical Association)', 'https://www.mountainviewhistorical.org/mountain-view-history-timeline/', 'High schools and parks.'), 'vargas': ('Vargas Elementary opens (Mountain View Voice, 2019)', 'https://www.mv-voice.com/news/2019/08/19/at-long-last-mountain-view-whismans-new-vargas-elementary-school-opens-its-doors/', 'Opening date.'), 'gissv': ('German International School of Silicon Valley (Wikipedia)', 'https://en.wikipedia.org/wiki/German_International_School_of_Silicon_Valley', 'Move to the Whisman site.'), 'stfr': ('Saint Francis High School (Wikipedia)', 'https://en.wikipedia.org/wiki/Saint_Francis_High_School_(Mountain_View,_California)', 'Opening date.'), 'stjo': ('St. Joseph School profile (Private School Review)', 'https://www.privateschoolreview.com/st-joseph-school-mountain-view-profile', 'Founding year.'), 'mva': ('Mountain View Academy (Wikipedia)', 'https://en.wikipedia.org/wiki/Mountain_View_Academy_(Mountain_View,_California)', 'School history.'), 'khan': ('Khan Lab School (NAIS directory)', 'https://www.nais.org/school-directory/school/41449', 'Founding year.'), 'gunn': ('Gunn High School (Wikipedia)', 'https://en.wikipedia.org/wiki/Gunn_High_School', 'Opening date.'), 'pausd': ('Palo Alto Unified School District (Wikipedia)', 'https://en.wikipedia.org/wiki/Palo_Alto_Unified_School_District', 'School histories.'), 'hoover': ('Our History (Hoover Elementary)', 'https://hoover.pausd.org/about-us/our-history', 'First classes.'), 'sesd': ('School History (Sunnyvale School District)', 'https://bishop.sesd.org/about-us/who-we-are/school-history', 'Opening years.'), 'fremont': ('Fremont High School (Wikipedia)', 'https://en.wikipedia.org/wiki/Fremont_High_School_(Sunnyvale,_California)', 'Opening year.'), 'fuhsd': ('District History (Fremont Union High School District)', 'https://www.fuhsd.org/about-us/who-we-are/district-history', 'Opening years.'), 'jlee': ('Mountain View Parks (Juliana Lee)', 'https://julianalee.com/mountain-view/mountain-view-parks.htm', 'Heritage Park dedication.'), 'lastn': ('Los Altos station (Wikipedia)', 'https://en.wikipedia.org/wiki/Los_Altos_station', 'Station and depot dates.'), 'penin': ('Peninsular Railway (Wikipedia)', 'https://en.wikipedia.org/wiki/Peninsular_Railway_(California)', 'Trolley service.')}
+add=''.join(json.dumps([k,*v],ensure_ascii=False)+',\n' for k,v in NEW.items() if f"['{k}'," not in s and f'["{k}",' not in s)
+s=s.replace("const SRC=[\n","const SRC=[\n"+add,1)
 open('site/index.html','w').write(s)
