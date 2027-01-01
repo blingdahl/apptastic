@@ -139,6 +139,8 @@ const GEO={"W":1340,"H":2572,"roads":{"us101":[[76.4,-2.9],[125.9,55.9],[171.4,1
 // ---------- sources ----------
 const topo=(ids,box='-13594892.8,4492629.2,-13584874.1,4496973.0')=>`https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=${box}&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B${ids}%5D%7D&f=image`;
 const SRC=[
+["ameswt", "Moffett Field history (NASA Ames Historic Preservation)", "https://historicproperties.arc.nasa.gov/h3historysite/three", "Wind tunnel dates."],
+["nasawt", "The world\u2019s largest wind tunnel (NASA)", "https://www.nasa.gov/image-article/behold-worlds-largest-wind-tunnel/", "The 40-by-80-foot tunnel."],
 ["mfp", "Master Facilities Plan 2019–2029, Conditions Analysis (Mountain View Whisman School District)", "https://www.mvwsd.org/district_business/facilities/master_facilities_plan_2019-2029", "Campus construction years."],
 ["waldorf", "Waldorf School moving to Mountain View (Mountain View Voice, 2011)", "https://www.mv-voice.com/news/2011/03/22/waldorf-school-moving-to-mountain-view/", "Rengstorff Avenue campus."],
 ["mvlamp", "District Master Plan, 2018 (Mountain View Los Altos High School District)", "https://d16k74nzx9emoe.cloudfront.net/6dfb85b6-c495-4768-a827-760c3eeaf164.pdf", "High school opening years."],
@@ -359,6 +361,7 @@ const ROUTES=[
 // ---------- landmarks ----------
 const ll=(la,lo)=>{const R=180/Math.PI,m=p=>Math.log(Math.tan(Math.PI/4+p/R/2)),N=m(37.445),S=m(37.352);return[(lo+122.125)/.09*1521-76,(N-m(la))/(N-S)*1979-63]};
 const MARKS=[
+{id:'windtunnel',n:'Ames wind tunnels',at:ll(37.41517,-122.06213),f:9,t:17,c:'air',b:'D',w:"Ames Research Center was set up in 1939 and finished its first wind tunnel in 1941. The giant 40-by-80-foot tunnel here opened in June 1944 and was then the largest in the world. An 80-by-120-foot test section was added to it in 1987. Nearby, the Unitary Plan tunnels were built from 1951 to 1956.",r:['ameswt','nasawt']},
 {id:'hp',n:'HP (Hewlett-Packard)',at:[290,690],f:13,t:14,c:'tech',b:'A',w:'Hewlett-Packard offices in the former Mayfield Mall, at Central Expressway and San Antonio Road. The mall closed in 1983 or 1984 and was converted later. Neither the year HP moved in nor the year it left was found, so the dates shown are approximate.',r:['mvha','cmv']},
 {id:'sgi',n:'SGI (Silicon Graphics)',at:ll(37.41425,-122.07746),f:13,t:15,c:'tech',b:'A',w:'Founded in Mountain View in 1981 (a local timeline says 1982). Its North Shoreline headquarters later became the Computer History Museum, and Google took over its Amphitheatre Parkway campus from 2003. The company moved to Sunnyvale at the end of 2006.',r:['sgiw','mvha']},
 {id:'netscape',n:'Netscape',at:ll(37.39635,-122.05641),f:14,t:14,c:'tech',b:'A',w:'The web browser company, founded in April 1994, listed 501 East Middlefield Road as its head office in its 1995 stock filing. It was later bought by AOL. The year it left this address was not found.',r:['netsw','nets1']},
