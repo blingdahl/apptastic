@@ -179,3 +179,4 @@ assert s.count(old)==1
 s=s.replace(old,"path(d[1],'#45423b',3.2)+path(d[1],'#fff',1.6)")
 open('site/index.html','w').write(s)
 exec(open('wide/stories.py').read())
+exec(open('wide/poi.py').read())
