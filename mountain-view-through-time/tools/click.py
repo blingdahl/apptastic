@@ -166,4 +166,6 @@ s=s.replace("const SRC=[\n","const SRC=[\n"+add,1)
 assert s.count("const MARKS=[\n")==1
 s=s.replace("const MARKS=[\n","const MARKS=[\n{id:'windtunnel',n:'Ames wind tunnels',at:ll(37.41517,-122.06213),f:9,t:17,c:'air',b:'D',w:"+json.dumps('Ames Research Center was set up in 1939 and finished its first wind tunnel in 1941. The giant 40-by-80-foot tunnel here opened in June 1944 and was then the largest in the world. An 80-by-120-foot test section was added to it in 1987. Nearby, the Unitary Plan tunnels were built from 1951 to 1956.')+",r:['ameswt','nasawt']},\n")
 s=s.replace("const SRC=[\n","const SRC=[\n"+json.dumps(['ameswt','Moffett Field history (NASA Ames Historic Preservation)','https://historicproperties.arc.nasa.gov/h3historysite/three','Wind tunnel dates.'])+',\n'+json.dumps(['nasawt','The world’s largest wind tunnel (NASA)','https://www.nasa.gov/image-article/behold-worlds-largest-wind-tunnel/','The 40-by-80-foot tunnel.'])+',\n',1)
+assert s.count('register of historic buildings.')==1
+s=s.replace('register of historic buildings.','register of historic buildings. It shows in the 2020s because the building still stands: a property listing from September 2025 offers 124–126 Castro Street, built 1874.')
 open('site/index.html','w').write(s)
