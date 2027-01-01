@@ -19,4 +19,4 @@ csv('sources.csv',['id','title','url','note'],SRC);
 csv('roads_rail_water.csv',['id','name','kind','from','to','basis','notes','sources'],ROUTES.map(r=>[r.id,r.n,r.k,dec(Math.min(...r.seg.map(s=>s[1]))),dec(Math.max(...r.seg.map(s=>s[2]))),r.b,r.w||'',(r.r||[]).join(' ')]));
 const first=new Map();for(const[n,f,found,,t]of JSON.parse(fs.readFileSync('streets.json'))){if(!n||t===4)continue;const o=first.get(n);if(!o||f<o[0])first.set(n,[f,found])}
 csv('streets.csv',['name','first_drawn','seen_on_a_survey_sheet'],[...first].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,[f,s]])=>[n,dec(f),s?'yes':'no']));
-csv('parks_and_schools.csv',['kind','name','shown_from','lat','lon'],JSON.parse(fs.readFileSync('places.json')).map(([k,n,f,q])=>[k,n,dec(f),...latlon(q)]));
+csv('parks_and_schools.csv',['kind','name','shown_from','lat','lon','basis','how_dated'],JSON.parse(fs.readFileSync('places.json')).map(([k,n,f,q,,w,b])=>[k,n,dec(f),...latlon(q),b,w]));

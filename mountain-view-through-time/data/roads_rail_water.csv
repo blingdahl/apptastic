@@ -27,9 +27,9 @@ spur,Moffett Field rail spur,rail,1940s,1980s,S,"Southern Pacific branch on the 
 losaltos,"Southern Pacific, Los Altos branch",rail,1900s,1960s,D,"Steam trains reached Los Altos in 1908 and electric trolleys followed in 1910. It is on the 1943, 1953 and 1961 surveys. By 1973 Foothill Expressway is drawn in its place.",mayfcut u1943 u1961 u1973
 ca85,Highway 85,fwy,1960s,2020s,D,"This section opened in December 1965. 1994 is when the southern part, beyond Cupertino, was finished.",w85 ca85 u1973
 ellis,Ellis Street,loc,1960s,2020s,S,First shows on the 1961 survey.,u1961
-central,Central Expressway,exp,1970s,2020s,S,"Missing in 1961 and complete on the 1973 revision, so it opened somewhere between. Drawn from the 1970s because no exact date was found.",u1961 u1973
+central,Central Expressway,exp,1970s,2020s,S,"Missing in 1961 and complete on the 1973 revision, so it opened somewhere between. Drawn from the 1970s because no exact date was found. It became a county expressway around 1962.",cexp u1961 u1973
 foothill,Foothill Expressway,exp,1970s,2020s,S,"First shows on the 1973 revision, on the old railroad line.",u1973
-ca237,Highway 237,fwy,1970s,2020s,S,"Drawn as a new road on the 1973 revision, replacing the Mountain View-Alviso Road.",u1961 u1973 ca237
+ca237,Highway 237,fwy,1970s,2020s,S,"Drawn as a new road on the 1973 revision, replacing the Mountain View-Alviso Road. It was a four-lane expressway until the freeway upgrade of 1994–95.",sr237 u1961 u1973 ca237
 amphi,Amphitheatre Parkway,art,1980s,2020s,A,"Not on the 1981 survey, but there in 1991. Drawn from the 1980s because the amphitheatre it serves opened in 1986.",u1981 u1991 amph
 vta,VTA light rail,lrt,1990s,2020s,D,The Tasman West line opened in December 1999.,fhwa osm
 stevens,Stevens Creek,water,1770s,2020s,S,"Three courses, from the 1899, 1943 and 1961 surveys. The 1899 line stands in for everything earlier.",u1899 u1943 u1961
