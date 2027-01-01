@@ -36,5 +36,10 @@ s=s[:k]+"The Weilheimer brothers ran a general store in Old Mountain View on El 
 s=s[:j]+s[j:].replace('r:["hreg"]','r:["hreg","weilh"]',1)
 rep('const MARKS=[',"const MARKS=[\n{id:'weil1',n:'Weilheimer store, first site',at:[790,1312],f:2,t:3,c:'town',b:'A',w:"+json.dumps('The Weilheimer brothers’ general store served Old Mountain View on El Camino Real in the 1850s. The business moved to Castro Street after the railroad opened in 1864. The exact spot here was not found, so the pin marks the old town.')+",r:['weilh'],ph:[]},")
 rep('const SRC=[\n','const SRC=[\n'+json.dumps(['weilh','Historic Mountain View: Weilheimer History (Livable Mountain View, 2018)','https://www.livablemv.com/2018/08/12/historic-mountain-view-weilheimer-history/','The family’s stores.'],ensure_ascii=False)+',\n')
+# two tunnels at one research centre: name both pins for what they are
+rep("n:'Unitary Plan Wind Tunnel'","n:'Ames: Unitary Plan tunnel'")
+rep("n:'Ames wind tunnels'","n:'Ames: 40×80 and 80×120 tunnel'")
+rep("part of the Ames wind tunnels marked nearby.","separate from the 40×80 and 80×120 tunnel marked nearby.")
+rep("The Unitary Plan Wind Tunnel, which has its own pin, is one of these Ames tunnel complexes, not a separate facility from Ames.","This is one tunnel complex at Ames. The Unitary Plan tunnel, pinned nearby, is another.")
 open('site/index.html','w').write(s)
 print('roadfix done')
