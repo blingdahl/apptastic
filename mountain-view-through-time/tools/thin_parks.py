@@ -58,3 +58,28 @@ if "'mvvguide'" not in s and '"mvvguide"' not in s:
     s=s.replace('const SRC=[\n','const SRC=[\n'+json.dumps(['mvvguide','Info Mountain View 2023–24, resource guide (Mountain View Voice)','https://www.mv-voice.com/wp-content/uploads/2024/06/2023_09_15.info_.mv_.section1.pdf','Park sizes, addresses and facilities.'],ensure_ascii=False)+',\n',1)
     open('site/index.html','w').write(s)
 print('parks filled',len(done),'unmatched',sorted(set(INFO)-done))
+# The city's own City Parks list (read January 2027): parks the guide left out, and addresses where they differ.
+CITY={
+'Evelyn Park':'The city lists it at 585 East Evelyn Avenue, with a playground and picnic tables.',
+'Fayette Park':'The city lists it at 2624 Fayette Drive, with a playground, picnic tables and public art.',
+'Fayette Greenway':'The city lists it at 2635 Fayette Drive, with a walking path.',
+'Mountain View Sports Pavillion':'The city lists it at 1185 Castro Street, with a gymnasium.',
+'Graham School Park':'The city lists it as the Graham Athletic Sports Complex at 1175 Castro Street, with athletic fields and basketball.',
+'Vargas School Park':'The city lists it at 220 North Whisman Road, with athletic fields, basketball and a playground.',
+'Monta Loma School Park':'The city lists it at 460 Thompson Avenue, with athletic fields, basketball, fitness equipment and a playground.',
+'Whisman School Park':'The city lists Whisman Park at 300 Easy Street, with athletic fields, tennis, volleyball, barbecues, a playground and trail access.',
+'Dana Park':'The city’s own list gives a different address, 251 South Shoreline Boulevard, and shows open lawn.',
+'Fairmont Park':'The city’s own list gives a different address, 913 Bush Street.',
+}
+P=json.load(open('site/places.json'));got=[]
+for p in P:
+    if p[0]=='park' and p[1] in CITY and 'The city lists' not in p[5] and 'city’s own list' not in p[5]:
+        base=p[5]
+        if base.startswith('Today’s park, from OpenStreetMap.'): base='No opening date was found, and no survey sheet used here labels it, so it is shown only in the 2020s.'
+        p[5]=base+' '+CITY[p[1]];p[7]=p[7]+['mvparks'];got.append(p[1])
+json.dump(P,open('site/places.json','w'),separators=(',',':'),ensure_ascii=False)
+s=open('site/index.html').read()
+if '"mvparks"' not in s:
+    s=s.replace('const SRC=[\n','const SRC=[\n'+json.dumps(['mvparks','City Parks (City of Mountain View)','https://www.mountainview.gov/our-city/departments/community-services/parks-and-trails/parks/city-parks','Current addresses and facilities.'],ensure_ascii=False)+',\n',1)
+    open('site/index.html','w').write(s)
+print('city filled',len(got),sorted(set(CITY)-set(got)))
