@@ -3,6 +3,12 @@ import json,re
 s=open('site/index.html').read()
 def W(u): return 'https://en.wikipedia.org/wiki/'+u
 SOURCES={
+'posw':('Rancho Posolmi (Wikipedia)',W('Rancho_Posolmi')),
+'muwek':('Ethnohistory of Santa Clara Valley (Muwekma Ohlone Tribe, 2014)','http://www.muwekma.org/assets/pdf/Ethnohistory_Section_from_Muwekma_Ohlone_Burial_Site_CA-SCL-894_San_Jose_Chapter_9_April_15,_2014.pdf'),
+'mintmv':('Minton’s going, going, gone (Mountain View Voice, 2010)','https://www.mv-voice.com/news/2010/11/18/mintons-going-going-gone/'),
+'shorew':('Shoreline Park, Mountain View (Wikipedia)',W('Shoreline_Park_(Mountain_View,_California)')),
+'edlw':('Electronic Defense Laboratories (Wikipedia)',W('Electronic_Defense_Laboratories')),
+'blank':('The most important company you never heard of (Steve Blank, 2009)','https://steveblank.com/2009/04/06/story-behind-%E2%80%9Cthe-secret-history%E2%80%9D-part-iii-the-most-important-company-you-never-heard-of/'),
 'chmw':('Computer History Museum (Wikipedia)',W('Computer_History_Museum')),
 'gplexw':('Googleplex (Wikipedia)',W('Googleplex')),
 'amesw':('Ames Research Center (Wikipedia)',W('Ames_Research_Center')),
@@ -21,6 +27,10 @@ SOURCES={
 }
 # id: (replace whole text?, text, refs to add)
 T={
+'ynigo':(0,'The grant, about 1,700 acres, was called Rancho Posolmi after an Ohlone village. He had been baptized at Mission Santa Clara and later served there as an alcalde, or overseer. After his death the land was patented to the family of Robert Walkinshaw, not to his heirs.',['posw','muwek']),
+'minton':(0,'Earl Minton bought the earlier Parkinson Brothers lumber business, according to a 1965 trade magazine, and his son Owen carried it on. After 99 years the yard gave way to housing, and its stock was auctioned in November 2010.',['mintmv']),
+'lake':(0,'Rubbish from San Francisco was buried here for about 13 years from 1968, which raised the low ground and helped against flooding. Shoreline Amphitheatre was built on part of the landfill in 1985–86.',['shorew']),
+'sylv':(0,'Its Electronic Defense Laboratories did largely classified work on electronic warfare and intelligence, and had some 1,300 staff within ten years. William Perry, later US Secretary of Defense, headed the lab before leaving in 1964 to found ESL with colleagues. Some accounts date the lab’s start to 1954.',['edlw','blank']),
 'chmus':(1,'The collection began with The Computer Museum in Boston. A history centre was set up at Moffett Field in the late 1990s, in a former Navy furniture store, and took the name Computer History Museum in 2000. It opened in Mountain View on Shoreline Boulevard in 2002. Its main exhibit, “Revolution: The First 2000 Years of Computing”, opened in January 2011.',['chmw']),
 'gplex':(1,'This was Silicon Graphics’ campus, developed with the city around Charleston Park. Google began leasing it in 2003, and in June 2006 bought the Googleplex and other Silicon Graphics property for $319 million.',['gplexw']),
 'bayview':(1,'Google’s first campus designed from the ground up, by Bjarke Ingels Group and Heatherwick Studio, on 42 acres leased from NASA beside Ames. It opened on 17 May 2022 with about 1.1 million square feet: two office buildings, an events centre for 1,000 and 220 lodging rooms, under scaled solar roofs.',['bayvmv']),
