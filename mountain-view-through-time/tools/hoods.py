@@ -28,7 +28,9 @@ H=[ # name, outline in the guide map's pixels, text, extra sources
 ('Willowgate','1058,542 1135,555 1158,672 1020,645 1030,600','Close to downtown and the Stevens Creek Trail.',[]),
 ]
 exec(open('wide/hoodfit.py').read())
-D=[[n,[T([float(v) for v in p.split(',')]) for p in o.split()],t,['voiceinfo',*x]] for n,o,t,x in H]
+SH=json.load(open('wide/hoodshapes.json'))
+def ring(o): return [T([float(v) for v in p.split(',')]) for p in o.split()]
+D=[[n,ring(SH[n]),t,['voiceinfo',*x],ring(SH['Eastern Varsity Park']) if n=='Blossom Valley' else []] for n,o,t,x in H]
 SOURCES={
  'voiceinfo':('Info Mountain View 2024 (Mountain View Voice)','https://www.mv-voice.com/wp-content/uploads/2024/09/2024_09_13.info_.mv_.section1.pdf','Neighborhood map and descriptions.'),
  'montaw':('Monta Loma, Mountain View (Wikipedia)','https://en.wikipedia.org/wiki/Monta_Loma,_Mountain_View','Monta Loma.'),
@@ -49,8 +51,8 @@ rep('let STREETS=[];','''let STREETS=[];
 const HOODS='''+json.dumps(D,ensure_ascii=False,separators=(',',':'))+''';
 const HC=['#2b6cb0','#b7791f','#2f855a','#9b2c6f','#6b46c1','#c05621','#276e77'];
 function hoodsDraw(){let g=document.getElementById('hoods');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='hoods';const c=$('city');c.parentNode.insertBefore(g,c.nextSibling)}
-  g.innerHTML=!on.hoods?'':HOODS.map(([n,p],j)=>{const c=HC[j%HC.length],x=p.reduce((a,q)=>a+q[0],0)/p.length,y=p.reduce((a,q)=>a+q[1],0)/p.length,hot=sel&&sel.hood===j;
-    return `<polygon data-hood="${j}" class="area" points="${p.join(' ')}" fill="${c}" fill-opacity="${hot?.38:.17}" stroke="${c}" stroke-width="${hot?3:1.4}" stroke-linejoin="round"/><text data-hood="${j}" x="${x}" y="${y}" text-anchor="middle" font-size="${n.length>14?9:10.5}" font-weight="700" fill="#1b1a17" stroke="#fff" stroke-width="2.6" paint-order="stroke">${esc(n)}</text>`}).join('')}''')
+  g.innerHTML=!on.hoods?'':HOODS.map(([n,p,,,hole],j)=>{const c=HC[j%HC.length],x=p.reduce((a,q)=>a+q[0],0)/p.length,y=p.reduce((a,q)=>a+q[1],0)/p.length,hot=sel&&sel.hood===j;
+    return `<path data-hood="${j}" class="area" d="M${p.join('L')}Z${hole.length?'M'+hole.join('L')+'Z':''}" fill-rule="evenodd" fill="${c}" fill-opacity="${hot?.38:.17}" stroke="${c}" stroke-width="${hot?3:1.4}" stroke-linejoin="round"/><text data-hood="${j}" x="${x}" y="${y}" text-anchor="middle" font-size="${n.length>14?9:10.5}" font-weight="700" fill="#1b1a17" stroke="#fff" stroke-width="2.6" paint-order="stroke">${esc(n)}</text>`}).join('')}''')
 rep("  else if(sel.st!==undefined){({t,wn,why,b,r}","  else if(sel.hood!==undefined){const q=HOODS[sel.hood];t=q[0];wn='Neighborhood, as drawn today';why=q[2]+' The outline is traced from the Mountain View Voice’s map, so edges are approximate.';b='D';r=q[3]}\n  else if(sel.st!==undefined){({t,wn,why,b,r}")
 rep("if(p)return pick({mark:p.dataset.mark});","if(p)return pick({mark:p.dataset.mark});const hd=e.target.closest('[data-hood]');if(hd)return pick({hood:+hd.dataset.hood});")
 open('site/index.html','w').write(s)
