@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mountain View through time</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="claude:search" content="Interactive historical map of Mountain View, California, from the 1770s to the 2020s. Slide or play through 18 periods to see roads, railroads, creeks, marsh, orchards, built-up land and landmarks appear and disappear. Switch to original USGS survey sheets from 1899 to 1991. Tap any line, area or landmark to see why it is drawn then, with cited sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -140,6 +139,7 @@ const GEO={"W":1340,"H":2572,"roads":{"us101":[[76.4,-2.9],[125.9,55.9],[171.4,1
 // ---------- sources ----------
 const topo=(ids,box='-13594892.8,4492629.2,-13584874.1,4496973.0')=>`https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=${box}&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B${ids}%5D%7D&f=image`;
 const SRC=[
+["bubbbio", "Benjamin T. Bubb, from Pen Pictures from the Garden of the World (1888)", "https://valleyofheartsdelight.sfgenealogy.org/SCBIOS/btbubb.html", "The Bubb family."],
 ["reg58", "Settlers’ Son Rites Tomorrow (Mountain View Register-Leader, 30 July 1958, p. 2)", "https://www.findagrave.com/memorial/214550495/benjamin_clarence-bubb", "Obituary of Benjamin C. Bubb."],
 ["mvha20", "Huff School Renaming (Mountain View Historical Association, 2020)", "https://www.mountainviewhistorical.org/wp-content/uploads/2023/10/Mtn.-Review-Special-Edition-Late-Summer-2020.pdf", "How schools were named; Frank Huff."],
 ["eganw", "Egan Junior High School (Wikipedia)", "https://en.wikipedia.org/wiki/Egan_Junior_High_School", "Ardis Egan."],
