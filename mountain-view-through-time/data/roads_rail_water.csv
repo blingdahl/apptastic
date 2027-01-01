@@ -1,0 +1,37 @@
+id,name,kind,from,to,basis,notes,sources
+city,City limits today,city,1770s,2020s,D,"Today’s boundary, drawn in every period for comparison. The city did not exist until 1902 and was much smaller then. The thin strip running north is city land out across the bay mud, and the small hole near Moffett Boulevard is land outside the city.",tiger mvha2
+ecr,El Camino Real,art,1770s,2020s,D,"Solid from the 1850s, when stage service began. The dashed line before that is a guess at the earlier trail along the same line. The commemorative Anza route follows it today.",mvha anza u1899
+rail,Railroad (now Caltrain),rail,1860s,2020s,D,Service began in 1864. The track sits in the same place on every survey from 1899 on. Electric trains since September 2024.,lib castro u1899 cal
+castro,Castro Street,art,1860s,2020s,D,Became the new downtown once the railroad opened in 1864. Closed to cars downtown since 2020.,lib mvha u1899
+stierlin,Stierlin Road (now Shoreline Blvd),art,1870s–1890s,2020s,S,On the 1899 survey it runs straight from the depot to Mountain View Landing.,u1899 mvha2
+bailey,Bailey Avenue (now Shoreline Blvd),art,1870s–1890s,2020s,S,The part south of the tracks is on the 1899 survey. The curve joining it to Stierlin Road first shows in 1961. Widened in 1969.,u1899 u1961 city
+sanant,San Antonio Road,art,1870s–1890s,2020s,S,South of Middlefield it is on the 1899 survey. The northern part first shows in 1943.,u1899 u1943
+grant,Grant Road,art,1870s–1890s,2020s,S,"On the 1899 survey, meeting El Camino Real at the old town.",u1899
+evelyn,Evelyn Avenue,loc,1870s–1890s,2020s,S,A road beside the tracks is on the 1899 survey.,u1899
+whisman,Whisman Road,loc,1870s–1890s,2020s,S,On the 1899 survey.,u1899
+charl,Charleston Road,art,1870s–1890s,2020s,S,One continuous road from the 1899 survey to the 1991 survey. Today it is broken at the 101 interchange.,u1899 u1991 osm
+rengst,Rengstorff Avenue,art,1870s–1890s,2020s,S,The part south of the tracks is on the 1899 survey. The part to the north first shows in 1943.,u1899 u1943
+calif,California Street,loc,1870s–1890s,2020s,S,Downtown blocks are on the 1899 survey. The long western part first shows complete in 1961.,u1899 u1961
+villa,Villa Street,loc,1870s–1890s,2020s,S,Part of the town grid on the 1899 survey.,u1899
+calderon,Calderon Avenue,loc,1870s–1890s,2020s,S,"On the 1899 survey, and roughly the eastern city limit in 1902.",u1899 mvha2
+elmonte,El Monte Avenue,art,1870s–1890s,2020s,S,On the 1899 survey.,u1899
+springer,Springer Road,loc,1870s–1890s,2020s,S,On the 1899 survey.,u1899
+cuesta,Cuesta Drive,loc,1870s–1890s,2020s,S,A short road on this line is on the 1899 survey.,u1899
+alviso,Mountain View-Alviso Road,art,1870s–1890s,1960s,S,"Crosses the 1899 survey on nearly the same line as today’s Highway 237, which replaced it. Drawn here on the modern line.",u1899 u1961 ca237
+us101,"Bayshore Highway, US 101",fwy,1930s,2020s,D,Opened here in 1937 as a highway and rebuilt as a freeway by 1962. It is on the 1943 survey and not on the 1899 one.,mvha bay u1943
+miram,Miramonte Avenue,art,1940s,2020s,S,First shows on the 1943 survey.,u1943
+moffett,Moffett Boulevard,art,1940s,2020s,S,"First shows on the 1943 survey, leading to the Navy base.",u1943
+middle,Middlefield Road,art,1940s,2020s,S,The 1943 survey shows it running to the Bayshore Highway on what is now Old Middlefield Way. The eastern end shows in 1961 and the curved link across town by 1973.,u1943 u1961 u1973
+alma,Alma Street,loc,1940s,2020s,S,"Runs beside the tracks on the 1943, 1953 and 1961 surveys. In Mountain View, Central Expressway took its place.",u1943 u1953 u1961
+spur,Moffett Field rail spur,rail,1940s,1980s,S,"Southern Pacific branch on the 1943 to 1981 surveys. Light rail now uses much of this line, and it is drawn on the modern track.",u1943 u1961 u1981
+losaltos,"Southern Pacific, Los Altos branch",rail,1900s,1960s,D,"Steam trains reached Los Altos in 1908 and electric trolleys followed in 1910. It is on the 1943, 1953 and 1961 surveys. By 1973 Foothill Expressway is drawn in its place.",mayfcut u1943 u1961 u1973
+ca85,Highway 85,fwy,1960s,2020s,D,"This section opened in December 1965. 1994 is when the southern part, beyond Cupertino, was finished.",w85 ca85 u1973
+ellis,Ellis Street,loc,1960s,2020s,S,First shows on the 1961 survey.,u1961
+central,Central Expressway,exp,1970s,2020s,S,"Missing in 1961 and complete on the 1973 revision, so it opened somewhere between. Drawn from the 1970s because no exact date was found.",u1961 u1973
+foothill,Foothill Expressway,exp,1970s,2020s,S,"First shows on the 1973 revision, on the old railroad line.",u1973
+ca237,Highway 237,fwy,1970s,2020s,S,"Drawn as a new road on the 1973 revision, replacing the Mountain View-Alviso Road.",u1961 u1973 ca237
+amphi,Amphitheatre Parkway,art,1980s,2020s,A,"Not on the 1981 survey, but there in 1991. Drawn from the 1980s because the amphitheatre it serves opened in 1986.",u1981 u1991 amph
+vta,VTA light rail,lrt,1990s,2020s,D,The Tasman West line opened in December 1999.,fhwa osm
+stevens,Stevens Creek,water,1770s,2020s,S,"Three courses, from the 1899, 1943 and 1961 surveys. The 1899 line stands in for everything earlier.",u1899 u1943 u1961
+perm,Permanente Creek,water,1770s,2020s,S,"In 1899 the creek faded out near El Camino Real, with a separate channel nearer the bay. The 1943 survey shows them joined by a straight canal.",u1899 u1943
+rancho,Rancho grant lines,grant,1800s–1840s,1870s–1890s,S,"Traced from the grant boundaries printed on the 1899 survey, between Pastoria de las Borregas, Posolmi and Rincon de San Francisquito.",u1899 mvha

@@ -1,0 +1,71 @@
+id,title,url,note
+mayfcut,Mayfield Cutoff (Wikipedia),https://en.wikipedia.org/wiki/Mayfield_Cutoff,The railway through Los Altos.
+sgiw,Silicon Graphics (Wikipedia),https://en.wikipedia.org/wiki/Silicon_Graphics,Founding and moves.
+netsw,Netscape company history (FundingUniverse),https://fundinguniverse.com/company-histories/netscape-communications-corporation-history,Founding and address.
+ms98,"Microsoft announces new Silicon Valley campus, 1998",https://news.microsoft.com/source/1998/08/06/microsoft-announces-new-silicon-valley-campus/,Site of the campus.
+liw,LinkedIn (Wikipedia),https://en.wikipedia.org/wiki/LinkedIn,Founding and Stierlin Court.
+nets1,"Netscape stock registration filing, 1995",https://simson.net/ref/1995/netscape-s1.pdf,Head office address.
+ms25,"Microsoft’s roots in the Bay Area (Microsoft, 2025)",https://blogs.microsoft.com/bayarea/2025/04/03/decades-of-innovating-in-the-heart-of-silicon-valley-microsofts-deep-roots-in-the-bay-area/,Opening and rebuilding.
+liswap,"Google and LinkedIn land swap (Palo Alto Online, 2016)",https://paloaltoonline.com/square/2016/07/12/google-linkedin-announce-massive-land-swap,The 2016 exchange.
+intuw,Intuit (Wikipedia),https://en.wikipedia.org/wiki/Intuit,Founding and headquarters.
+cpark,Castro City and Rengstorff Park (Mountain View Historical Association),https://www.mountainviewhistorical.org/castro-city-rengstorff-park/,Street names.
+mvwiki,"Mountain View, California (Wikipedia)","https://en.wikipedia.org/wiki/Mountain_View,_California",Street names.
+sang,"The Sanguini Cannery (photo record, Mountain View Public Library)",https://archive.org/details/cmv_000052,Gives the location on Bailey Avenue and the later owner.
+scan,Interior shot of workers in local cannery (photo record),https://archive.org/details/cmv_000980,Its caption gives the opening date and McCarthy’s takeover.
+fire,"Fire-Ravaged Cannery (photo record, Mountain View Public Library)",https://archive.org/details/cmv_001103,The fire of 5 January 1942.
+canco,Packing Houses of Santa Clara County: Mountain View Canning Company,https://vasonabranch.com/packing_houses/index.php?title=Mountain_View_Canning_Company,"A local history wiki. Used for the cannery’s owners, years and address."
+u1899,"USGS survey sheet: Palo Alto, 1899","https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=-13594892.8,4492629.2,-13584874.1,4496973.0&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B40539%5D%7D&f=image","1:62,500. Earliest detailed survey used here. Shifted about 180 m to line up with later sheets."
+u1943,"USGS survey sheet: Palo Alto, 1943","https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=-13594892.8,4492629.2,-13584874.1,4496973.0&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B40529%5D%7D&f=image","1:62,500."
+u1953,"USGS survey sheets: Mountain View and Cupertino, 1953","https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=-13594892.8,4492629.2,-13584874.1,4496973.0&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B34052%2C30180%5D%7D&f=image","1:24,000. First sheets here to print orchards as green dots across the city."
+u1961,"USGS survey sheets: Mountain View and Cupertino, 1961","https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=-13594892.8,4492629.2,-13584874.1,4496973.0&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B34049%2C30179%5D%7D&f=image","1:24,000."
+u1973,"USGS survey sheets: Mountain View and Cupertino, 1961 revised 1973","https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=-13594892.8,4492629.2,-13584874.1,4496973.0&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B34047%2C30175%5D%7D&f=image","1:24,000. Changes since 1961 are printed in purple."
+u1981,"USGS survey sheets: Mountain View 1981, Cupertino 1980","https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=-13594892.8,4492629.2,-13584874.1,4496973.0&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B34046%2C30173%5D%7D&f=image","1:24,000."
+u1991,"USGS survey sheets: Mountain View and Cupertino, 1991","https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topographic_Maps/ImageServer/exportImage?bbox=-13594892.8,4492629.2,-13584874.1,4496973.0&bboxSR=102100&imageSR=102100&size=1900,824&format=jpg&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B34044%2C30171%5D%7D&f=image","1:24,000. Last survey used here."
+osm,OpenStreetMap,https://www.openstreetmap.org/#map=14/37.4000/-122.0790,"Present-day road, rail and park positions were traced from it. © OpenStreetMap contributors, ODbL."
+tiger,"City limits of Mountain View (U.S. Census Bureau, TIGERweb)","https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4/query?where=GEOID%3D%270649670%27&outFields=NAME,GEOID,AREALAND,AREAWATER&returnGeometry=true&outSR=4326&f=json","Today’s official outline. It covers 31.7 square kilometres, water included."
+census,"Census data for Mountain View, 1880–2020 (Metropolitan Transportation Commission)",https://files.mtc.ca.gov/library/pub/48117_Place_MountainViewCity.pdf,Population counts.
+wmv,"Mountain View, California (Wikipedia)","https://en.wikipedia.org/wiki/Mountain_View,_California",Census table used for 1970 and later.
+mvha,20th-century and early timeline (Mountain View Historical Association),https://www.mountainviewhistorical.org/?p=2958,Main source for local dates.
+mvha2,Historical timeline from 1770 (Mountain View Historical Association),https://www.mountainviewhistorical.org/?p=937,"Early communities, ranchos, landings, incorporation."
+monta,Monta Loma history (Monta Loma Neighborhood Association),https://www.montaloma.org/?p=1105,"Position, size, age and removal of the mound."
+ram,Puichon territory (Association of Ramaytush Ohlone),https://ramaytush.org/puichon-territory.html,"Discusses, and partly disputes, Randall Milliken’s placing of the village of Auloquis on lower Stevens Creek."
+rpark,Castro City and Rengstorff Park (Mountain View Historical Association),https://www.mountainviewhistorical.org/castro-city-rengstorff-park/,"Both rancho houses, with photos."
+castro,Castro family history (Mountain View Historical Association),https://www.mountainviewhistorical.org/?p=785,Rancho house and railroad right-of-way.
+city,Mountain View history timeline (City of Mountain View),https://mountainview.gov/home/showpublisheddocument/7062/638252664577100000,"Housing, land and community history."
+lib,Mountain View history (Mountain View Public Library),https://library.mountainview.gov/learn/mountain-view-history,Move of the town centre after the railroad.
+sfei,Western Santa Clara Valley Historical Ecology Study (San Francisco Estuary Institute),https://www.sfei.org/scvheproject,Maps habitats and creeks around 1800. Not redrawn here; the place to go for more detail.
+ohp,"Arroyo de San Joseph Cupertino, Landmark 800 (California Office of Historic Preservation)",https://ohp.parks.ca.gov/ListedResources/Detail/800,"Anza camp, March 1776."
+anza,Anza Trail in Santa Clara County (Anza Trail Foundation),https://anzahistorictrail.org/county/santa-clara-ca/,Commemorative route through Mountain View.
+sjsu,Valley of the Heart’s Delight (San José State University),https://exhibits.sjsu.edu/s/b4sv/item/3347,"Cattle, wheat and fruit in the county."
+bay,The Bayshore Freeway (Gribblenation),https://www.gribblenation.org/2024/06/the-bayshore-freeway-us-route-101.html,"Highway built 1923–1937, freeway by 1962."
+w85,State Route 85 (Wikipedia),https://en.wikipedia.org/wiki/California_State_Route_85,Northern section opened 8 December 1965.
+ca85,Route 85 (California Highways),https://cahighways.org/ROUTE085.html,Second source for 1965.
+ca237,California 237 (AARoads),https://www.aaroads.com/guides/ca-237,Earlier name: Mountain View-Alviso Road.
+nasa,Hangar One (NASA),https://www.nasa.gov/?p=96827,"Navy, Army and NASA eras; restoration finished December 2025."
+h3,Moffett Field history (NASA Ames Historic Preservation),https://historicproperties.arc.nasa.gov/h3historysite/,1933 commissioning dates.
+chm,"Beckman, Shockley and the birth of Silicon Valley (Computer History Museum)",https://computerhistory.org/?p=3950,Shockley laboratory in a former apricot packing shed.
+ieee,"Birthplace of Silicon Valley, 1956 (IEEE Milestones)","https://ethw.org/Milestones:Birthplace_of_Silicon_Valley,_1956",Plaque and coordinates.
+rwb,"Landfill order, October 2020 (Regional Water Quality Control Board)",https://www.waterboards.ca.gov/rwqcb2/board_info/agendas/2020/October/6D_TO.pdf,Waste received from the 1930s to 1987.
+mvv,Shoreline Park history (Mountain View Voice),https://www.mv-voice.com/?p=816,San Francisco garbage used as fill.
+shore,Celebrating 40 years of Shoreline (City of Mountain View),https://mountainview.gov/celebrateshoreline,"Opened 1983, mostly over closed landfill."
+amph,Shoreline Amphitheatre (Wikipedia),https://en.wikipedia.org/wiki/Shoreline_Amphitheatre,Opened 1986; coordinates.
+reng,Rengstorff House (City of Mountain View),https://www.mountainview.gov/our-city/departments/community-services/shoreline-at-mountain-view/facilities-and-amenities/rengstorff-house,Moves and restoration.
+rengw,Rengstorff House (Wikipedia),https://en.wikipedia.org/wiki/Rengstorff_House,Built about 1867; coordinates of today’s site.
+goog,Google (Wikipedia),https://www.wikipedia.org/wiki/Google,"Leased 1600 Amphitheatre Parkway in 2003, bought it three years later."
+bayv,Bay View campus opening (Fortune),https://fortune.com/2022/05/17/see-googles-futuristic-new-1-1-million-square-foot-bay-view-campus/,Opened 17 May 2022.
+fhwa,Tasman West light rail (Federal Highway Administration),https://www.fhwa.dot.gov/Environment/air_quality/cmaq/research/advancing_mobility/03cmaq10.cfm,Opened December 1999.
+cal,A new era in rail transportation (METRO Magazine),https://www.metro-magazine.com/articles/a-new-era-in-rail-transportation,Caltrain electric service from 21 September 2024.
+cmv,"Historical photographs (Mountain View Public Library, California Revealed)",https://calisphere.org/collections/27188/,"Dates, addresses and captions for most old pictures here. Most have unknown copyright status, so they are linked, not copied."
+bubbc,"Oral history of John Patrick Bubb, 1921 (Cupertino Historical Society and Museum)",https://cupertinomuseum.org/jpBubb.html,His family bought its Mountain View farm in 1851.
+bubbm,Miramonte neighbourhood history (Silicon Valley and Beyond),https://siliconvalleyandbeyond.com/mountain-view/mls-209-miramonte/,Benjamin Bubb’s 1868 purchase. An estate agent’s page; no better source found.
+cuesta,Cuesta Park neighbourhood (Palo Alto Online),https://www.paloaltoonline.com/real-estate/2009/01/22/cuesta-park-3/,"The Bubb orchards, about 1850 to 1950."
+fpc,Church history (First Presbyterian Church of Mountain View),https://www.fpcmv.com/,Building dates and the 1959 move.
+hreg,Register of Historic Resources (City of Mountain View),https://mountainview.legistar.com/View.ashx?GUID=32B8F9C9-FC51-4FC7-B0C8-74D752EA51E8&ID=15009505&M=F,Addresses and building years.
+press,Former home of the Pacific Press (Mountain View Voice),https://www.mv-voice.com/news/2011/05/26/google-buys-former-home-of-the-pacific-press/,"1904 to 1983, the earthquake and the fire."
+tl,Timeline of Mountain View (Wikipedia),"https://en.wikipedia.org/wiki/Timeline_of_Mountain_View,_California","Opening and closing years for schools, malls and the Moffett Drive-In."
+nrhp,Mountain View Adobe (National Register of Historic Places),https://npgallery.nps.gov/AssetDetail/NRIS/02001256,"157 Moffett Boulevard, 1934."
+bldg,Historic buildings (Mountain View Historical Association),https://www.mountainviewhistorical.org/historical-buildings-in-mountain-view-ca/,Uses of the Adobe Building.
+chmf,Fairchild Semiconductor history report (Computer History Museum),http://archive.computerhistory.org/resources/access/text/2012/10/102746515-05-01-acc.pdf,The 1958 groundbreaking and Walker’s Wagon Wheel.
+semi,The Integrated Circuit (SemiWiki),https://semiwiki.com/john-east/259604-the-integrated-circuit/,Fairchild’s 1960 move to Mountain View.
+wheel,"Wagon Wheel demolished (Mountain View Voice, 2003)",https://www.mv-voice.com/morgue/2003/2003_11_14.wwheel.html,
+ynigo,Ethnohistory of Santa Clara Valley (Muwekma Ohlone Tribe),"http://www.muwekma.org/assets/pdf/Ethnohistory_Section_from_Muwekma_Ohlone_Burial_Site_CA-SCL-894_San_Jose_Chapter_9_April_15,_2014.pdf",Lope Yñigo’s grant and death.
