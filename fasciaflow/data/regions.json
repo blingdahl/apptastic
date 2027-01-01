@@ -1,0 +1,200 @@
+{
+  "plantar": {
+    "name": "Plantar Fascia / Foot Arch",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "The true starting anchor of the Posterior Chain. Stiffness in the sole of your foot immediately increases tension in your Achilles tendon, pulling up through your calves and hamstrings all the way to your suboccipitals.",
+    "rollMeta": "60 sec/foot • Lacrosse Ball",
+    "rollDesc": "Stand and roll a firm lacrosse or massage ball slowly under the arch of your foot. Pause for 15–20 seconds on tender knots while gently curling and spreading your toes.",
+    "stretchMeta": "2 × 45 sec",
+    "stretchDesc": "Kneeling Toe Stretch: Sit back gently on your heels with toes tucked under to open the plantar fascia.",
+    "check": "Try bending forward to touch your toes, roll one foot for 60 seconds, then re-test—many people immediately gain 1–2 inches of reach!"
+  },
+  "calves": {
+    "name": "Calves & Achilles Tendon",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "Tight gastrocnemius/soleus muscles restrict ankle mobility, forcing your hamstrings and lower back to overcompensate during walking and standing—a common hidden driver of upper back fatigue.",
+    "rollMeta": "60–90 sec/leg • Foam Roller",
+    "rollDesc": "Place your calf on a foam roller, cross the other leg on top for pressure, and slowly roll from ankle to below the knee. Pause on tight spots and circle your ankle.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Wall Calf Stretch: Step one foot back, keep the heel grounded and leg straight (upper calf), then bend the back knee slightly (lower soleus).",
+    "check": "If your calves feel like tight cables after sitting or walking, releasing them often takes surprising pressure off your lower back and neck."
+  },
+  "hamstrings": {
+    "name": "Hamstrings",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "Prolonged sitting keeps hamstrings short. They tug the pelvis into a posterior tilt, flattening your lumbar curve and forcing your upper back and neck to round forward.",
+    "rollMeta": "90 sec/leg • Foam Roller / Ball",
+    "rollDesc": "Sit on a foam roller just above the back of the knee and roll up toward the sit-bone. Rotate your leg slightly inward and outward to hit all three hamstring bellies.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Doorway or Strap Hamstring Stretch: Lie flat on your back, loop a strap around one foot, and gently straighten the leg until you feel a mild pull behind the thigh.",
+    "check": "Keep a soft bend in the knee during stretches so you feel the stretch in the muscle belly rather than behind the knee joint."
+  },
+  "glutes": {
+    "name": "Glutes & Piriformis",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "The powerhouse bridge between your legs and spine. Locked-up glutes pull on the thoracolumbar fascia, destabilizing your mid-back and causing shoulder/neck tension.",
+    "rollMeta": "60–90 sec/side • Lacrosse Ball",
+    "rollDesc": "Sit on a foam roller or lacrosse ball, cross the target ankle over the opposite knee (Figure-4), lean into that hip, and slowly explore tender outer-glute spots.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Figure-4 Stretch: Lying on your back, cross one ankle over the opposite knee and gently hug the uncrossed thigh toward your chest.",
+    "check": "Notice if one hip feels significantly tighter than the other—this side-to-side asymmetry often mirrors upper trap tightness."
+  },
+  "thoracolumbar": {
+    "name": "Thoracolumbar Fascia (Lower Back)",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "A diamond-shaped fascial sheet that connects your glutes and hamstrings to your lats and opposite shoulder. It acts as a tension relay station from the legs up to the neck.",
+    "rollMeta": "60 sec • Soft Roller / Double Ball",
+    "rollDesc": "Avoid heavy direct pressure on the lumbar spine bones. Instead, lean slightly to one side to roll the muscular tissue next to the spine while breathing deeply.",
+    "stretchMeta": "60 sec • 3–5 breaths",
+    "stretchDesc": "Child’s Pose with Side Reach: Sink hips toward heels and walk both hands slightly to the left, then right, to lengthen each side of the lower back fascia.",
+    "check": "Slow nasal exhales help calm the nervous system and let lower back fascia soften faster than aggressive rolling."
+  },
+  "erector_spinae": {
+    "name": "Erector Spinae (Mid-Upper Back)",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "Runs like twin cables along both sides of your spine. Tension rising from your legs and lower back locks up your thoracic spine, forcing your neck to crane forward.",
+    "rollMeta": "60–90 sec • Foam Roller",
+    "rollDesc": "Hug your arms across your chest, lift your hips, and slowly roll from mid-back to shoulder blades. Stop on stiff segments and perform 3 gentle extensions over the roller.",
+    "stretchMeta": "2 × 8 reps",
+    "stretchDesc": "Open Book Thoracic Rotation: Lie on your side with knees stacked, and slowly open your top arm across your body to rotate the upper back.",
+    "check": "A mobile mid-back immediately offloads the overworked muscles at the base of your neck."
+  },
+  "rhomboids": {
+    "name": "Rhomboids (Between Shoulder Blades)",
+    "view": "Back",
+    "primaryChain": "spiral",
+    "connection": "Key link in the Spiral Line. Tightness in the opposite hip or outer thigh can create a diagonal tug across your lower back straight into the inner shoulder blade.",
+    "rollMeta": "60 sec/side • Lacrosse Ball",
+    "rollDesc": "Place a lacrosse ball between your spine and shoulder blade against a wall. Lean in gently and slowly raise and lower your arm overhead.",
+    "stretchMeta": "2 × 30 sec",
+    "stretchDesc": "Eagle / Cross-Arm Upper Back Stretch: Clasp hands in front of you, push palms away, and gently tuck your chin to spread your shoulder blades apart.",
+    "check": "If you feel a nagging knot right next to your shoulder blade, check the opposite glute and hip flexor too!"
+  },
+  "trapezius": {
+    "name": "Trapezius / Base of Neck",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "Where both the Posterior Chain and Lateral Line converge. When your legs, hips, and mid-back lack slack, your upper traps act like emergency brakes and stay chronically guarded.",
+    "rollMeta": "45–60 sec/side • Lacrosse Ball",
+    "rollDesc": "Pin a ball between the fleshy top of your shoulder and a doorway or wall. Hold steady pressure on tender knots while slowly turning your head side to side.",
+    "stretchMeta": "2 × 30 sec/side",
+    "stretchDesc": "Gentle Ear-to-Shoulder Stretch: Lower one ear toward the same shoulder while letting the opposite arm hang heavy toward the floor.",
+    "check": "Drop your shoulders away from your ears right now—notice if they were subtly hiked upward."
+  },
+  "suboccipitals": {
+    "name": "Occiput / Suboccipitals",
+    "view": "Back",
+    "primaryChain": "posterior",
+    "connection": "The upper anchor of the Superficial Back Line. The tiny suboccipital muscles beneath the occipital ridge have one of the highest densities of proprioceptors in the body. Because your righting reflex works constantly to keep your eyes level, any tension pulling down from tight feet, calves, or hamstrings concentrates right here at the base of your skull.",
+    "rollMeta": "60–90 sec • Peanut / Double Tennis Ball",
+    "rollDesc": "Lie on your back with a peanut roller (or two tennis balls in a sock) nestled right at the soft ridge where your skull meets your neck. Let your head rest heavily and make tiny micro \"yes\" nods and \"no\" shakes. For best results, pair this with bottom-anchor releases: Plantar Fascia ball roll + Calf foam roll.",
+    "stretchMeta": "2 × 30 sec • Decompression",
+    "stretchDesc": "Gentle Chin Tuck & Suboccipital Decompression: Glide your chin straight back (like making a soft double chin) while lengthening the crown of your head toward the ceiling—avoid tilting your head down.",
+    "check": "Roll one foot on a lacrosse ball for 60 seconds, then gently turn your head side to side. Releasing the bottom anchor often lets the occiput finally let go!"
+  },
+  "tibialis": {
+    "name": "Tibialis Anterior (Front Shin)",
+    "view": "Front",
+    "primaryChain": "anterior",
+    "connection": "Anchors the Anterior Chain. Tight shins from walking, running, or prolonged foot positioning pull upward into the quads and hip flexors, tilting the pelvis forward.",
+    "rollMeta": "45–60 sec/leg • Foam Roller",
+    "rollDesc": "Kneel carefully with your shin on a foam roller slightly turned outward (to avoid the shinbone). Roll from just below the knee toward the ankle.",
+    "stretchMeta": "2 × 30 sec/side",
+    "stretchDesc": "Top-of-Foot Stretch: Stand and point one foot back so the tops of your toes rest on the floor; gently press forward.",
+    "check": "Balanced shin and calf flexibility keeps your knees and hips stacked evenly."
+  },
+  "quads": {
+    "name": "Quadriceps",
+    "view": "Front",
+    "primaryChain": "anterior",
+    "connection": "Tight quads pull the front of your pelvis downward (anterior pelvic tilt), causing your lower back to over-arch and your chest/neck to compensate forward.",
+    "rollMeta": "90 sec/leg • Foam Roller",
+    "rollDesc": "Lie face down with the roller under the front of your thigh. Roll slowly from hip to just above the knee, pausing on tender spots and bending your knee a few times.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Half-Kneeling Quad Stretch: From a lunge position, grab your back ankle gently and tuck your tailbone under for a deep front-thigh stretch.",
+    "check": "Squeezing the glute on the stretching side increases the front-thigh release."
+  },
+  "hip_flexors": {
+    "name": "Hip Flexors / Psoas",
+    "view": "Front",
+    "primaryChain": "anterior",
+    "connection": "Deep core-to-leg connectors. Sitting keeps them short, tugging your lumbar spine forward and pulling your head into forward-head posture via the Anterior Chain.",
+    "rollMeta": "45–60 sec/side • Soft Ball",
+    "rollDesc": "Lie face down and place a soft ball (like a massage or inflatable ball) slightly inside your front hip bone. Breathe slowly into your belly to let the muscle soften.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Couch / Half-Kneeling Hip Flexor Stretch: Tuck your tailbone gently under and shift forward an inch until you feel a stretch across the front crease of the hip.",
+    "check": "Avoid arching your lower back during this stretch—keep ribs knitted down."
+  },
+  "core": {
+    "name": "Core / Rectus Abdominis",
+    "view": "Front",
+    "primaryChain": "anterior",
+    "connection": "Connects the pelvis to the ribcage. Tight or chronically clenched abs pull the ribcage downward, dragging your chest and front neck (SCM) forward.",
+    "rollMeta": "45 sec • Soft Ball / Breathwork",
+    "rollDesc": "Skip hard foam rollers here. Instead, use diaphragmatic breathing: place hands on lower ribs and inhale for 4s, exhale slowly for 6s to soften abdominal fascia.",
+    "stretchMeta": "2 × 30 sec",
+    "stretchDesc": "Cobra / Gentle Press-Up: Lie face down and gently press your chest up with elbows under shoulders to open the front line of your torso.",
+    "check": "Notice if your breathing feels shallow—tight front fascia limits full rib expansion."
+  },
+  "pectorals": {
+    "name": "Chest / Pectorals",
+    "view": "Front",
+    "primaryChain": "anterior",
+    "connection": "Tight pecs round the shoulders forward and put constant strain on the upper back, rhomboids, and neck muscles trying to hold your head upright.",
+    "rollMeta": "60 sec/side • Lacrosse Ball",
+    "rollDesc": "Pin a lacrosse ball between your upper chest (just below the collarbone) and a wall. Lean gently in and slowly sweep your arm up and down like a snow angel.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Doorway Chest Stretch: Place your forearm on a doorframe at shoulder height and gently step through until you feel a broad stretch across your chest.",
+    "check": "Opening the chest often brings instant relief to aching upper back muscles."
+  },
+  "scm": {
+    "name": "SCM / Front Neck",
+    "view": "Front",
+    "primaryChain": "anterior",
+    "connection": "The upper anchor of the Anterior Chain. When quads, hip flexors, and chest tighten, the SCM pulls the head forward—triggering neck stiffness and tension headaches.",
+    "rollMeta": "30–45 sec/side • Fingertips",
+    "rollDesc": "Use gentle fingertips—never a roller. Pinch and hold softly along the rope-like muscle running from behind your ear to the collarbone while breathing slowly.",
+    "stretchMeta": "2 × 20 sec/side",
+    "stretchDesc": "Front Neck Lengthening: Anchor your hands lightly on your collarbone, tilt your chin slightly up and away toward the opposite ceiling.",
+    "check": "Keep pressure very light and always avoid the pulse area at the front-side of the neck."
+  },
+  "it_band": {
+    "name": "IT Band / Lateral Thigh",
+    "view": "Front",
+    "primaryChain": "lateral",
+    "connection": "A thick fascial band stabilizing the outer leg. It acts as a tension highway between the outer calf/shin and the TFL/outer hip, influencing lateral spine balance.",
+    "rollMeta": "60 sec/side • Soft Roller",
+    "rollDesc": "Tip: Because the IT band is dense fascia, roll gently along the outer thigh edge slightly forward and back to release the surrounding quad/hamstring fibers instead of mashing it painfully.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Standing Cross-Leg Side Bend: Cross your back leg behind the front, reach the same-side arm overhead, and lean smoothly away.",
+    "check": "Focus on the TFL (outer hip) and outer quad for much faster, less painful IT band relief."
+  },
+  "tfl": {
+    "name": "TFL (Tensor Fasciae Latae)",
+    "view": "Front",
+    "primaryChain": "lateral",
+    "connection": "The small muscular engine driving tension into the IT band. Tight TFL pulls the hip outward/forward and feeds straight up into the obliques and side of the neck.",
+    "rollMeta": "60 sec/side • Lacrosse Ball",
+    "rollDesc": "Lie on your side slightly angled forward so the ball rests just below and behind the front pocket area of your hip. Hold tender spots for 20 seconds.",
+    "stretchMeta": "2 × 45 sec/side",
+    "stretchDesc": "Side-Lying Leg Drop: Lie on your side on a bed or edge, gently drop your top leg backward and downward off the edge to open the outer hip.",
+    "check": "Releasing TFL is one of the fastest ways to ease outer-thigh and side-body stiffness."
+  },
+  "obliques": {
+    "name": "Obliques & Lateral Waist",
+    "view": "Front",
+    "primaryChain": "lateral",
+    "connection": "Connects the outer pelvis to the lower ribcage. Tightness on one side creates a subtle side-bend pull that travels straight up into the opposite shoulder and neck.",
+    "rollMeta": "45–60 sec/side • Soft Roller",
+    "rollDesc": "Lie on your side with a soft foam roller nestled above the hip bone and below the ribs. Gently rock forward and backward while exhaling slowly.",
+    "stretchMeta": "2 × 30 sec/side",
+    "stretchDesc": "Overhead Crescent Reach: Stand tall, grab your wrist overhead, and lengthen up and over into a smooth side-arc while pressing both feet down.",
+    "check": "Compare left vs. right side bends—the stiffer side is worth an extra 30 seconds."
+  }
+}

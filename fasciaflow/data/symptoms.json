@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Occiput / Base of Skull",
+    "region": "suboccipitals",
+    "chain": "posterior"
+  },
+  {
+    "label": "Upper Back",
+    "region": "erector_spinae",
+    "chain": "posterior"
+  },
+  {
+    "label": "Lower Back",
+    "region": "thoracolumbar",
+    "chain": "posterior"
+  },
+  {
+    "label": "Calves / Feet",
+    "region": "calves",
+    "chain": "posterior"
+  },
+  {
+    "label": "Front Neck / Chest",
+    "region": "pectorals",
+    "chain": "anterior"
+  },
+  {
+    "label": "Outer Hip / IT",
+    "region": "tfl",
+    "chain": "lateral"
+  }
+]

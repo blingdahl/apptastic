@@ -1,0 +1,66 @@
+{
+  "posterior": {
+    "id": "posterior",
+    "name": "Posterior Chain",
+    "fullName": "Posterior Chain (Superficial Back Line)",
+    "color": "#22d3ee",
+    "badgeClass": "bg-cyan-500",
+    "subtitle": "Connects the soles of your feet up the calves, hamstrings, spine, to your skull & brow.",
+    "sequence": [
+      "plantar",
+      "calves",
+      "hamstrings",
+      "glutes",
+      "thoracolumbar",
+      "erector_spinae",
+      "trapezius",
+      "suboccipitals"
+    ]
+  },
+  "anterior": {
+    "id": "anterior",
+    "name": "Anterior Chain",
+    "fullName": "Anterior Chain (Superficial Front Line)",
+    "color": "#34d399",
+    "badgeClass": "bg-emerald-500",
+    "subtitle": "Links the shins, quads, hip flexors, abs, chest, and front of the neck—pulling the head forward when tight.",
+    "sequence": [
+      "tibialis",
+      "quads",
+      "hip_flexors",
+      "core",
+      "pectorals",
+      "scm"
+    ]
+  },
+  "lateral": {
+    "id": "lateral",
+    "name": "Lateral Line",
+    "fullName": "Lateral Line (Side Stabilization)",
+    "color": "#a855f7",
+    "badgeClass": "bg-purple-500",
+    "subtitle": "Balances left-to-right posture from the outer ankle, IT band, TFL, and obliques up to the side of the neck.",
+    "sequence": [
+      "it_band",
+      "tfl",
+      "obliques",
+      "trapezius"
+    ]
+  },
+  "spiral": {
+    "id": "spiral",
+    "name": "Spiral Line",
+    "fullName": "Spiral Line (Rotational Wrap)",
+    "color": "#f59e0b",
+    "badgeClass": "bg-amber-500",
+    "subtitle": "Wraps diagonally across the body from the shin/arch and outer thigh to the opposite lower back, rhomboids, and neck.",
+    "sequence": [
+      "tibialis",
+      "it_band",
+      "glutes",
+      "thoracolumbar",
+      "rhomboids",
+      "suboccipitals"
+    ]
+  }
+}

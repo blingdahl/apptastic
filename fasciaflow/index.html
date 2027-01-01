@@ -1,0 +1,1234 @@
+<!DOCTYPE html><html lang="en" class="dark">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>FasciaFlow — Myofascial Chain Visualizer</title> <!-- PWA Meta Tags --> <meta name="theme-color" content="#0f172a" />
+ <meta name="apple-mobile-web-app-capable" content="yes" />
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+ <meta name="apple-mobile-web-app-title" content="FasciaFlow" />
+ <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M256 96v56m0 208v56M142.8 142.8l39.6 39.6m147.2 147.2l39.6 39.6M96 256h56m208 0h56M182.4 329.6l-39.6 39.6m226.4-226.4l-39.6 39.6'/%3E%3C/g%3E%3Ccircle cx='256' cy='256' r='52' fill='%23ffffff'/%3E%3C/svg%3E" />
+ <link id="pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FasciaFlow%20%E2%80%94%20Myofascial%20Chain%20Visualizer%22%2C%22short_name%22%3A%22FasciaFlow%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%2F%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Cdefs%253E%253ClinearGradient%2520id%3D'g'%2520x1%3D'0'%2520y1%3D'0'%2520x2%3D'1'%2520y2%3D'1'%253E%253Cstop%2520offset%3D'0%2525'%2520stop-color%3D'%252322d3ee'%2F%253E%253Cstop%2520offset%3D'100%2525'%2520stop-color%3D'%25234f46e5'%2F%253E%253C%2FlinearGradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'url(%2523g)'%2F%253E%253Cg%2520fill%3D'none'%2520stroke%3D'%2523ffffff'%2520stroke-width%3D'36'%2520stroke-linecap%3D'round'%2520stroke-linejoin%3D'round'%253E%253Cpath%2520d%3D'M256%252096v56m0%2520208v56M142.8%2520142.8l39.6%252039.6m147.2%2520147.2l39.6%252039.6M96%2520256h56m208%25200h56M182.4%2520329.6l-39.6%252039.6m226.4-226.4l-39.6%252039.6'%2F%253E%253C%2Fg%253E%253Ccircle%2520cx%3D'256'%2520cy%3D'256'%2520r%3D'52'%2520fill%3D'%2523ffffff'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Cdefs%253E%253ClinearGradient%2520id%3D'g'%2520x1%3D'0'%2520y1%3D'0'%2520x2%3D'1'%2520y2%3D'1'%253E%253Cstop%2520offset%3D'0%2525'%2520stop-color%3D'%252322d3ee'%2F%253E%253Cstop%2520offset%3D'100%2525'%2520stop-color%3D'%25234f46e5'%2F%253E%253C%2FlinearGradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'url(%2523g)'%2F%253E%253Cg%2520fill%3D'none'%2520stroke%3D'%2523ffffff'%2520stroke-width%3D'36'%2520stroke-linecap%3D'round'%2520stroke-linejoin%3D'round'%253E%253Cpath%2520d%3D'M256%252096v56m0%2520208v56M142.8%2520142.8l39.6%252039.6m147.2%2520147.2l39.6%252039.6M96%2520256h56m208%25200h56M182.4%2520329.6l-39.6%252039.6m226.4-226.4l-39.6%252039.6'%2F%253E%253C%2Fg%253E%253Ccircle%2520cx%3D'256'%2520cy%3D'256'%2520r%3D'52'%2520fill%3D'%23ffffff'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" /> <!-- Tailwind CSS --> <script src="https://cdn.tailwindcss.com"></script> <!-- Inter Font --> <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" /> <script>
+ tailwind.config = {
+ darkMode: 'class',
+ theme: {
+ extend: {
+ fontFamily: {
+ sans: ['Inter', 'system-ui', 'sans-serif'],
+ },
+ colors: {
+ obsidian: '#0f172a',
+ slateCard: '#1e293b',
+ }
+ }
+ }
+ }
+ </script> <style>
+ /* Custom Animations for Myofascial Tension Flow */
+ @keyframes flowPulse {
+ from {
+ stroke-dashoffset: 48;
+ }
+ to {
+ stroke-dashoffset: 0;
+ }
+ }
+
+ @keyframes subtleGlow {
+ 0%, 100% {
+ filter: drop-shadow(0 0 6px var(--chain-color, #38bdf8));
+}
+50% {
+filter: drop-shadow(0 0 14px var(--chain-color, #38bdf8));
+}
+}
+
+.chain-line-active {
+stroke-dasharray: 10 14;
+animation: flowPulse 1.6s linear infinite;
+filter: drop-shadow(0 0 6px var(--chain-color, #38bdf8));
+}
+
+.chain-line-base {
+opacity: 0.25;
+transition: opacity 0.35s ease, stroke 0.35s ease;
+}
+
+.region-node {
+cursor: pointer;
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.region-node:hover {
+filter: brightness(1.35) drop-shadow(0 0 8px currentColor);
+transform-box: fill-box;
+transform-origin: center;
+transform: scale(1.04);
+}
+
+.region-selected {
+filter: brightness(1.4) drop-shadow(0 0 12px var(--chain-color, #38bdf8));
+stroke: #ffffff !important;
+stroke-width: 2.5px !important;
+}
+
+.region-in-chain {
+opacity: 0.95;
+}
+
+.region-dimmed {
+opacity: 0.28;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+width: 6px;
+height: 6px;
+}
+::-webkit-scrollbar-track {
+background: transparent;
+}
+::-webkit-scrollbar-thumb {
+background: rgba(148, 163, 184, 0.3);
+border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: rgba(148, 163, 184, 0.5);
+}
+
+/* Tooltip styling */
+#svg-tooltip {
+pointer-events: none;
+transition: opacity 0.15s ease, transform 0.15s ease;
+}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-300"> <!-- Top Navigation Header --> <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-[#0f172a]/85 border-b border-slate-200 dark:border-slate-800">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+ <!-- Brand -->
+ <div class="flex items-center gap-3">
+ <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+ <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m-6.364-2.636l2.121-2.121m8.486-8.486l2.121-2.121M3 12h3m12 0h3M6.343 6.343l2.121 2.121m8.486 8.486l2.121 2.121" />
+ <circle cx="12" cy="12" r="3" fill="currentColor" />
+ </svg>
+ </div>
+ <div>
+ <h1 class="text-lg font-bold tracking-tight leading-none">FasciaFlow</h1>
+ <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Myofascial Chain Visualizer</p>
+ </div>
+ </div> <!-- Quick Controls --> <div class="flex items-center gap-2 sm:gap-3">
+ <!-- Offline Status Indicator Pill (Hidden when online unless offline) -->
+ <span id="offline-indicator" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[11px] font-semibold">
+ <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+ Offline
+ </span> <!-- PWA Install App Button (Hidden until beforeinstallprompt fires) --> <button id="pwa-install-btn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+ <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+ </svg>
+ <span class="hidden sm:inline">Install App</span>
+ </button> <!-- Session Queue Button --> <button id="toggle-timer-drawer" class="relative flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition">
+ <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <circle cx="12" cy="12" r="9"></circle>
+ <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"></path>
+ </svg>
+ <span class="hidden sm:inline">Relief Session</span>
+ <span id="queue-badge" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-cyan-500 text-white text-[10px] font-bold">0</span>
+ </button> <!-- Theme Toggle --> <button id="theme-toggle" aria-label="Toggle Light/Dark Mode" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition">
+ <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <circle cx="12" cy="12" r="4"></circle>
+ <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+ </svg>
+ <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>
+ </svg>
+ </button>
+ </div>
+ </div>
+ </header> <!-- Main Workspace --> <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-5"> <!-- Top Chain Selector Bar & Symptom Quick-Finder --> <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#1e293b] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+ <!-- Chain Tabs -->
+ <div class="flex flex-col gap-2">
+ <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Active Myofascial Line</span>
+ <div id="chain-tabs" class="flex flex-wrap gap-2">
+ <!-- Injected via JS -->
+ </div>
+ </div> <!-- Quick Symptom Selector --> <div class="flex flex-col gap-2 lg:items-end">
+ <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">I feel tightness in...</span>
+ <div id="symptom-pills" class="flex flex-wrap gap-1.5">
+ <!-- Injected via JS -->
+ </div>
+ </div>
+ </section> <!-- Split Layout: Anatomical Visualizer (Left/Center) + Detail & Action Panel (Right) --> <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"> <!-- Left/Center Main Stage: Anatomical SVGs --> <div class="lg:col-span-7 bg-white dark:bg-[#1e293b] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 flex flex-col">
+ <!-- Stage Header -->
+ <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+ <div>
+ <h2 id="active-chain-title" class="text-base sm:text-lg font-bold flex items-center gap-2">
+ <span id="active-chain-dot" class="w-3 h-3 rounded-full inline-block"></span>
+ Posterior Chain (Superficial Back Line)
+ </h2>
+ <p id="active-chain-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+ Connects the soles of your feet up the calves, hamstrings, spine, to your skull & brow.
+ </p>
+ </div>
+ <!-- View Mode Toggle for Mobile/Desktop -->
+ <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-xs font-medium">
+ <button data-view="both" class="view-toggle-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white transition">Both</button>
+ <button data-view="back" class="view-toggle-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Back</button>
+ <button data-view="front" class="view-toggle-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Front</button>
+ </div>
+ </div> <!-- SVG Stage --> <div id="svg-stage" class="relative grid grid-cols-2 gap-2 sm:gap-6 items-center justify-items-center py-2 min-h-[460px] sm:min-h-[540px]"> <!-- Floating Hover Tooltip --> <div id="svg-tooltip" class="absolute z-20 opacity-0 bg-slate-900/95 text-white px-3 py-1.5 rounded-lg text-xs font-medium shadow-xl border border-slate-700 whitespace-nowrap">
+ Region Name
+ </div> <!-- POSTERIOR (BACK) VIEW --> <div id="view-back-container" class="w-full flex flex-col items-center">
+ <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Back View (Posterior)</span>
+ <svg id="svg-back" viewBox="0 0 240 520" class="w-full max-w-[230px] h-auto select-none">
+ <defs>
+ <filter id="glow-filter" x="-30%" y="-30%" width="160%" height="160%">
+ <feGaussianBlur stdDeviation="3.5" result="blur" />
+ <feComposite in="SourceGraphic" in2="blur" operator="over" />
+ </filter>
+ </defs> <!-- Anatomical Silhouette Base --> <g class="fill-slate-200 dark:fill-slate-800/90 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.5">
+ <!-- Head -->
+ <ellipse cx="120" cy="40" rx="22" ry="26" />
+ <!-- Neck -->
+ <rect x="108" y="62" width="24" height="20" rx="6" />
+ <!-- Torso & Shoulders -->
+ <path d="M68,94 C78,80 100,78 120,78 C140,78 162,80 172,94 L182,118 C186,130 180,152 172,170 L160,210 C158,225 162,240 166,260 L164,282 C145,288 95,288 76,282 L74,260 C78,240 82,225 80,210 L68,170 C60,152 54,130 58,118 Z" />
+ <!-- Left Arm -->
+ <path d="M64,100 C50,104 44,124 42,155 L34,215 L28,258 C27,266 36,268 40,260 L49,218 L59,165 L66,132 Z" />
+ <!-- Right Arm -->
+ <path d="M176,100 C190,104 196,124 198,155 L206,215 L212,258 C213,266 204,268 200,260 L191,218 L181,165 L174,132 Z" />
+ <!-- Left Leg -->
+ <path d="M77,278 L116,278 L114,358 L110,418 L108,476 L114,494 C114,500 94,502 88,494 L88,476 L80,416 L76,356 Z" />
+ <!-- Right Leg -->
+ <path d="M124,278 L163,278 L164,356 L160,416 L152,476 L152,494 C146,502 126,500 126,494 L132,476 L130,418 L126,358 Z" />
+ </g> <!-- Myofascial Chain Connector Paths (Back) --> <g id="chains-back" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Posterior Chain (Both sides) -->
+ <path data-chain="posterior" class="chain-line-base" stroke="#22d3ee" stroke-width="3.5"
+ d="M98,492 L95,425 L96,340 L99,268 L104,205 L108,142 L114,82 L118,46" />
+ <path data-chain="posterior" class="chain-line-base" stroke="#22d3ee" stroke-width="3.5"
+ d="M142,492 L145,425 L144,340 L141,268 L136,205 L132,142 L126,82 L122,46" />
+ <!-- Lateral Line (Outer Back Edges) -->
+ <path data-chain="lateral" class="chain-line-base" stroke="#a855f7" stroke-width="3.5"
+ d="M84,475 L76,410 L74,325 L74,258 L84,205 L78,150 L98,90 L108,60" />
+ <path data-chain="lateral" class="chain-line-base" stroke="#a855f7" stroke-width="3.5"
+ d="M156,475 L164,410 L166,325 L166,258 L156,205 L162,150 L142,90 L132,60" />
+ <!-- Spiral Line (Diagonal Crossover) -->
+ <path data-chain="spiral" class="chain-line-base" stroke="#f59e0b" stroke-width="3.5"
+ d="M152,482 L162,400 L158,318 L142,262 L118,215 L102,152 L114,85 L122,48" />
+ <path data-chain="spiral" class="chain-line-base" stroke="#f59e0b" stroke-width="3.5"
+ d="M88,482 L78,400 L82,318 L98,262 L122,215 L138,152 L126,85 L118,48" />
+ </g> <!-- Interactive Muscle Regions (Back) --> <g id="regions-back">
+ <!-- Occiput / Suboccipitals (Occipital Ridge at base of skull) -->
+ <path data-region="suboccipitals" class="region-node" fill="#38bdf8" fill-opacity="0.7" stroke="#38bdf8" stroke-width="1.5"
+ d="M101,46 C108,42 132,42 139,46 C138,56 130,62 120,62 C110,62 102,56 101,46 Z" />
+ <path d="M105,50 Q120,54 135,50" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.65" pointer-events="none" />
+ <!-- Trapezius / Neck -->
+ <path data-region="trapezius" class="region-node" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1"
+ d="M108,65 L132,65 L154,96 L132,126 L120,136 L108,126 L86,96 Z" />
+ <!-- Erector Spinae / Mid-Upper Back -->
+ <rect data-region="erector_spinae" class="region-node" x="98" y="114" width="18" height="72" rx="8" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ <rect data-region="erector_spinae" class="region-node" x="124" y="114" width="18" height="72" rx="8" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ <!-- Rhomboids (inner highlight linked to spiral/erector) -->
+ <polygon data-region="rhomboids" class="region-node" points="104,104 118,116 118,148 100,138" fill="#fbbf24" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1" />
+ <polygon data-region="rhomboids" class="region-node" points="136,104 122,116 122,148 140,138" fill="#fbbf24" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1" />
+ <!-- Thoracolumbar Fascia / Lower Back -->
+ <path data-region="thoracolumbar" class="region-node" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1"
+ d="M92,190 L148,190 L144,236 L120,244 L96,236 Z" />
+ <!-- Glutes -->
+ <ellipse data-region="glutes" class="region-node" cx="99" cy="264" rx="20" ry="22" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ <ellipse data-region="glutes" class="region-node" cx="141" cy="264" rx="20" ry="22" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ <!-- Hamstrings -->
+ <rect data-region="hamstrings" class="region-node" x="82" y="294" width="28" height="82" rx="12" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ <rect data-region="hamstrings" class="region-node" x="130" y="294" width="28" height="82" rx="12" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ <!-- IT Band (back-edge hint) -->
+ <rect data-region="it_band" class="region-node" x="72" y="294" width="9" height="80" rx="4" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1" />
+ <rect data-region="it_band" class="region-node" x="159" y="294" width="9" height="80" rx="4" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1" />
+ <!-- Calves / Achilles -->
+ <path data-region="calves" class="region-node" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1"
+ d="M84,394 C84,384 110,384 110,398 L104,468 L94,468 Z" />
+ <path data-region="calves" class="region-node" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1"
+ d="M156,394 C156,384 130,384 130,398 L136,468 L146,468 Z" />
+ <!-- Plantar Fascia / Foot -->
+ <ellipse data-region="plantar" class="region-node" cx="100" cy="492" rx="14" ry="8" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ <ellipse data-region="plantar" class="region-node" cx="140" cy="492" rx="14" ry="8" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1" />
+ </g>
+ </svg>
+ </div> <!-- ANTERIOR (FRONT) VIEW --> <div id="view-front-container" class="w-full flex flex-col items-center">
+ <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Front View (Anterior)</span>
+ <svg id="svg-front" viewBox="0 0 240 520" class="w-full max-w-[230px] h-auto select-none">
+ <!-- Anatomical Silhouette Base -->
+ <g class="fill-slate-200 dark:fill-slate-800/90 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.5">
+ <!-- Head -->
+ <ellipse cx="120" cy="40" rx="22" ry="26" />
+ <!-- Neck -->
+ <rect x="108" y="62" width="24" height="20" rx="6" />
+ <!-- Torso & Shoulders -->
+ <path d="M68,94 C78,80 100,78 120,78 C140,78 162,80 172,94 L182,118 C186,130 180,152 172,170 L160,210 C158,225 162,240 166,260 L164,282 C145,288 95,288 76,282 L74,260 C78,240 82,225 80,210 L68,170 C60,152 54,130 58,118 Z" />
+ <!-- Left Arm -->
+ <path d="M64,100 C50,104 44,124 42,155 L34,215 L28,258 C27,266 36,268 40,260 L49,218 L59,165 L66,132 Z" />
+ <!-- Right Arm -->
+ <path d="M176,100 C190,104 196,124 198,155 L206,215 L212,258 C213,266 204,268 200,260 L191,218 L181,165 L174,132 Z" />
+ <!-- Left Leg -->
+ <path d="M77,278 L116,278 L114,358 L110,418 L108,476 L114,494 C114,500 94,502 88,494 L88,476 L80,416 L76,356 Z" />
+ <!-- Right Leg -->
+ <path d="M124,278 L163,278 L164,356 L160,416 L152,476 L152,494 C146,502 126,500 126,494 L132,476 L130,418 L126,358 Z" />
+ </g> <!-- Myofascial Chain Connector Paths (Front) --> <g id="chains-front" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Anterior Chain -->
+ <path data-chain="anterior" class="chain-line-base" stroke="#34d399" stroke-width="3.5"
+ d="M98,488 L96,420 L98,330 L102,262 L106,195 L104,132 L112,78 L116,50" />
+ <path data-chain="anterior" class="chain-line-base" stroke="#34d399" stroke-width="3.5"
+ d="M142,488 L144,420 L142,330 L138,262 L134,195 L136,132 L128,78 L124,50" />
+ <!-- Lateral Line -->
+ <path data-chain="lateral" class="chain-line-base" stroke="#a855f7" stroke-width="3.5"
+ d="M84,475 L76,410 L74,325 L74,258 L80,198 L76,142 L98,86 L108,58" />
+ <path data-chain="lateral" class="chain-line-base" stroke="#a855f7" stroke-width="3.5"
+ d="M156,475 L164,410 L166,325 L166,258 L160,198 L164,142 L142,86 L132,58" />
+ <!-- Spiral Line -->
+ <path data-chain="spiral" class="chain-line-base" stroke="#f59e0b" stroke-width="3.5"
+ d="M96,482 L80,400 L76,318 L92,256 L120,204 L144,148 L128,82 L122,50" />
+ <path data-chain="spiral" class="chain-line-base" stroke="#f59e0b" stroke-width="3.5"
+ d="M144,482 L160,400 L164,318 L148,256 L120,204 L96,148 L112,82 L118,50" />
+ </g> <!-- Interactive Muscle Regions (Front) --> <g id="regions-front">
+ <!-- SCM / Front Neck -->
+ <path data-region="scm" class="region-node" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1"
+ d="M108,60 L116,60 L114,84 L102,84 Z" />
+ <path data-region="scm" class="region-node" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1"
+ d="M124,60 L132,60 L138,84 L126,84 Z" />
+ <!-- Chest / Pectorals -->
+ <path data-region="pectorals" class="region-node" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1"
+ d="M78,104 L117,104 L117,144 C102,148 84,142 78,130 Z" />
+ <path data-region="pectorals" class="region-node" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1"
+ d="M123,104 L162,104 L162,130 C156,142 138,148 123,144 Z" />
+ <!-- Core / Abs -->
+ <rect data-region="core" class="region-node" x="98" y="152" width="44" height="72" rx="10" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1" />
+ <!-- Obliques -->
+ <path data-region="obliques" class="region-node" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1"
+ d="M80,158 L95,158 L94,224 L76,220 Z" />
+ <path data-region="obliques" class="region-node" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1"
+ d="M145,158 L160,158 L164,220 L146,224 Z" />
+ <!-- Hip Flexors / Psoas -->
+ <path data-region="hip_flexors" class="region-node" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1"
+ d="M88,232 L114,232 L110,270 L84,264 Z" />
+ <path data-region="hip_flexors" class="region-node" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1"
+ d="M126,232 L152,232 L156,264 L130,270 Z" />
+ <!-- TFL (Outer Hip) -->
+ <ellipse data-region="tfl" class="region-node" cx="76" cy="264" rx="10" ry="18" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1" />
+ <ellipse data-region="tfl" class="region-node" cx="164" cy="264" rx="10" ry="18" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1" />
+ <!-- Quads -->
+ <rect data-region="quads" class="region-node" x="82" y="294" width="28" height="82" rx="12" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1" />
+ <rect data-region="quads" class="region-node" x="130" y="294" width="28" height="82" rx="12" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1" />
+ <!-- IT Band (Lateral Thigh) -->
+ <rect data-region="it_band" class="region-node" x="72" y="294" width="9" height="80" rx="4" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1" />
+ <rect data-region="it_band" class="region-node" x="159" y="294" width="9" height="80" rx="4" fill="#c084fc" fill-opacity="0.55" stroke="#c084fc" stroke-width="1" />
+ <!-- Tibialis Anterior / Shins -->
+ <rect data-region="tibialis" class="region-node" x="86" y="394" width="22" height="74" rx="9" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1" />
+ <rect data-region="tibialis" class="region-node" x="132" y="394" width="22" height="74" rx="9" fill="#34d399" fill-opacity="0.55" stroke="#34d399" stroke-width="1" />
+ </g>
+ </svg>
+ </div>
+ </div> <!-- Chain Flow Sequence Breadcrumb --> <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
+ <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Continuous Tension Pathway (Tap any region to inspect)</span>
+ <div id="chain-pathway" class="flex flex-wrap items-center gap-1.5 text-xs">
+ <!-- Injected via JS -->
+ </div>
+ </div>
+ </div> <!-- Right Side Panel: Detail & Action Guide --> <aside class="lg:col-span-5 flex flex-col gap-4">
+ <div id="detail-panel" class="bg-white dark:bg-[#1e293b] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 flex flex-col gap-4">
+ <!-- Region Header -->
+ <div class="flex items-start justify-between gap-3">
+ <div>
+ <div class="flex items-center gap-2 mb-1">
+ <span id="detail-view-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300">Posterior</span>
+ <span id="detail-chain-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full text-white">Posterior Chain</span>
+ </div>
+ <h3 id="detail-title" class="text-xl font-bold tracking-tight">Hamstrings</h3>
+ </div>
+ <button id="add-to-queue-btn" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs shadow-sm transition active:scale-95">
+ <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+ </svg>
+ Add to Session
+ </button>
+ </div> <!-- Role in Chain --> <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700/70">
+ <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1.5">
+ <svg class="w-3.5 h-3.5 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+ </svg>
+ How Tension Travels
+ </h4>
+ <p id="detail-connection" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+ </div> <!-- Action Cards: Foam Rolling & Stretching --> <div class="flex flex-col gap-3">
+ <!-- Foam Rolling / MFR -->
+ <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40">
+ <div class="flex items-center justify-between gap-2 mb-2">
+ <h4 class="text-sm font-bold flex items-center gap-2">
+ <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+ Foam Rolling / Release
+ </h4>
+ <span id="detail-roll-meta" class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">60–90 sec • Foam Roller</span>
+ </div>
+ <p id="detail-roll-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+ </div> <!-- Stretch / Mobility Drill --> <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40">
+ <div class="flex items-center justify-between gap-2 mb-2">
+ <h4 class="text-sm font-bold flex items-center gap-2">
+ <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+ Targeted Stretch / Mobility
+ </h4>
+ <span id="detail-stretch-meta" class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">2 × 45 sec</span>
+ </div>
+ <p id="detail-stretch-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+ </div> <!-- Self-Assessment Check --> <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+ <h4 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">Quick Self-Check</h4>
+ <p id="detail-check" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+ </div>
+ </div> <!-- Upstream / Downstream Quick Links --> <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+ <button id="prev-region-btn" class="text-xs font-semibold text-slate-500 hover:text-cyan-500 flex items-center gap-1 transition">
+ ← <span id="prev-region-label">Below</span>
+ </button>
+ <button id="next-region-btn" class="text-xs font-semibold text-slate-500 hover:text-cyan-500 flex items-center gap-1 transition">
+ <span id="next-region-label">Above</span> →
+ </button>
+ </div>
+ </div> <!-- Add Entire Chain CTA --> <button id="add-chain-btn" class="w-full py-2.5 px-4 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+ + Queue Full Active Chain for Relief Session
+ </button> <!-- One-Click Occiput-to-Foot Reset Preset --> <button id="occiput-reset-btn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500/15 to-indigo-500/15 hover:from-cyan-500/25 hover:to-indigo-500/25 border border-cyan-500/40 text-xs font-bold text-cyan-700 dark:text-cyan-300 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+ <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+ </svg>
+ Occiput-to-Foot Reset (5-Step Routine)
+ </button>
+ </aside>
+ </div>
+ </main> <!-- Guided Relief Session Timer Drawer (Modal/Bottom Sheet) --> <div id="timer-drawer" class="fixed inset-0 z-50 hidden">
+ <!-- Backdrop -->
+ <div id="timer-backdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+ <!-- Drawer Panel -->
+ <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-[#0f172a] border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+ <!-- Drawer Header -->
+ <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+ <div>
+ <h3 class="text-base font-bold">Guided Relief Session</h3>
+ <p class="text-xs text-slate-500 dark:text-slate-400">Follow your queued rolling & stretching timer.</p>
+ </div>
+ <button id="close-timer-drawer" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+ <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+ </svg>
+ </button>
+ </div> <!-- Active Countdown Display --> <div class="p-5 bg-slate-50 dark:bg-[#1e293b]/60 border-b border-slate-200 dark:border-slate-800 flex flex-col items-center text-center">
+ <span id="timer-current-phase" class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 mb-2">Ready</span>
+ <h4 id="timer-current-title" class="text-lg font-bold">Add regions to start</h4>
+ <div id="timer-display" class="text-5xl font-extrabold tracking-tight tabular-nums my-3 text-slate-900 dark:text-white">01:00</div> <!-- Progress Bar --> <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-4">
+ <div id="timer-progress" class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 w-0 transition-all duration-300"></div>
+ </div> <!-- Controls --> <div class="flex items-center gap-3">
+ <button id="timer-duration-toggle" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:opacity-90 transition">
+ 60s
+ </button>
+ <button id="timer-play-btn" class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-md transition active:scale-95">
+ Play
+ </button>
+ <button id="timer-next-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:opacity-90 transition">
+ Next →
+ </button>
+ </div>
+ </div> <!-- Queue List --> <div class="flex-1 overflow-y-auto p-4">
+ <div class="flex items-center justify-between mb-2">
+ <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Session Queue</span>
+ <button id="clear-queue-btn" class="text-xs font-medium text-rose-500 hover:underline">Clear All</button>
+ </div>
+ <div id="queue-list" class="flex flex-col gap-2">
+ <!-- Injected via JS -->
+ </div>
+ </div>
+ </div>
+ </div> <!-- Footer --> <footer class="mt-auto py-4 px-4 border-t border-slate-200 dark:border-slate-800/80 text-center">
+ <p class="text-[11px] text-slate-500 dark:text-slate-400 max-w-3xl mx-auto">
+ <strong>Educational Note:</strong> FasciaFlow visualizes common myofascial continuity lines (adapted from anatomical train concepts) for self-care, foam rolling, and mobility awareness. It is not a substitute for medical diagnosis or physical therapy evaluation.
+ </p>
+ </footer> <!-- Toast Notification --> <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+ Added to Relief Session
+ </div> <!-- Application Logic --> <script>
+ // =========================================================================
+ // DATA MODEL: Myofascial Chains & Anatomical Regions
+ // =========================================================================
+ const CHAINS = {
+ posterior: {
+ id: 'posterior',
+ name: 'Posterior Chain',
+ fullName: 'Posterior Chain (Superficial Back Line)',
+ color: '#22d3ee', // Cyan
+ badgeClass: 'bg-cyan-500',
+ subtitle: 'Connects the soles of your feet up the calves, hamstrings, spine, to your skull & brow.',
+ sequence: ['plantar', 'calves', 'hamstrings', 'glutes', 'thoracolumbar', 'erector_spinae', 'trapezius', 'suboccipitals']
+ },
+ anterior: {
+ id: 'anterior',
+ name: 'Anterior Chain',
+ fullName: 'Anterior Chain (Superficial Front Line)',
+ color: '#34d399', // Emerald
+ badgeClass: 'bg-emerald-500',
+ subtitle: 'Links the shins, quads, hip flexors, abs, chest, and front of the neck—pulling the head forward when tight.',
+ sequence: ['tibialis', 'quads', 'hip_flexors', 'core', 'pectorals', 'scm']
+ },
+ lateral: {
+ id: 'lateral',
+ name: 'Lateral Line',
+ fullName: 'Lateral Line (Side Stabilization)',
+ color: '#a855f7', // Purple
+ badgeClass: 'bg-purple-500',
+ subtitle: 'Balances left-to-right posture from the outer ankle, IT band, TFL, and obliques up to the side of the neck.',
+ sequence: ['it_band', 'tfl', 'obliques', 'trapezius']
+ },
+ spiral: {
+ id: 'spiral',
+ name: 'Spiral Line',
+ fullName: 'Spiral Line (Rotational Wrap)',
+ color: '#f59e0b', // Amber
+ badgeClass: 'bg-amber-500',
+ subtitle: 'Wraps diagonally across the body from the shin/arch and outer thigh to the opposite lower back, rhomboids, and neck.',
+ sequence: ['tibialis', 'it_band', 'glutes', 'thoracolumbar', 'rhomboids', 'suboccipitals']
+ }
+ };
+
+ const REGIONS = {
+ plantar: {
+name: 'Plantar Fascia / Foot Arch',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'The true starting anchor of the Posterior Chain. Stiffness in the sole of your foot immediately increases tension in your Achilles tendon, pulling up through your calves and hamstrings all the way to your suboccipitals.',
+rollMeta: '60 sec/foot • Lacrosse Ball',
+rollDesc: 'Stand and roll a firm lacrosse or massage ball slowly under the arch of your foot. Pause for 15–20 seconds on tender knots while gently curling and spreading your toes.',
+stretchMeta: '2 × 45 sec',
+stretchDesc: 'Kneeling Toe Stretch: Sit back gently on your heels with toes tucked under to open the plantar fascia.',
+check: 'Try bending forward to touch your toes, roll one foot for 60 seconds, then re-test—many people immediately gain 1–2 inches of reach!'
+},
+calves: {
+name: 'Calves & Achilles Tendon',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'Tight gastrocnemius/soleus muscles restrict ankle mobility, forcing your hamstrings and lower back to overcompensate during walking and standing—a common hidden driver of upper back fatigue.',
+rollMeta: '60–90 sec/leg • Foam Roller',
+rollDesc: 'Place your calf on a foam roller, cross the other leg on top for pressure, and slowly roll from ankle to below the knee. Pause on tight spots and circle your ankle.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Wall Calf Stretch: Step one foot back, keep the heel grounded and leg straight (upper calf), then bend the back knee slightly (lower soleus).',
+check: 'If your calves feel like tight cables after sitting or walking, releasing them often takes surprising pressure off your lower back and neck.'
+},
+hamstrings: {
+name: 'Hamstrings',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'Prolonged sitting keeps hamstrings short. They tug the pelvis into a posterior tilt, flattening your lumbar curve and forcing your upper back and neck to round forward.',
+rollMeta: '90 sec/leg • Foam Roller / Ball',
+rollDesc: 'Sit on a foam roller just above the back of the knee and roll up toward the sit-bone. Rotate your leg slightly inward and outward to hit all three hamstring bellies.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Doorway or Strap Hamstring Stretch: Lie flat on your back, loop a strap around one foot, and gently straighten the leg until you feel a mild pull behind the thigh.',
+check: 'Keep a soft bend in the knee during stretches so you feel the stretch in the muscle belly rather than behind the knee joint.'
+},
+glutes: {
+name: 'Glutes & Piriformis',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'The powerhouse bridge between your legs and spine. Locked-up glutes pull on the thoracolumbar fascia, destabilizing your mid-back and causing shoulder/neck tension.',
+rollMeta: '60–90 sec/side • Lacrosse Ball',
+rollDesc: 'Sit on a foam roller or lacrosse ball, cross the target ankle over the opposite knee (Figure-4), lean into that hip, and slowly explore tender outer-glute spots.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Figure-4 Stretch: Lying on your back, cross one ankle over the opposite knee and gently hug the uncrossed thigh toward your chest.',
+check: 'Notice if one hip feels significantly tighter than the other—this side-to-side asymmetry often mirrors upper trap tightness.'
+},
+thoracolumbar: {
+name: 'Thoracolumbar Fascia (Lower Back)',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'A diamond-shaped fascial sheet that connects your glutes and hamstrings to your lats and opposite shoulder. It acts as a tension relay station from the legs up to the neck.',
+rollMeta: '60 sec • Soft Roller / Double Ball',
+rollDesc: 'Avoid heavy direct pressure on the lumbar spine bones. Instead, lean slightly to one side to roll the muscular tissue next to the spine while breathing deeply.',
+stretchMeta: '60 sec • 3–5 breaths',
+stretchDesc: 'Child’s Pose with Side Reach: Sink hips toward heels and walk both hands slightly to the left, then right, to lengthen each side of the lower back fascia.',
+check: 'Slow nasal exhales help calm the nervous system and let lower back fascia soften faster than aggressive rolling.'
+},
+erector_spinae: {
+name: 'Erector Spinae (Mid-Upper Back)',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'Runs like twin cables along both sides of your spine. Tension rising from your legs and lower back locks up your thoracic spine, forcing your neck to crane forward.',
+rollMeta: '60–90 sec • Foam Roller',
+rollDesc: 'Hug your arms across your chest, lift your hips, and slowly roll from mid-back to shoulder blades. Stop on stiff segments and perform 3 gentle extensions over the roller.',
+stretchMeta: '2 × 8 reps',
+stretchDesc: 'Open Book Thoracic Rotation: Lie on your side with knees stacked, and slowly open your top arm across your body to rotate the upper back.',
+check: 'A mobile mid-back immediately offloads the overworked muscles at the base of your neck.'
+},
+rhomboids: {
+name: 'Rhomboids (Between Shoulder Blades)',
+view: 'Back',
+primaryChain: 'spiral',
+connection: 'Key link in the Spiral Line. Tightness in the opposite hip or outer thigh can create a diagonal tug across your lower back straight into the inner shoulder blade.',
+rollMeta: '60 sec/side • Lacrosse Ball',
+rollDesc: 'Place a lacrosse ball between your spine and shoulder blade against a wall. Lean in gently and slowly raise and lower your arm overhead.',
+stretchMeta: '2 × 30 sec',
+stretchDesc: 'Eagle / Cross-Arm Upper Back Stretch: Clasp hands in front of you, push palms away, and gently tuck your chin to spread your shoulder blades apart.',
+check: 'If you feel a nagging knot right next to your shoulder blade, check the opposite glute and hip flexor too!'
+},
+trapezius: {
+name: 'Trapezius / Base of Neck',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'Where both the Posterior Chain and Lateral Line converge. When your legs, hips, and mid-back lack slack, your upper traps act like emergency brakes and stay chronically guarded.',
+rollMeta: '45–60 sec/side • Lacrosse Ball',
+rollDesc: 'Pin a ball between the fleshy top of your shoulder and a doorway or wall. Hold steady pressure on tender knots while slowly turning your head side to side.',
+stretchMeta: '2 × 30 sec/side',
+stretchDesc: 'Gentle Ear-to-Shoulder Stretch: Lower one ear toward the same shoulder while letting the opposite arm hang heavy toward the floor.',
+check: 'Drop your shoulders away from your ears right now—notice if they were subtly hiked upward.'
+},
+suboccipitals: {
+name: 'Occiput / Suboccipitals',
+view: 'Back',
+primaryChain: 'posterior',
+connection: 'The upper anchor of the Superficial Back Line. The tiny suboccipital muscles beneath the occipital ridge have one of the highest densities of proprioceptors in the body. Because your righting reflex works constantly to keep your eyes level, any tension pulling down from tight feet, calves, or hamstrings concentrates right here at the base of your skull.',
+rollMeta: '60–90 sec • Peanut / Double Tennis Ball',
+rollDesc: 'Lie on your back with a peanut roller (or two tennis balls in a sock) nestled right at the soft ridge where your skull meets your neck. Let your head rest heavily and make tiny micro "yes" nods and "no" shakes. For best results, pair this with bottom-anchor releases: Plantar Fascia ball roll + Calf foam roll.',
+stretchMeta: '2 × 30 sec • Decompression',
+stretchDesc: 'Gentle Chin Tuck & Suboccipital Decompression: Glide your chin straight back (like making a soft double chin) while lengthening the crown of your head toward the ceiling—avoid tilting your head down.',
+check: 'Roll one foot on a lacrosse ball for 60 seconds, then gently turn your head side to side. Releasing the bottom anchor often lets the occiput finally let go!'
+},
+tibialis: {
+name: 'Tibialis Anterior (Front Shin)',
+view: 'Front',
+primaryChain: 'anterior',
+connection: 'Anchors the Anterior Chain. Tight shins from walking, running, or prolonged foot positioning pull upward into the quads and hip flexors, tilting the pelvis forward.',
+rollMeta: '45–60 sec/leg • Foam Roller',
+rollDesc: 'Kneel carefully with your shin on a foam roller slightly turned outward (to avoid the shinbone). Roll from just below the knee toward the ankle.',
+stretchMeta: '2 × 30 sec/side',
+stretchDesc: 'Top-of-Foot Stretch: Stand and point one foot back so the tops of your toes rest on the floor; gently press forward.',
+check: 'Balanced shin and calf flexibility keeps your knees and hips stacked evenly.'
+},
+quads: {
+name: 'Quadriceps',
+view: 'Front',
+primaryChain: 'anterior',
+connection: 'Tight quads pull the front of your pelvis downward (anterior pelvic tilt), causing your lower back to over-arch and your chest/neck to compensate forward.',
+rollMeta: '90 sec/leg • Foam Roller',
+rollDesc: 'Lie face down with the roller under the front of your thigh. Roll slowly from hip to just above the knee, pausing on tender spots and bending your knee a few times.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Half-Kneeling Quad Stretch: From a lunge position, grab your back ankle gently and tuck your tailbone under for a deep front-thigh stretch.',
+check: 'Squeezing the glute on the stretching side increases the front-thigh release.'
+},
+hip_flexors: {
+name: 'Hip Flexors / Psoas',
+view: 'Front',
+primaryChain: 'anterior',
+connection: 'Deep core-to-leg connectors. Sitting keeps them short, tugging your lumbar spine forward and pulling your head into forward-head posture via the Anterior Chain.',
+rollMeta: '45–60 sec/side • Soft Ball',
+rollDesc: 'Lie face down and place a soft ball (like a massage or inflatable ball) slightly inside your front hip bone. Breathe slowly into your belly to let the muscle soften.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Couch / Half-Kneeling Hip Flexor Stretch: Tuck your tailbone gently under and shift forward an inch until you feel a stretch across the front crease of the hip.',
+check: 'Avoid arching your lower back during this stretch—keep ribs knitted down.'
+},
+core: {
+name: 'Core / Rectus Abdominis',
+view: 'Front',
+primaryChain: 'anterior',
+connection: 'Connects the pelvis to the ribcage. Tight or chronically clenched abs pull the ribcage downward, dragging your chest and front neck (SCM) forward.',
+rollMeta: '45 sec • Soft Ball / Breathwork',
+rollDesc: 'Skip hard foam rollers here. Instead, use diaphragmatic breathing: place hands on lower ribs and inhale for 4s, exhale slowly for 6s to soften abdominal fascia.',
+stretchMeta: '2 × 30 sec',
+stretchDesc: 'Cobra / Gentle Press-Up: Lie face down and gently press your chest up with elbows under shoulders to open the front line of your torso.',
+check: 'Notice if your breathing feels shallow—tight front fascia limits full rib expansion.'
+},
+pectorals: {
+name: 'Chest / Pectorals',
+view: 'Front',
+primaryChain: 'anterior',
+connection: 'Tight pecs round the shoulders forward and put constant strain on the upper back, rhomboids, and neck muscles trying to hold your head upright.',
+rollMeta: '60 sec/side • Lacrosse Ball',
+rollDesc: 'Pin a lacrosse ball between your upper chest (just below the collarbone) and a wall. Lean gently in and slowly sweep your arm up and down like a snow angel.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Doorway Chest Stretch: Place your forearm on a doorframe at shoulder height and gently step through until you feel a broad stretch across your chest.',
+check: 'Opening the chest often brings instant relief to aching upper back muscles.'
+},
+scm: {
+name: 'SCM / Front Neck',
+view: 'Front',
+primaryChain: 'anterior',
+connection: 'The upper anchor of the Anterior Chain. When quads, hip flexors, and chest tighten, the SCM pulls the head forward—triggering neck stiffness and tension headaches.',
+rollMeta: '30–45 sec/side • Fingertips',
+rollDesc: 'Use gentle fingertips—never a roller. Pinch and hold softly along the rope-like muscle running from behind your ear to the collarbone while breathing slowly.',
+stretchMeta: '2 × 20 sec/side',
+stretchDesc: 'Front Neck Lengthening: Anchor your hands lightly on your collarbone, tilt your chin slightly up and away toward the opposite ceiling.',
+check: 'Keep pressure very light and always avoid the pulse area at the front-side of the neck.'
+},
+it_band: {
+name: 'IT Band / Lateral Thigh',
+view: 'Front',
+primaryChain: 'lateral',
+connection: 'A thick fascial band stabilizing the outer leg. It acts as a tension highway between the outer calf/shin and the TFL/outer hip, influencing lateral spine balance.',
+rollMeta: '60 sec/side • Soft Roller',
+rollDesc: 'Tip: Because the IT band is dense fascia, roll gently along the outer thigh edge slightly forward and back to release the surrounding quad/hamstring fibers instead of mashing it painfully.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Standing Cross-Leg Side Bend: Cross your back leg behind the front, reach the same-side arm overhead, and lean smoothly away.',
+check: 'Focus on the TFL (outer hip) and outer quad for much faster, less painful IT band relief.'
+},
+tfl: {
+name: 'TFL (Tensor Fasciae Latae)',
+view: 'Front',
+primaryChain: 'lateral',
+connection: 'The small muscular engine driving tension into the IT band. Tight TFL pulls the hip outward/forward and feeds straight up into the obliques and side of the neck.',
+rollMeta: '60 sec/side • Lacrosse Ball',
+rollDesc: 'Lie on your side slightly angled forward so the ball rests just below and behind the front pocket area of your hip. Hold tender spots for 20 seconds.',
+stretchMeta: '2 × 45 sec/side',
+stretchDesc: 'Side-Lying Leg Drop: Lie on your side on a bed or edge, gently drop your top leg backward and downward off the edge to open the outer hip.',
+check: 'Releasing TFL is one of the fastest ways to ease outer-thigh and side-body stiffness.'
+},
+obliques: {
+name: 'Obliques & Lateral Waist',
+view: 'Front',
+primaryChain: 'lateral',
+connection: 'Connects the outer pelvis to the lower ribcage. Tightness on one side creates a subtle side-bend pull that travels straight up into the opposite shoulder and neck.',
+rollMeta: '45–60 sec/side • Soft Roller',
+rollDesc: 'Lie on your side with a soft foam roller nestled above the hip bone and below the ribs. Gently rock forward and backward while exhaling slowly.',
+stretchMeta: '2 × 30 sec/side',
+stretchDesc: 'Overhead Crescent Reach: Stand tall, grab your wrist overhead, and lengthen up and over into a smooth side-arc while pressing both feet down.',
+check: 'Compare left vs. right side bends—the stiffer side is worth an extra 30 seconds.'
+}
+};
+
+const SYMPTOMS = [
+{ label: 'Occiput / Base of Skull', region: 'suboccipitals', chain: 'posterior' },
+{ label: 'Upper Back', region: 'erector_spinae', chain: 'posterior' },
+{ label: 'Lower Back', region: 'thoracolumbar', chain: 'posterior' },
+{ label: 'Calves / Feet', region: 'calves', chain: 'posterior' },
+{ label: 'Front Neck / Chest', region: 'pectorals', chain: 'anterior' },
+{ label: 'Outer Hip / IT', region: 'tfl', chain: 'lateral' }
+];
+
+// =========================================================================
+// STATE MANAGEMENT (with localStorage persistence)
+// =========================================================================
+const state = {
+
+activeChain: localStorage.getItem('ff_chain') || 'posterior',
+selectedRegion: localStorage.getItem('ff_region') || 'hamstrings',
+viewMode: 'both',
+queue: JSON.parse(localStorage.getItem('ff_queue') || '[]'),
+timerDuration: 60,
+timerRemaining: 60,
+timerIndex: 0,
+timerInterval: null,
+isPlaying: false
+};
+
+function saveState() {
+localStorage.setItem('ff_chain', state.activeChain);
+localStorage.setItem('ff_region', state.selectedRegion);
+localStorage.setItem('ff_queue', JSON.stringify(state.queue));
+}
+
+// =========================================================================
+// RENDERING FUNCTIONS
+// =========================================================================
+function renderChainTabs() {
+const container = document.getElementById('chain-tabs');
+container.innerHTML = '';
+
+Object.values(CHAINS).forEach(chain => {
+const isActive = state.activeChain === chain.id;
+const btn = document.createElement('button');
+btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-2 ${
+isActive
+? 'text-slate-950 border-transparent shadow-md scale-[1.02]'
+: 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
+}`; if (isActive) { btn.style.backgroundColor = chain.color; } btn.innerHTML = `
+<span class="w-2 h-2 rounded-full inline-block" style="background-color: ${isActive ? '#0f172a' : chain.color}"></span>
+${chain.name}
+`;
+btn.addEventListener('click', () => {
+state.activeChain = chain.id;
+// If current region isn't in new chain, pick the middle/key region
+if (!chain.sequence.includes(state.selectedRegion)) {
+state.selectedRegion = chain.sequence[Math.min(2, chain.sequence.length - 1)];
+}
+saveState();
+updateAll();
+});
+container.appendChild(btn);
+});
+}
+
+function renderSymptomPills() {
+const container = document.getElementById('symptom-pills');
+container.innerHTML = '';
+SYMPTOMS.forEach(sym => {
+const btn = document.createElement('button');
+btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-cyan-500/20 dark:bg-slate-800 dark:hover:bg-cyan-500/20 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition';
+btn.textContent = sym.label;
+btn.addEventListener('click', () => {
+state.activeChain = sym.chain;
+state.selectedRegion = sym.region;
+saveState();
+updateAll();
+showToast(`Highlighting ${CHAINS[sym.chain].name} for ${sym.label}`);
+});
+container.appendChild(btn);
+});
+}
+
+function updateSVGVisuals() {
+const chain = CHAINS[state.activeChain];
+document.documentElement.style.setProperty('--chain-color', chain.color);
+
+// Update header
+document.getElementById('active-chain-title').innerHTML = `<span class="w-3 h-3 rounded-full inline-block" style="background:${chain.color}; box-shadow: 0 0 10px ${chain.color}"></span> ${chain.fullName}`;
+document.getElementById('active-chain-subtitle').textContent = chain.subtitle;
+
+// Update animated chain connector lines
+document.querySelectorAll('[data-chain]').forEach(path => {
+const pathChain = path.getAttribute('data-chain');
+if (pathChain === state.activeChain) {
+path.classList.remove('chain-line-base');
+path.classList.add('chain-line-active');
+path.setAttribute('stroke', chain.color);
+path.setAttribute('opacity', '1');
+} else {
+path.classList.remove('chain-line-active');
+path.classList.add('chain-line-base');
+path.setAttribute('opacity', '0.12');
+}
+});
+
+// Update clickable muscle regions
+document.querySelectorAll('[data-region]').forEach(node => {
+const regionId = node.getAttribute('data-region');
+const inActiveChain = chain.sequence.includes(regionId);
+const isSelected = regionId === state.selectedRegion;
+
+node.classList.remove('region-selected', 'region-in-chain', 'region-dimmed');
+
+if (isSelected) {
+node.classList.add('region-selected');
+node.setAttribute('fill', chain.color);
+node.setAttribute('fill-opacity', '0.9');
+} else if (inActiveChain) {
+node.classList.add('region-in-chain');
+node.setAttribute('fill', chain.color);
+node.setAttribute('fill-opacity', '0.5');
+node.setAttribute('stroke', chain.color);
+} else {
+node.classList.add('region-dimmed');
+node.setAttribute('fill', '#64748b');
+node.setAttribute('fill-opacity', '0.35');
+node.setAttribute('stroke', '#64748b');
+}
+});
+}
+
+function renderPathway() {
+const chain = CHAINS[state.activeChain];
+const container = document.getElementById('chain-pathway');
+container.innerHTML = '';
+
+chain.sequence.forEach((regionId, idx) => {
+const region = REGIONS[regionId];
+const isSelected = regionId === state.selectedRegion;
+const btn = document.createElement('button');
+btn.className = `px-2 py-1 rounded-lg font-medium transition border ${ isSelected ? 'text-slate-950 border-transparent font-bold shadow-sm' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400' }`;
+if (isSelected) btn.style.backgroundColor = chain.color;
+btn.textContent = region.name.split(' (')[0].split(' / ')[0];
+btn.addEventListener('click', () => {
+state.selectedRegion = regionId;
+saveState();
+updateAll();
+});
+container.appendChild(btn);
+
+if (idx < chain.sequence.length - 1) {
+const arrow = document.createElement('span');
+arrow.className = 'text-slate-400 text-[10px] font-bold';
+arrow.textContent = '→';
+container.appendChild(arrow);
+}
+});
+}
+
+function renderDetailPanel() {
+const region = REGIONS[state.selectedRegion];
+const chain = CHAINS[state.activeChain];
+
+document.getElementById('detail-title').textContent = region.name;
+document.getElementById('detail-view-badge').textContent = `${region.view} View`;
+const chainBadge = document.getElementById('detail-chain-badge');
+chainBadge.textContent = chain.name;
+chainBadge.style.backgroundColor = chain.color;
+chainBadge.style.color = '#0f172a';
+
+document.getElementById('detail-connection').textContent = region.connection;
+document.getElementById('detail-roll-meta').textContent = region.rollMeta;
+document.getElementById('detail-roll-desc').textContent = region.rollDesc;
+document.getElementById('detail-stretch-meta').textContent = region.stretchMeta;
+document.getElementById('detail-stretch-desc').textContent = region.stretchDesc;
+document.getElementById('detail-check').textContent = region.check;
+
+// Prev / Next links along the active chain
+const idx = chain.sequence.indexOf(state.selectedRegion);
+const prevBtn = document.getElementById('prev-region-btn');
+const nextBtn = document.getElementById('next-region-btn');
+
+if (idx > 0) {
+const prevId = chain.sequence[idx - 1];
+prevBtn.disabled = false;
+prevBtn.classList.remove('opacity-30', 'pointer-events-none');
+document.getElementById('prev-region-label').textContent = REGIONS[prevId].name.split(' / ')[0];
+prevBtn.onclick = () => { state.selectedRegion = prevId; saveState(); updateAll(); };
+} else {
+prevBtn.disabled = true;
+prevBtn.classList.add('opacity-30', 'pointer-events-none');
+document.getElementById('prev-region-label').textContent = 'Start of Line';
+}
+
+if (idx !== -1 && idx < chain.sequence.length - 1) {
+const nextId = chain.sequence[idx + 1];
+nextBtn.disabled = false;
+nextBtn.classList.remove('opacity-30', 'pointer-events-none');
+document.getElementById('next-region-label').textContent = REGIONS[nextId].name.split(' / ')[0];
+nextBtn.onclick = () => { state.selectedRegion = nextId; saveState(); updateAll(); };
+} else {
+nextBtn.disabled = true;
+nextBtn.classList.add('opacity-30', 'pointer-events-none');
+document.getElementById('next-region-label').textContent = 'Top of Line';
+}
+}
+
+function updateQueueUI() {
+document.getElementById('queue-badge').textContent = state.queue.length;
+const list = document.getElementById('queue-list');
+list.innerHTML = '';
+
+if (state.queue.length === 0) {
+list.innerHTML = ` <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-400">
+ Your relief queue is empty. Tap <strong>"Add to Session"</strong> on any region to build a custom timer.
+ </div>`;
+ document.getElementById('timer-current-title').textContent = 'Add regions to start';
+ document.getElementById('timer-current-phase').textContent = 'Ready';
+ document.getElementById('timer-progress').style.width = '0%';
+ return;
+ }
+
+if (state.timerIndex >= state.queue.length) state.timerIndex = 0;
+
+state.queue.forEach((regionId, idx) => {
+const region = REGIONS[regionId];
+const isCurrent = idx === state.timerIndex;
+const item = document.createElement('div');
+item.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border text-xs transition cursor-pointer ${ isCurrent ? 'bg-cyan-500/10 border-cyan-500/40 font-semibold' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800' }`;
+item.innerHTML = ` <div class="flex items-center gap-2.5 min-w-0">
+ <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${isCurrent ? 'bg-cyan-500 text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${idx + 1}</span>
+ <span class="truncate">${region.name}</span>
+ </div>
+ <button data-remove="${idx}" class="p-1 text-slate-400 hover:text-rose-500 transition" title="Remove">✕</button>
+ `;
+ item.addEventListener('click', (e) => {
+ if (e.target.hasAttribute('data-remove')) {
+ e.stopPropagation();
+ state.queue.splice(idx, 1);
+ saveState();
+ updateQueueUI();
+ return;
+ }
+ state.timerIndex = idx;
+ resetTimer();
+ updateQueueUI();
+ });
+ list.appendChild(item);
+ });
+
+const active = REGIONS[state.queue[state.timerIndex]];
+document.getElementById('timer-current-title').textContent = active.name;
+document.getElementById('timer-current-phase').textContent = `Step ${state.timerIndex + 1} of ${state.queue.length}`;
+}
+
+function updateAll() {
+renderChainTabs();
+updateSVGVisuals();
+renderPathway();
+renderDetailPanel();
+updateQueueUI();
+}
+
+// =========================================================================
+// TIMER CONTROLS
+// =========================================================================
+function formatTime(sec) {
+const m = Math.floor(sec / 60).toString().padStart(2, '0');
+const s = (sec % 60).toString().padStart(2, '0');
+return `${m}:${s}`;
+}
+
+function updateTimerDisplay() {
+document.getElementById('timer-display').textContent = formatTime(state.timerRemaining);
+const pct = ((state.timerDuration - state.timerRemaining) / state.timerDuration) * 100;
+document.getElementById('timer-progress').style.width = `${Math.max(0, Math.min(100, pct))}%`;
+}
+
+function pauseTimer() {
+clearInterval(state.timerInterval);
+state.isPlaying = false;
+document.getElementById('timer-play-btn').textContent = 'Play';
+}
+
+function resetTimer() {
+pauseTimer();
+state.timerRemaining = state.timerDuration;
+updateTimerDisplay();
+}
+
+function togglePlayTimer() {
+if (state.queue.length === 0) {
+showToast('Add a region to your session first!');
+return;
+}
+if (state.isPlaying) {
+pauseTimer();
+} else {
+state.isPlaying = true;
+document.getElementById('timer-play-btn').textContent = 'Pause';
+state.timerInterval = setInterval(() => {
+state.timerRemaining--;
+updateTimerDisplay();
+if (state.timerRemaining <= 0) {
+if (state.timerIndex < state.queue.length - 1) {
+state.timerIndex++;
+state.timerRemaining = state.timerDuration;
+updateQueueUI();
+updateTimerDisplay();
+showToast(`Next: ${REGIONS[state.queue[state.timerIndex]].name}`);
+} else {
+pauseTimer();
+state.timerRemaining = state.timerDuration;
+updateTimerDisplay();
+showToast('Relief session complete! Great work.');
+}
+}
+}, 1000);
+}
+}
+
+// =========================================================================
+// TOAST NOTIFICATION
+// =========================================================================
+let toastTimeout;
+function showToast(msg) {
+const toast = document.getElementById('toast');
+toast.textContent = msg;
+toast.classList.remove('opacity-0', 'translate-y-2');
+toast.classList.add('opacity-100', 'translate-y-0');
+clearTimeout(toastTimeout);
+toastTimeout = setTimeout(() => {
+toast.classList.remove('opacity-100', 'translate-y-0');
+toast.classList.add('opacity-0', 'translate-y-2');
+}, 2200);
+}
+
+// =========================================================================
+// EVENT LISTENERS & INITIALIZATION
+// =========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+// Theme toggle
+const themeBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('ff_theme');
+if (savedTheme === 'light') {
+document.documentElement.classList.remove('dark');
+}
+themeBtn.addEventListener('click', () => {
+const isDark = document.documentElement.classList.toggle('dark');
+localStorage.setItem('ff_theme', isDark ? 'dark' : 'light');
+});
+
+// Region click & tooltip hover
+const tooltip = document.getElementById('svg-tooltip');
+const stage = document.getElementById('svg-stage');
+
+document.querySelectorAll('[data-region]').forEach(node => {
+const regionId = node.getAttribute('data-region');
+node.addEventListener('click', () => {
+state.selectedRegion = regionId;
+// Auto-switch chain if region is not in current chain
+if (!CHAINS[state.activeChain].sequence.includes(regionId)) {
+state.activeChain = REGIONS[regionId].primaryChain;
+}
+saveState();
+updateAll();
+});
+
+node.addEventListener('mouseenter', () => {
+tooltip.textContent = REGIONS[regionId].name;
+tooltip.style.opacity = '1';
+});
+
+node.addEventListener('mousemove', (e) => {
+const rect = stage.getBoundingClientRect();
+tooltip.style.left = `${e.clientX - rect.left + 12}px`;
+tooltip.style.top = `${e.clientY - rect.top - 28}px`;
+});
+
+node.addEventListener('mouseleave', () => {
+tooltip.style.opacity = '0';
+});
+});
+
+// View toggle (Both / Back / Front)
+document.querySelectorAll('.view-toggle-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+const view = btn.getAttribute('data-view');
+state.viewMode = view;
+document.querySelectorAll('.view-toggle-btn').forEach(b => {
+b.className = 'view-toggle-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+});
+btn.className = 'view-toggle-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white transition';
+
+const backEl = document.getElementById('view-back-container');
+const frontEl = document.getElementById('view-front-container');
+if (view === 'both') {
+stage.classList.remove('grid-cols-1');
+stage.classList.add('grid-cols-2');
+backEl.classList.remove('hidden');
+frontEl.classList.remove('hidden');
+} else if (view === 'back') {
+stage.classList.remove('grid-cols-2');
+stage.classList.add('grid-cols-1');
+backEl.classList.remove('hidden');
+frontEl.classList.add('hidden');
+} else {
+stage.classList.remove('grid-cols-2');
+stage.classList.add('grid-cols-1');
+backEl.classList.add('hidden');
+frontEl.classList.remove('hidden');
+}
+});
+});
+
+// Queue actions
+document.getElementById('add-to-queue-btn').addEventListener('click', () => {
+state.queue.push(state.selectedRegion);
+saveState();
+updateQueueUI();
+showToast(`Added ${REGIONS[state.selectedRegion].name.split(' / ')[0]}`);
+});
+
+document.getElementById('add-chain-btn').addEventListener('click', () => {
+const chain = CHAINS[state.activeChain];
+chain.sequence.forEach(r => state.queue.push(r));
+saveState();
+updateQueueUI();
+showToast(`Queued full ${chain.name} (${chain.sequence.length} steps)`);
+});
+
+document.getElementById('occiput-reset-btn').addEventListener('click', () => {
+const preset = ['suboccipitals', 'plantar', 'calves', 'hamstrings', 'erector_spinae'];
+state.activeChain = 'posterior';
+state.selectedRegion = 'suboccipitals';
+state.queue = [...preset];
+state.timerIndex = 0;
+resetTimer();
+saveState();
+updateAll();
+document.getElementById('timer-drawer').classList.remove('hidden');
+showToast('Loaded Occiput-to-Foot Reset (5 steps)');
+});
+
+// Drawer open/close
+const drawer = document.getElementById('timer-drawer');
+document.getElementById('toggle-timer-drawer').addEventListener('click', () => drawer.classList.remove('hidden'));
+document.getElementById('close-timer-drawer').addEventListener('click', () => drawer.classList.add('hidden'));
+document.getElementById('timer-backdrop').addEventListener('click', () => drawer.classList.add('hidden'));
+
+// Timer buttons
+document.getElementById('timer-play-btn').addEventListener('click', togglePlayTimer);
+document.getElementById('timer-duration-toggle').addEventListener('click', (e) => {
+state.timerDuration = state.timerDuration === 60 ? 90 : 60;
+e.target.textContent = `${state.timerDuration}s`;
+resetTimer();
+});
+document.getElementById('timer-next-btn').addEventListener('click', () => {
+if (state.queue.length === 0) return;
+state.timerIndex = (state.timerIndex + 1) % state.queue.length;
+resetTimer();
+updateQueueUI();
+});
+
+document.getElementById('clear-queue-btn').addEventListener('click', () => {
+state.queue = [];
+state.timerIndex = 0;
+resetTimer();
+saveState();
+updateQueueUI();
+});
+
+// Initial Render
+renderSymptomPills();
+updateAll();
+updateTimerDisplay();
+
+// =========================================================================
+// PWA INSTALLABILITY, OFFLINE STATUS & SERVICE WORKER
+// =========================================================================
+const offlineIndicator = document.getElementById('offline-indicator');
+const installBtn = document.getElementById('pwa-install-btn');
+let deferredPrompt = null;
+
+function updateOnlineStatus() {
+if (!navigator.onLine) {
+offlineIndicator.classList.remove('hidden');
+offlineIndicator.classList.add('inline-flex');
+} else {
+offlineIndicator.classList.add('hidden');
+offlineIndicator.classList.remove('inline-flex');
+}
+}
+
+window.addEventListener('offline', () => {
+updateOnlineStatus();
+showToast('You are offline — cached app ready');
+});
+
+window.addEventListener('online', () => {
+updateOnlineStatus();
+showToast('Back online');
+});
+
+updateOnlineStatus();
+
+window.addEventListener('beforeinstallprompt', (e) => {
+e.preventDefault();
+deferredPrompt = e;
+installBtn.classList.remove('hidden');
+installBtn.classList.add('inline-flex');
+});
+
+installBtn.addEventListener('click', async () => {
+if (!deferredPrompt) return;
+deferredPrompt.prompt();
+const { outcome } = await deferredPrompt.userChoice;
+if (outcome === 'accepted') {
+showToast('FasciaFlow installed!');
+}
+deferredPrompt = null;
+installBtn.classList.add('hidden');
+installBtn.classList.remove('inline-flex');
+});
+
+window.addEventListener('appinstalled', () => {
+deferredPrompt = null;
+installBtn.classList.add('hidden');
+installBtn.classList.remove('inline-flex');
+showToast('FasciaFlow added to your device');
+});
+
+// Service Worker Registration (HTTPS / localhost only)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+navigator.serviceWorker.register('./sw.js').catch((err) => {
+console.warn('Offline mode unavailable:', err);
+});
+}
+});
+</script>
+</body>
+</html>
