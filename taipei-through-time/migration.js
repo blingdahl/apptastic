@@ -29,6 +29,16 @@ const EARLY=[
  ['1694 to 1697','Leaving flooded land','A traveller in 1697 was told that an earthquake in 1694 had flooded part of the basin and driven villagers away. Historians dispute whether the lake he described was made that way.','Disputed',['lake']],
  ['1709 onwards','The Chen Lai-zhang grant','A partnership of settlers from Quanzhou was licensed to open the basin to farming. Han settlement grew from here, and the Indigenous peoples of the plain lost land, moved away or were absorbed.','Documented',['chen']],
 ];
+// Colonisation and rule. [from period, to period, when, who, what it meant here, sources]. -1 is before the map starts.
+const RULE=[
+ [-1,-1,'Before 1626','Indigenous villages','The basin and the north coast were home to Indigenous peoples living in their own villages, outside the rule of any state.',['liu']],
+ [-1,-1,'1626 to 1642','Spain','A colony run from Manila, with forts at Keelung and Tamsui. Its friars reported converting about 5,000 Indigenous people, mostly Basay around the two ports and Kavalan in Yilan.',['spain']],
+ [-1,-1,'1642 to 1668','The Dutch East India Company','The Dutch, who had held a colony in the south since 1624, drove the Spanish from the north, counted the villages and brought them under the company. They lost the south to Koxinga in 1662 and left Keelung in 1668.',['spain','dutch','tung']],
+ [-1,-1,'1662 to 1683','The Zheng family’s kingdom of Tungning','Koxinga, a supporter of the fallen Ming dynasty, and his heirs ruled from the south. Soldiers farmed land in military colonies. The family took Keelung back after the Dutch left it in 1668.',['tung']],
+ [0,4,'1683 to 1895','The Qing empire','The Qing limited migration from China for most of their rule and did not set out to colonise, but settlers still took over the western plains. Indigenous villages counted as assimilated paid taxes and did forced labour. A subprefecture set up at Tamsui in 1731 brought government north.',['qing']],
+ [4,9,'1895 to 1945','The Empire of Japan','Taiwan was Japan’s first colony, and Taipei, renamed Taihoku, its capital. Armed resistance was crushed. Japan built roads, railways and public works, ran monopolies, and from 1937 pressed people to become Japanese in language and custom.',['jpn']],
+ [9,17,'1945 to today','The Republic of China','Japanese forces surrendered in Taipei on 25 October 1945. The new government’s troops crushed the protests of 1947, and martial law lasted 38 years. Whether this amounted to another colonisation is argued over in Taiwan.',['zsh','i228']],
+];
 const fmt=n=>n.toLocaleString('en-US');
 // Line widths on this map are screen pixels, so arrowheads are sized in pixels too (--iz undoes the zoom).
 function arrow(a,b,bend,width,col,head,t=.5){
@@ -66,6 +76,7 @@ function panel(api,cite){
   const rows=Object.entries(D.flows[city]).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]),max=rows[0][1][0]+rows[0][1][1];
   const btn=(on,attr,text)=>`<button class="chip" ${attr} aria-pressed="${on}">${text}</button>`;
   return`<h3>Moving in and out</h3>${waves.length?'<ul class="story">'+waves.map(w=>`<li><b>${w[7]}.</b> ${w[8]} ${w[9].map(cite).join('')}</li>`).join('')+'</ul>':''}
+  <details${ruleOpen?' open':''} data-rule><summary><b>Colonisation: who ruled</b></summary><ul class="story">${RULE.map(([f,t,wn,who,why,r])=>`<li><b>${wn}: ${who}.</b> ${i>=f&&i<=t?'<i>In the period shown.</i> ':''}${why} ${r.map(cite).join('')}</li>`).join('')}</ul></details>
   <details${longOpen?' open':''} data-long><summary><b>Every movement, from the Stone Age on</b></summary><ul class="story">${EARLY.map(([wn,t,why,how,r])=>`<li><b>${wn}: ${t}.</b> ${why} <i>${how}.</i> ${r.map(cite).join('')}</li>`).join('')}${W.map(w=>`<li><b>${w[7]}: ${w[6]}.</b> ${w[8]} ${w[9].map(cite).join('')}</li>`).join('')}</ul></details>
   <p class="note"><b style="color:var(--ink)">— Arrived</b> &nbsp; <b style="color:#c2480f">- - Left</b><br>People per year moving between Taipei City and the rest of Taiwan${near?`. In ${near[0]}, ${fmt(near[1])} arrived${near[2]?' and '+fmt(near[2])+' left':''}`:''}.</p>
   ${chart(year)}
@@ -75,8 +86,9 @@ function panel(api,cite){
   <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:6px"><thead><tr><th style="text-align:left">Place</th><th style="text-align:right">Came from</th><th style="text-align:right">Went to</th><th style="text-align:right">Net</th></tr></thead><tbody>${rows.slice(0,all?99:7).map(([n,[a,b]])=>`<tr style="border-top:1px solid var(--line)"><td style="padding:3px 0">${n}<div style="height:4px;width:${(a+b)/max*100}%;background:#c2480f"></div></td><td style="text-align:right">${fmt(a)}</td><td style="text-align:right">${fmt(b)}</td><td style="text-align:right">${a>=b?'+':'−'}${fmt(Math.abs(a-b))}</td></tr>`).join('')}</tbody></table>
   <p>${btn(all,'data-mall="1"',all?'Show fewer':'Show all places')}</p>`;
 }
-let last,longOpen=false;
+let last,longOpen=false,ruleOpen=false;
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('[data-rule]'))ruleOpen=e.target.open},true);
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('[data-long]'))longOpen=e.target.open},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-mc]'),b=e.target.closest('[data-mall]');if(!a&&!b)return;if(a)city=a.dataset.mc;else all=!all;document.getElementById('pext').innerHTML=panel(...last)});
-return{D,EARLY,W,draw,cards,panel:(api,cite)=>(last=[api,cite],panel(api,cite))};
+return{D,EARLY,RULE,W,draw,cards,panel:(api,cite)=>(last=[api,cite],panel(api,cite))};
 })();

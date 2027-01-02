@@ -10,7 +10,7 @@ To run it locally, serve the repo root (not this folder, because the map engine 
 - `taipei.js`: everything written: periods and stories, roads and rail, places, sources
 - `shapes.js`: the shapes: lines, rivers, hills, built-up land by period, metro stations (made by `tools/build_shapes.py`)
 - `newtaipei.js`: New Taipei's coast, rivers, hills, towns, boundaries and lines (made by `tools/build_newtaipei.py` from OpenStreetMap)
-- `migration.js`: who moved where: yearly totals, origins and destinations, and the arrows for each documented movement
+- `migration.js`: who moved where (yearly totals, origins and destinations, movements from the Stone Age on) and who ruled
 - `survey-*.webp`: the old maps, lined up with the drawn map
 - `data/`: readable lists of places, lines, population and sources. Run `node tools/export_data.js` after changing `taipei.js`. It also stops with an error if a citation points at a source that is not listed.
 - `tools/`: the scripts behind the shapes. They are a record of the method and expect a working folder with the map images, which are not in the repo. Order: `rivers.py`, `land2.py` (uses `land.py`), `routes.py`, `roads2.py`, `build_geo.py`, `sheets.py`, `build_shapes.py`.

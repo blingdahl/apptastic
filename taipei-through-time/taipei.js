@@ -5,6 +5,9 @@ const E=17;
 const P=HistoryMap.projector(121.4556,25.1425,9269.236);
 const W='https://en.wikipedia.org/wiki/',Z='https://zh.wikipedia.org/wiki/',V='https://gis.sinica.edu.tw/showwmts/index.php?';
 const SRC=[
+['dutch','Dutch Formosa, Wikipedia','https://en.wikipedia.org/wiki/Dutch_Formosa','The Dutch colony.'],
+['tung','Kingdom of Tungning, Wikipedia','https://en.wikipedia.org/wiki/Kingdom_of_Tungning','Zheng rule, and the Dutch departure from Keelung.'],
+['qing','Taiwan under Qing rule, Wikipedia','https://en.wikipedia.org/wiki/Taiwan_under_Qing_rule','Migration limits, and how Indigenous villages were governed.'],
 ['liu','Liu Yi-chang, Human activity in the Taipei basin, Academia Sinica (Chinese)','http://www-ws.gov.taipei/001/Upload/public/Attachment/4931530399.pdf','The order and dates of the basin’s prehistoric cultures, and the 17th-century villages.'],
 ['dpk','Dapenkeng culture, Wikipedia','https://en.wikipedia.org/wiki/Dapenkeng_culture','The first farmers and the site at Bali.'],
 ['basay','Basay people, Wikipedia','https://en.wikipedia.org/wiki/Basay_people','River and coast trade in the 1600s.'],
