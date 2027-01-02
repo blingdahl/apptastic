@@ -32,3 +32,9 @@ sub('if(on.marks&&i>=5&&i<=10)wa=\'<polygon data-mark="bubb"','if(false)wa=\'<po
 j=s.index('From 1900, the dashed shape is only a');e=s.index('Benjamin T. Bubb (1838',j)
 s=s[:j]+'No source found gives the ranch’s boundaries or size after that, so no outline is drawn. '+s[e:]
 pj=open('site/places.json').read().replace('survey sheet','survey map').replace('Survey sheet','Survey map');open('site/places.json','w').write(pj)
+
+# ---------- the 1930s is drawn from the 1943 map, so main roads and creeks must be too ----------
+for n in ('sa_up','rengstorff_n','miramonte','miramonte_s','moffett','middlefield_w','oldmiddlefield','alma','central_w','spur'):
+    s,c=re.subn(r"\['%s',9,"%n,"['%s',8,"%n,s);assert c,n
+for a,b in (("['stevens99',0,8],['stevens43',9,10]","['stevens99',0,7],['stevens43',8,10]"),("['perm99a',0,8],['perm99b',0,8],['perm43',9,10]","['perm99a',0,7],['perm99b',0,7],['perm43',8,10]")):
+    assert a in s,a;s=s.replace(a,b)
