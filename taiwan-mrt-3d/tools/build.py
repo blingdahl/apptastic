@@ -298,6 +298,8 @@ def build():
             wr.writeheader()
             wr.writerows(rows)
     html = (ROOT / 'tools/template.html').read_text().replace('/*DATA*/null', blob.replace('</', '<\\/'))
+    order = (ROOT / 'data/station-order.json').read_text()
+    html = html.replace('/*ORDER*/null', order.strip())
     icon = 'data:image/svg+xml,' + urllib.parse.quote((ROOT / 'icon.svg').read_text())
     html = html.replace('/*ICON*/', icon)
     (ROOT / 'index.html').write_text(html)

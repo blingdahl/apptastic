@@ -36,6 +36,8 @@ label.slider{display:block;margin-top:10px}
 label.slider input{width:100%}
 footer{margin-top:10px;font-size:11px;opacity:.6}
 a{color:#8cbcff}
+#liveinfo{margin:-4px 0 10px;font-size:12px}
+#liveinfo:empty{display:none}
 #where{margin:-4px 0 10px;font-size:12px}
 #where:empty{display:none}
 #where button{padding:0 6px}
@@ -61,17 +63,19 @@ a{color:#8cbcff}
 <datalist id="names"></datalist>
 <div class="row">
 <button id="tTrains" aria-pressed="true">Trains</button>
+<button id="tLive" aria-pressed="false">Live trains</button>
 <button id="tLabels" aria-pressed="true">Names</button>
 <button id="tGround" aria-pressed="true">Ground</button>
 <button id="tTop" aria-pressed="false">Top view</button>
 <button id="tStreet" aria-pressed="false">Ground level view</button>
 <button id="tMe" aria-pressed="false">My location</button>
 </div>
+<p id="liveinfo" role="status"></p>
 <p id="where" role="status"></p>
 <div id="legend"></div>
 <label class="slider">Height exaggeration <b id="exVal"></b><input id="ex" type="range" min="1" max="40" value="14"></label>
 <footer>Route and station data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), <span id="built"></span>.
-Depths and heights are schematic: taken from tunnel and viaduct tags, not surveyed. Trains are illustrative, not a timetable.
+Depths and heights are schematic: taken from tunnel and viaduct tags, not surveyed. Trains are illustrative, not a timetable, unless Live trains is on: those positions are estimated from arrival countdowns published on <a href="https://tdx.transportdata.tw/">TDX</a>, Taiwan's transport data platform.
 <a href="https://github.com/blingdahl/apptastic/tree/main/taiwan-mrt-3d/data">Data files</a></footer>
 </div>
 </aside>
@@ -89,6 +93,7 @@ Depths and heights are schematic: taken from tunnel and viaduct tags, not survey
 <div id="error"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script id="net" type="application/json">/*DATA*/null</script>
+<script id="order" type="application/json">/*ORDER*/null</script>
 <script>
 addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'||/three|WebGL/i.test(e.message||'')){const d=document.getElementById('error');d.style.display='grid';d.textContent='The 3D view could not start. It needs WebGL and an internet connection to load the three.js library.'}},true);
 </script>
@@ -396,6 +401,136 @@ renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]
 renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6&&e.button===0)select(pick(e))});
 renderer.domElement.addEventListener('pointermove',e=>{if(!e.buttons)renderer.domElement.style.cursor=pick(e)?'pointer':'grab'});
 
+/* live trains: arrival countdowns from TDX, turned into estimated positions.
+   Without a key TDX allows only a few dozen requests a day per visitor, so fetch one system at a time. */
+const SYSTEMS={TRTC:'Taipei Metro',TYMC:'Airport MRT',KRTC:'Kaohsiung Metro'};
+const REFRESH=120000, STALE=5;                 // ms between requests; minutes before data is dropped
+const norm=v=>v.replaceAll('臺','台').replace(/[(（/].*|車?站$/g,'');
+const liveLines=JSON.parse($('order').textContent).map(([sys,id,list])=>{
+  const ids=[],at={};
+  for(const item of list.split(' ')){
+    const [sid,zh]=item.split(':');ids.push(sid);
+    at[sid]=groups[id].st.find(q=>norm(q.zh)===norm(zh));
+  }
+  const next=Object.fromEntries(ids.map(i=>[i,[]]));
+  const join=(a,b)=>{next[a].push(b);next[b].push(a)};
+  const branch={G03A:'G03',R22A:sys==='TRTC'?'R22':null,O50:'O12'};   // stations that hang off a junction
+  let prev=null;
+  for(const i of ids){
+    if(branch[i]){join(branch[i],i);if(i==='O50')prev=i;continue}
+    if(prev)join(prev,i);
+    prev=i;
+  }
+  return{sys,id,at,next,cars:[]};
+});
+const feeds={};let live=false, blocked=0;
+function stepsTo(line,dest){                   // stops from each station to the destination
+  const n={[dest]:0},queue=[dest];
+  for(const a of queue)for(const b of line.next[a])if(!(b in n)){n[b]=n[a]+1;queue.push(b)}
+  return n;
+}
+function along(line,a,b,f){                    // the point a fraction f of the way from a to b, following the track
+  for(const path of lineById[line.id].paths){
+    const near=q=>{let best=.25,at=-1;path.forEach((p,i)=>{const d=Math.hypot(p[0]-q.x,p[1]-q.y);if(d<best){best=d;at=i}});return at};
+    const i=near(a),j=near(b);
+    if(i<0||j<0||i===j)continue;
+    const dir=j>i?1:-1,seg=(k)=>Math.hypot(path[k+dir][0]-path[k][0],path[k+dir][1]-path[k][1]);
+    let total=0;for(let k=i;k!==j;k+=dir)total+=seg(k);
+    let left=total*f,k=i;
+    while(k+dir!==j&&left>seg(k)){left-=seg(k);k+=dir}
+    const t=Math.min(1,left/(seg(k)||1)),p=path[k],q=path[k+dir];
+    return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t];
+  }
+  return [a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,a.h+(b.h-a.h)*f];
+}
+function positions(line){
+  const feed=feeds[line.sys];
+  if(!feed?.rows)return[];
+  const byDest={};
+  for(const r of feed.rows){
+    const id=r.StationID,dest=r.DestinationStationID,age=(Date.now()-Date.parse(r.SrcUpdateTime))/60000;
+    if(!line.next[id]||!line.next[dest]||r.EstimateTime==null||r.ServiceStatus!==0||!(age<STALE))continue;
+    const etas=byDest[dest]??={},eta=r.EstimateTime;
+    if(!etas[id]||eta<etas[id].eta)etas[id]={eta,left:Math.max(0,eta-Math.max(0,age))};
+  }
+  const out=[];
+  for(const [dest,etas] of Object.entries(byDest)){
+    const n=stepsTo(line,dest);
+    for(const [id,{eta,left}] of Object.entries(etas)){
+      const before=line.next[id].filter(u=>n[u]>n[id]);
+      // if a station further back expects a train no later than this one, that is this train: count it there
+      if(before.some(u=>etas[u]&&etas[u].eta<=eta))continue;
+      const from=before.find(u=>etas[u])??before[0];
+      if(eta>(from?4:0)||!line.at[id])continue;
+      const a=line.at[id],b=line.at[from];
+      out.push(b?along(line,a,b,Math.min(1,left/2)):[a.x,a.y,a.h]);
+    }
+  }
+  return out;
+}
+let computed=0;
+function drawLive(){
+  const stale=performance.now()-computed>500;
+  if(stale)computed=performance.now();
+  for(const line of liveLines){
+    const g=groups[line.id];
+    if(stale){
+      const where=live&&showTrains?positions(line):[];
+      while(line.cars.length<where.length){
+        const color=new THREE.Color(g.mat.color);
+        const m=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color:0xffffff}));
+        const halo=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,depthWrite:false}));
+        halo.scale.setScalar(1.9);m.add(halo);g.g.add(m);line.cars.push(m);
+      }
+      line.cars.forEach((m,i)=>{m.visible=i<where.length;m.userData.at=where[i]});
+    }
+    for(const m of line.cars)if(m.visible){const [x,y,h]=m.userData.at;m.position.set(x,yOf(h),-y);m.scale.setScalar(dotSize*.9)}
+  }
+}
+function wanted(){                             // the one system being looked at
+  const byRegion={taipei:'TRTC',taoyuan:'TYMC',kaohsiung:'KRTC'};
+  const pressed=[...$('regions').children].find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.r;
+  if(byRegion[pressed])return byRegion[pressed];
+  if(camera.position.distanceTo(controls.target)>70)return null;
+  let best=null,bd=8;
+  for(const line of liveLines)for(const q of groups[line.id].st){
+    const d=Math.hypot(q.x-controls.target.x,q.y+controls.target.z);
+    if(d<bd){bd=d;best=line.sys}
+  }
+  return best;
+}
+async function refresh(sys){
+  const feed=feeds[sys]??={tried:0};
+  if(feed.busy||Date.now()-feed.tried<REFRESH||Date.now()<blocked)return;
+  feed.busy=true;feed.tried=Date.now();
+  try{
+    const r=await fetch(`https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/LiveBoard/${sys}?%24format=JSON`,{signal:AbortSignal.timeout(15000)});
+    if(r.status===401||r.status===429){blocked=Date.now()+3600000;throw 0}
+    const rows=await r.json();
+    if(!r.ok||!Array.isArray(rows))throw 0;
+    feed.rows=rows;feed.error=false;computed=0;
+  }catch{feed.error=true}
+  feed.busy=false;
+}
+function tickLive(){
+  if(!live||document.hidden)return;
+  const sys=wanted();
+  if(sys&&showTrains)refresh(sys);
+  const feed=feeds[sys];
+  const times=feed?.rows?.map(r=>Date.parse(r.SrcUpdateTime)).filter(Number.isFinite)??[];
+  const latest=times.length?Math.max(...times):0;
+  let text;
+  if(!showTrains)text='Turn on Trains to see live trains.';
+  else if(!sys)text='Zoom in on Taipei, the Airport line or Kaohsiung to see live trains. Other lines have no usable live data.';
+  else if(latest&&Date.now()-latest<STALE*60000)text=`${SYSTEMS[sys]}: positions estimated from arrivals at ${new Date(latest).toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'})} Taiwan time.`;
+  else if(Date.now()<blocked)text='Live data is refused for now: the free daily limit is probably used up. Try again later.';
+  else if(feed?.error)text=`Could not get ${SYSTEMS[sys]} arrivals. Trying again shortly.`;
+  else if(feed?.rows)text=`${SYSTEMS[sys]} has no current arrivals (trains may not be running).`;
+  else text='Getting live arrivals…';
+  if($('liveinfo').textContent!==text)$('liveinfo').textContent=text;
+}
+setInterval(tickLive,1000);
+
 /* controls */
 function toggle(id,on){
   groups[id].on=on;groups[id].g.visible=on;$('c-'+id).checked=on;
@@ -428,7 +563,9 @@ const find=exact=>{
 $('search').oninput=()=>find(true);
 $('search').onkeydown=e=>{if(e.key==='Enter')find(false)};
 const flip=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',on);fn(on)};
-flip('tTrains',on=>{showTrains=on;for(const t of trains)t.m.visible=on});
+const simulated=()=>{for(const t of trains)t.m.visible=showTrains&&!live};
+flip('tTrains',on=>{showTrains=on;simulated();computed=0;tickLive()});
+flip('tLive',on=>{live=on;simulated();computed=0;if(on)tickLive();else $('liveinfo').textContent=''});
 flip('tLabels',on=>showLabels=on);
 flip('tGround',on=>{ground.visible=on;grid.visible=on});
 flip('tTop',on=>{top=on;if(on)setStreet(false);fly(controls.target.clone(),camera.position.distanceTo(controls.target))});
@@ -460,7 +597,7 @@ renderer.setAnimationLoop(()=>{
   for(const a of held.values())step(a,dt);
   controls.update();
   sizeDots();
-  if(showTrains)for(const t of trains){
+  if(showTrains&&!live)for(const t of trains){
     t.at=(t.at+dt*.35)%(2*t.total);                  // out and back
     const d=t.at<t.total?t.at:2*t.total-t.at;
     let lo=0,hi=t.len.length-1;
@@ -470,11 +607,12 @@ renderer.setAnimationLoop(()=>{
     t.m.scale.setScalar(dotSize*.8);
   }
   if(here){meDot.scale.setScalar(dotSize*1.5);meRim.scale.setScalar(dotSize*(2.3+.3*Math.sin(clock.elapsedTime*3)))}
+  drawLive();
   if(selected){marker.scale.setScalar(dotSize*2.4);marker.quaternion.copy(camera.quaternion)}
   renderer.render(scene,camera);
   drawLabels();
 });
-window.app={D,groups,goRegion,select,camera,controls};
+window.app={D,liveLines,feeds,positions,groups,goRegion,select,camera,controls};
 </script>
 </body>
 </html>
