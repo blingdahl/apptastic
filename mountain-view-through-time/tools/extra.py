@@ -50,8 +50,9 @@ def mark(id,n,at,f,t,c,w,r,b='D',g=None,ic=None,ph=None):
     if ic: d['ic']=ic
     marks.append(d)
 def src(i,t,u,n=''): SRC.append([i,t,u,n])
-src('cdehv','Hillview Elementary (California School Directory)','https://www.cde.ca.gov/schooldirectory/details?cdscode=43695186047443','Closing date as shown in a search listing; the page itself did not load.')
+src('lawrev','Empty Corridors: the closure and sale of surplus public schools (Santa Clara Law Review, 1976)','https://digitalcommons.law.scu.edu/lawreview/vol16/iss3/5','Hillview and Portola. Read from the Internet Archive copy.')
 src('mvlib','History of the Library (Mountain View Public Library)','https://library.mountainview.gov/learn/mountain-view-history/history-of-the-library')
+src('cfma','Mountain View Farmers’ Market (California Farmers’ Markets Association)','https://cafarmersmkts.com/mountain-view-farmers-market')
 src('talon','20 years at the market (The Talon, Los Altos High School, 2014)','https://lahstalon.org/20-years-at-the-market')
 src('colonia','The Mountain View Colonia, WWII–1960 (SJSU digital exhibit)','https://exhibits.sjsu.edu/s/b4sv/item/3392')
 src('mvv2002','The birth and breaking of a forgotten community (Mountain View Voice, 2002)','https://www.mv-voice.com/morgue/2002/2002_09_06.history1.html')
@@ -74,7 +75,7 @@ mark('libch','Public Library, in City Hall',[679,1073],6,10,'town','From April 1
 mark('lib939','Public Library, 939 Dana Street',XY(37.39309,-122.08134),10,10,'town','When City Hall offices needed the space in 1952, the library moved into a converted store at 939 Dana Street with 17,000 volumes. It stayed until 1958.',['mvlib'],ic='library')
 mark('lib585','Mountain View Public Library',XY(37.39030,-122.08344),10,17,'town','The first building made for the library opened at 585 Franklin Street in the summer of 1958, paid for by a $160,000 bond, and was enlarged in 1968. It was demolished and replaced by the present building, opened October 25, 1997, and remodelled in 2017–18. Bookmobile service began in 1964.',['mvlib'],ic='library')
 mark('libtmp','Temporary library, Moffett and Middlefield',XY(37.40290,-122.06950),14,14,'town','From May 1996 until October 1997, while the new building went up on Franklin Street, the library worked from a temporary building on federal land at Moffett Boulevard and Middlefield Road. The exact spot at the corner is approximate.',['mvlib'],b='A',ic='library')
-mark('market','Farmers’ market',XY(37.39338,-122.07406),14,17,'town','The Sunday market in the downtown Caltrain lot. A 2014 school newspaper article says it marked its 20th anniversary that October, which puts its start around 1994. By then it had about 160 vendors and 6,000 visitors a week. Earlier sites are not drawn.',['talon'],b='A',ic='market')
+mark('market','Farmers’ market',XY(37.39338,-122.07406),14,17,'town','The Sunday market in the downtown Caltrain lot. The California Farmers’ Markets Association, which runs it, says it has served since 1994. By 2014 it had about 160 vendors and 6,000 visitors a week. Earlier sites are not drawn.',['cfma','talon'],b='D',ic='market')
 # Latino community
 mark('colonia','Washington Street, the Colonia',XY(37.39720,-122.07990),7,11,'people','Spanish families settled the streets north of the tracks in the 1920s; residents nicknamed the muddy neighborhood La Charca de la Rana, the frog pond. Mexican families joined during and after the Second World War, and it became the Mountain View Mexican Colonia. Women here founded Club Estrella, a mutual aid group, in 1948; its parades ran down Castro Street to St. Joseph’s. The Guadalupe Federal Credit Union followed about 1950. Widening Alma Street into Central Expressway removed about 20 homes, and in 1969 the widening of Bailey Avenue into Shoreline Boulevard took homes by eminent domain and displaced over 100 families.',['colonia','mvv2002','mvtimeline'],ic='people')
 mark('castrocity','Castro City',XY(37.40300,-122.09500),5,17,'people','The University Park subdivision was laid out near Castro station in 1908. By the 1950s it was an affordable, mostly Latino neighborhood known as Castro City. The pin marks the area, not a building.',['mvtimeline','mvv2002'],b='A',ic='people')
@@ -317,5 +318,6 @@ for line in s.split('\n'):
 s='\n'.join(_out);print('school pins',_n)
 exec(open('wide/more.py').read())
 exec(open('wide/icons2.py').read())
+exec(open('wide/names.py').read())
 open('site/index.html','w').write(s)
 print('filled extra: %d pins, %d pictures, creeks %s'%(len(marks),len(DIM),{k:len(v) for k,v in segs.items()}))
