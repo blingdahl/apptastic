@@ -1,7 +1,7 @@
 # A side street can't appear before it connects to something: date floating pieces to when they first reach the network.
 import json,math,collections
 S=json.load(open('site/streets.json'));REAL=len(S)
-h=open('site/index.html').read();G=json.JSONDecoder().raw_decode(h[h.index('const GEO=')+10:])[0]['roads']
+h=open('site/shapes.js').read();G=json.JSONDecoder().raw_decode(h[h.index('const GEO=')+10:])[0]['roads']
 A=[]
 for key,f,t,line in json.load(open('wide/anchors.json')):
     if key in ('castro','evelyn','evelyn_e'): line=G[key]

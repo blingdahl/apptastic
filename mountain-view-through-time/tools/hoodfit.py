@@ -1,5 +1,5 @@
 import json,math
-h=open('site/index.html').read();G=json.JSONDecoder().raw_decode(h[h.index('const GEO=')+10:])[0]
+h=open('site/shapes.js').read();G=json.JSONDecoder().raw_decode(h[h.index('const GEO=')+10:])[0]
 def lines(k):
     g=G['roads'][k]; return [g] if isinstance(g[0][0],(int,float)) else g
 def cross(a,b):
