@@ -39,13 +39,16 @@ a{color:#8cbcff}
 #where{margin:-4px 0 10px;font-size:12px}
 #where:empty{display:none}
 #where button{padding:0 6px}
-#info{right:10px;bottom:10px;width:260px;padding:12px;display:none}
+#pad{right:10px;bottom:10px;padding:6px;display:grid;grid-template-columns:repeat(3,40px);gap:4px;user-select:none;-webkit-user-select:none}
+#pad button{min-height:36px;padding:0;touch-action:none;-webkit-touch-callout:none}
+#tDrag{grid-column:1/-1}
+#info{right:10px;bottom:150px;width:260px;padding:12px;display:none}
 #info h3{margin:0;font-size:16px}
 #info p{margin:4px 0 0}
 #info button{float:right;padding:0 7px}
 #hint{position:fixed;right:12px;top:10px;font-size:11px;opacity:.6;text-align:right;pointer-events:none}
 #error{position:fixed;inset:0;display:none;place-content:center;padding:30px;text-align:center;font-size:15px}
-@media (max-width:640px){#side{width:auto;right:10px;max-height:55%}#hint{display:none}#info{left:10px;width:auto}}
+@media (max-width:640px){#side{width:auto;right:10px;max-height:55%}#hint{display:none}#info{left:10px;width:auto;bottom:146px}}
 </style>
 </head>
 <body>
@@ -61,6 +64,7 @@ a{color:#8cbcff}
 <button id="tLabels" aria-pressed="true">Names</button>
 <button id="tGround" aria-pressed="true">Ground</button>
 <button id="tTop" aria-pressed="false">Top view</button>
+<button id="tStreet" aria-pressed="false">Ground level view</button>
 <button id="tMe" aria-pressed="false">My location</button>
 </div>
 <p id="where" role="status"></p>
@@ -72,7 +76,16 @@ Depths and heights are schematic: taken from tunnel and viaduct tags, not survey
 </div>
 </aside>
 <div id="info" class="panel"></div>
-<div id="hint">Drag to rotate · right-drag or two fingers to pan · scroll to zoom</div>
+<div id="pad" class="panel" role="group" aria-label="Move the map">
+<button data-turn="1" aria-label="Turn left" title="Turn left (Q)">⟲</button>
+<button data-move="0,1" aria-label="Move forward" title="Move forward (↑ or W)">▲</button>
+<button data-turn="-1" aria-label="Turn right" title="Turn right (E)">⟳</button>
+<button data-move="-1,0" aria-label="Move left" title="Move left (← or A)">◀</button>
+<button data-move="0,-1" aria-label="Move back" title="Move back (↓ or S)">▼</button>
+<button data-move="1,0" aria-label="Move right" title="Move right (→ or D)">▶</button>
+<button id="tDrag" aria-pressed="false" title="When on, dragging moves the map instead of rotating it">Drag to move</button>
+</div>
+<div id="hint">Drag to rotate · right-drag, two fingers or arrow keys to move · scroll to zoom</div>
 <div id="error"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script id="net" type="application/json">/*DATA*/null</script>
@@ -104,6 +117,7 @@ controls.enableDamping=true;
 controls.maxPolarAngle=Math.PI*.62;           // allow a look from just below ground
 controls.minDistance=.6;controls.maxDistance=900;
 controls.zoomToCursor=true;
+controls.screenSpacePanning=false;            // panning slides along the ground
 
 /* ground */
 const ground=new THREE.Group();scene.add(ground);
@@ -278,17 +292,62 @@ function drawLabels(){
 }
 
 /* camera */
-let flight=null, top=false;
+let flight=null, top=false, street=false;
 function fly(target,dist,instant){
-  const dir=top?new THREE.Vector3(0,1,.001):new THREE.Vector3(.12,.72,.7);
+  let dir=top?new THREE.Vector3(0,1,.001):new THREE.Vector3(.12,.72,.7);
+  if(street){                                  // look level, keeping the current heading
+    dir=camera.position.clone().sub(controls.target).setY(0);
+    if(dir.lengthSq()<1e-4)dir.set(0,0,1);
+    dir.normalize().setY(.06);
+    target=target.clone().setY(.15);dist=1.4;
+  }
   const to=target.clone().addScaledVector(dir.normalize(),dist);
   if(instant){camera.position.copy(to);controls.target.copy(target);flight=null}
   else flight={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:to,t1:target};
 }
 controls.addEventListener('start',()=>flight=null);
+const press=(id,on)=>$(id).setAttribute('aria-pressed',on);
+function setStreet(on){street=on;press('tStreet',on);if(on){top=false;press('tTop',false)}}
+
+/* moving around: on-screen pad and keys */
+const held=new Map();                          // what is held down -> [right, forward, turn]
+const UP=new THREE.Vector3(0,1,0);
+function step([right,fwd,turn],dt){
+  flight=null;
+  const off=camera.position.clone().sub(controls.target);
+  if(turn)camera.position.copy(controls.target).add(off.applyAxisAngle(UP,turn*dt*1.4));
+  if(right||fwd){
+    const f=new THREE.Vector3().setFromMatrixColumn(camera.matrix,0).cross(UP).negate().normalize();   // level "ahead"
+    const r=new THREE.Vector3().crossVectors(f,UP);
+    const move=f.multiplyScalar(fwd).addScaledVector(r,right).multiplyScalar(off.length()*.6*dt);
+    camera.position.add(move);controls.target.add(move);
+  }
+  camera.updateMatrixWorld();
+}
+const amount=b=>b.dataset.turn?[0,0,+b.dataset.turn]:[...b.dataset.move.split(',').map(Number),0];
+for(const b of $('pad').querySelectorAll('[data-move],[data-turn]')){
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.set(b,amount(b))};
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held.delete(b);
+  b.onclick=e=>{if(e.detail===0)step(amount(b),.25)};     // keyboard activation
+  b.oncontextmenu=e=>e.preventDefault();
+}
+const KEYS={ArrowUp:[0,1,0],KeyW:[0,1,0],ArrowDown:[0,-1,0],KeyS:[0,-1,0],ArrowLeft:[-1,0,0],KeyA:[-1,0,0],ArrowRight:[1,0,0],KeyD:[1,0,0],KeyQ:[0,0,1],KeyE:[0,0,-1]};
+addEventListener('keydown',e=>{
+  if(!KEYS[e.code]||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
+  e.preventDefault();held.set(e.code,KEYS[e.code]);
+});
+addEventListener('keyup',e=>held.delete(e.code));
+addEventListener('blur',()=>held.clear());
+$('tDrag').onclick=()=>{
+  const on=$('tDrag').getAttribute('aria-pressed')!=='true';press('tDrag',on);
+  controls.mouseButtons.LEFT=on?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;
+  controls.touches.ONE=on?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE;
+  controls.touches.TWO=on?THREE.TOUCH.DOLLY_ROTATE:THREE.TOUCH.DOLLY_PAN;
+};
 let region='all';
 function goRegion(r,instant){
   region=r;
+  setStreet(false);
   for(const b of $('regions').children)b.setAttribute('aria-pressed',b.dataset.r===r);
   const st=regionStations(r);
   const xs=st.map(s=>s.x),ys=st.map(s=>s.y);
@@ -372,7 +431,8 @@ const flip=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute('aria-pressed
 flip('tTrains',on=>{showTrains=on;for(const t of trains)t.m.visible=on});
 flip('tLabels',on=>showLabels=on);
 flip('tGround',on=>{ground.visible=on;grid.visible=on});
-flip('tTop',on=>{top=on;fly(controls.target.clone(),camera.position.distanceTo(controls.target))});
+flip('tTop',on=>{top=on;if(on)setStreet(false);fly(controls.target.clone(),camera.position.distanceTo(controls.target))});
+flip('tStreet',on=>{setStreet(on);fly(controls.target.clone().setY(0),4.5)});
 const setEx=v=>{ex=+v;$('exVal').textContent=ex+'×';layout()};
 $('ex').oninput=e=>setEx(e.target.value);
 $('fold').onclick=()=>$('side').classList.toggle('closed');
@@ -397,6 +457,7 @@ renderer.setAnimationLoop(()=>{
     camera.position.lerpVectors(flight.p0,flight.p1,k);
     if(flight.t===1)flight=null;
   }
+  for(const a of held.values())step(a,dt);
   controls.update();
   sizeDots();
   if(showTrains)for(const t of trains){

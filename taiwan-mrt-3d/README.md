@@ -1,6 +1,6 @@
 # Taiwan MRT in 3D
 
-3D model of Taiwan's metro and light rail: Taipei, New Taipei, Taoyuan Airport, Taichung and Kaohsiung (14 lines). Rotate and zoom, search stations in English or Chinese, and change the height exaggeration to see tunnels and viaducts. **My location** marks where you are and names the nearest station; your position stays in your browser.
+3D model of Taiwan's metro and light rail: Taipei, New Taipei, Taoyuan Airport, Taichung and Kaohsiung (14 lines). Rotate and zoom, search stations in English or Chinese, and change the height exaggeration to see tunnels and viaducts. **Ground level view** looks along the street. Move with the on-screen arrows, the arrow keys or WASD (Q and E turn), or switch on **Drag to move**. **My location** marks where you are and names the nearest station; your position stays in your browser.
 
 Live: https://blingdahl.github.io/apptastic/taiwan-mrt-3d/
 
