@@ -5,6 +5,7 @@ const E=17;
 const P=HistoryMap.projector(121.4556,25.1425,9269.236);
 const W='https://en.wikipedia.org/wiki/',Z='https://zh.wikipedia.org/wiki/',V='https://gis.sinica.edu.tw/showwmts/index.php?';
 const SRC=[
+['cixian','Shilin Cixian Temple, Chinese Wikipedia','https://zh.wikipedia.org/wiki/士林慈諴宮','The temple’s founding, the burning of the old street and the 1864 rebuilding.'],
 ['dutch','Dutch Formosa, Wikipedia','https://en.wikipedia.org/wiki/Dutch_Formosa','The Dutch colony.'],
 ['tung','Kingdom of Tungning, Wikipedia','https://en.wikipedia.org/wiki/Kingdom_of_Tungning','Zheng rule, and the Dutch departure from Keelung.'],
 ['qing','Taiwan under Qing rule, Wikipedia','https://en.wikipedia.org/wiki/Taiwan_under_Qing_rule','Migration limits, and how Indigenous villages were governed.'],
@@ -337,6 +338,7 @@ M('beitoub','Beitou public baths','北投溫泉博物館','fun',[25.13659,121.50
 M('zoo1','Yuanshan Zoo','圓山動物園','green',[25.0726,121.5232],6,12,'Taipei’s zoo was here from 1914 until it moved to Muzha in 1986.',['zoo']),
 M('zoo2','Taipei Zoo','臺北市立動物園','green',[24.99549,121.58589],13,E,'The zoo moved here from Yuanshan in 1986.',['zoo']),
 M('huashan','Huashan 1914','華山1914文創園區','work',[25.04458,121.52879],6,E,'A winery opened in 1914 and moved out in 1987. The buildings became a creative park in 2005.',['hua']),
+M('cixian','Cixian Temple','士林慈諴宮','faith',[25.08954,121.5245],2,E,'Shilin’s Mazu temple, founded in 1796 beside the old street. That street was burned in fighting between settlers from Zhangzhou and Quanzhou in the 1850s, and in 1864 the temple was rebuilt here, at the heart of a new street.',['cixian'],'D',F),
 M('shilinm','Shilin Night Market','士林夜市','food',[25.08825,121.52499],6,E,'A market opened here between 1909 and 1913, depending on the source, and the night market grew around it. The market hall was rebuilt in 2011.',['shilin']),
 M('ntu','National Taiwan University','國立臺灣大學','school',[25.01692,121.53384],7,E,'Founded as Taihoku Imperial University in March 1928 and renamed in November 1945.',['ntu']),
 M('kiku','Kikumoto Department Store','菊元百貨','shop',[25.04246,121.51131],8,9,'Taipei’s first department store, opened in December 1932. The building still stands, under later changes.',['kiku']),
@@ -411,6 +413,7 @@ airport:['Opened in March 1936. The outline is today’s; the early field was sm
 river:[i<11?'The Tamsui, Xindian and Keelung rivers as surveyed in 1904. For earlier periods this is a stand-in, because rivers on a flood plain wander.':i<14?'The Keelung River after the first cut, in 1964 and 1965, when the bend at Shilin was filled in.':'Today’s course. Between 1991 and 1993 the loops near Songshan, Dazhi and Neihu were cut off.',i<5?'A':i<11?'S':'D',i<11?['u1904']:['keel','osm']]})[c];
 // ---------- start ----------
 const B='#14609c',GRN='#2d5b28';
+for(const m of MARKS)if(PHOTOS[m.id])m.ph=PHOTOS[m.id];
 HistoryMap.start({id:'taipei',title:'Taipei through time',place:'Taipei',startAt:8,STEPS,ROUTES,MARKS,SRC,GEO,
 frame:NT.frame,sheetBox:[0,0,1509,1760],homeBox:[-420,-100,1620,2050],allBox:NT.frame,
 hoods:NT.districts.map(([n,zh,p,at])=>[n,p,'新北市'+zh+'. One of New Taipei’s 29 districts since 2010; before that a town or township of Taipei County.','D',[]]),

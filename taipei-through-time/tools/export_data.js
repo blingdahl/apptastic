@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),dir=path.join(__dir
 global.window={};global.document={addEventListener(){}};
 vm.runInThisContext(fs.readFileSync(path.join(dir,'../shared/history-map/history-map.js'),'utf8'));
 const HistoryMap=window.HistoryMap;let app;HistoryMap.start=c=>{app=c};global.HistoryMap=HistoryMap;
-vm.runInThisContext(['shapes.js','newtaipei.js','migration.js'].map(f=>fs.readFileSync(path.join(dir,f),'utf8')).join('\n')+'\n'+fs.readFileSync(path.join(dir,'taipei.js'),'utf8'));
+vm.runInThisContext(['shapes.js','newtaipei.js','migration.js','photos.js'].map(f=>fs.readFileSync(path.join(dir,f),'utf8')).join('\n')+'\n'+fs.readFileSync(path.join(dir,'taipei.js'),'utf8'));
 const {STEPS,MARKS,ROUTES,SRC}=app,q=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},csv=(f,h,rows)=>fs.writeFileSync(path.join(dir,'data',f),[h,...rows].map(r=>r.map(q).join(',')).join('\n')+'\n');
 const basis={S:'surveyed',D:'documented',A:'approximate'},d=n=>STEPS[n].d,ids=new Set(SRC.map(s=>s[0])),used=new Set(),bad=[];
 const need=(r,w)=>r.forEach(x=>{used.add(x);if(!ids.has(x))bad.push(w+': '+x)});
@@ -20,5 +20,6 @@ csv('migration_by_year.csv',['year','arrived_from_elsewhere_in_taiwan','left_for
 csv('migration_by_place.csv',['city','place','came_from','went_to'],Object.entries(M.D.flows).flatMap(([c,o])=>Object.entries(o).map(([n,v])=>[c==='tp'?'Taipei':'New Taipei',n,...v])));
 csv('migration_movements.csv',['when','what','story','sources'],[...M.EARLY.map(e=>[e[0],e[1],e[2],e[4].join(' ')]),...M.W.map(w=>[w[7],w[6],w[8],w[9].join(' ')])]);
 csv('colonisation.csv',['when','who','what','sources'],M.RULE.map(r=>[r[2],r[3],r[4],r[5].join(' ')]));
+csv('pictures.csv',['place','caption','file','credit','commons_page'],MARKS.flatMap(m=>(m.ph||[]).map(p=>{const f='photos/'+p[3]+'.jpg';if(!fs.existsSync(path.join(dir,f))){console.error('missing '+f);process.exit(1)}return[m.n,p[0],f,p[2],p[1]]})));
 csv('sources.csv',['id','title','url','note'],SRC);
 console.log(MARKS.length+' places, '+ROUTES.length+' lines, '+SRC.length+' sources; not cited anywhere: '+([...ids].filter(x=>!used.has(x)).join(' ')||'none'));
