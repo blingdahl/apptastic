@@ -198,7 +198,7 @@ const STEPS=[
  'Across the Xindian River, Yonghe and Zhonghe were set aside for people evacuated from Taipei in case of air raids. Newcomers poured in: Zhonghe had about 20,000 people in 1946 and over 44,000 ten years later. In 1955 evacuees from the Dachen Islands arrived too.[zhg][yh] Others came from Burma, where life was turning hard for ethnic Chinese.[burma]',
  'These were fearful years. Under martial law, political prisoners were shot on the riverbank at Machangding, now a memorial park.[mcd]',
  'And the city began to stretch. Mayor Henry Kao widened Roosevelt Road and opened Nanjing East Road through the eastern fields.[kao]'],
- n:'No survey of this decade is used. Built-up land in the old city is as of 1945, so it was larger than it looks here. Towns outside are approximate.'},
+ dr:'the 1955 topographic map',n:'Built-up land is the 1945 city plan with the blocks printed in red on the 1955 topographic map added. That map marks dense blocks only, so the real city was a little larger. Towns outside are approximate.'},
 {d:'1960s',t:'Factories, migrants and a river moved',s:1966,pop:[1966,1174883],pop2:[1965,1061552],p:[
  'By 1966 Taipei had passed a million people.[zhtp] Along the railway, where shacks had stood, eight long three-storey buildings opened in 1961 as the Chunghwa Market, with more than 1,600 tiny shops. People went there for radio parts, records, school uniforms, shoes and dumplings.[chung]',
  'Work was pulling people north from the farms of central and southern Taiwan. Many settled just over the river, in Sanchong, Zhonghe and Yonghe, and built temples to the gods of their home villages.[sanchong][zhg] Foreign firms set up assembly lines in the county: General Electric at Xindian in 1966, with other American electronics makers close behind.[ntc]',
@@ -214,7 +214,7 @@ const STEPS=[
  'The city built upward and downward at once. Elevated expressways rose over the old canals, Jianguo in 1982 and Xinsheng after it.[elev] In 1989 the railway through the centre vanished into a tunnel, and the main station reopened above it.[under][tms] The old Tamsui line ran its last train in July 1988, to make way for a metro.[tam]',
  'In the Pingxi valley the coal mines closed and people left. The little railway nearly closed too, until residents fought to keep it.[pingxi]',
  'On 15 July 1987 martial law was lifted.[mlaw] A year later a campaign saved Dihua Street from the bulldozers.[zhdada] In 1989 the film A City of Sadness, set in Jiufen, broke the long silence about 228, and visitors began climbing to the old gold town again.[jiufen]'],
- n:'Built-up land is approximate.'},
+ dr:'the 1989 topographic map',n:'Built-up land is the tinted town area on the 1989 topographic map, picked out by computer, with the 1970s land kept where the tint leaves gaps.'},
 {d:'1990s',t:'Wild lilies and the first metro',s:1974,pop:[1990,2719659],pop2:[1990,3048034],p:[
  'In March 1990 students sat down in the square at the Chiang Kai-shek Memorial Hall, wearing white lilies, and asked for real elections. Within days there were 22,000 of them. They are remembered as the Wild Lily movement.[wild]',
  'The city was being rearranged again. From 1991 to 1993 the Keelung River was straightened a second time, and its big loops near Songshan and Neihu disappeared.[keel] The Chunghwa Market came down in 1992,[chung] and a crowded settlement in Da’an was cleared for a forest park, which opened in 1994.[daan]',
@@ -405,9 +405,11 @@ hills:['The wooded slopes on today’s map, drawn the same in every period. Outs
 urban:i<3?['Bangka, Dalongdong, Shilin and Xikou, and from the 1850s Dadaocheng and others, traced from the 1904 survey. Towns outside today’s city are rough circles.','A',['u1904','hist']]:
  i<5?['The river towns and, from 1884, the walled city, traced from the 1904 survey. Towns outside today’s city are rough circles.','A',['u1904','zhwall']]:
  i<7?['Streets and buildings on the 1904 survey.','S',['u1904']]:i<8?['Picked out by computer from the dense streets printed on the 1921 survey.','S',['u1921']]:
- i<11?['The town tint on the 1945 city plan. It covers the inner city only, and in the 1950s the real city was larger.','S',['u1945']]:
+ i<10?['The town tint on the 1945 city plan. It covers the inner city only.','S',['u1945']]:
+ i<11?['The 1945 town tint, with the building blocks printed in red on the 1955 topographic map added, picked out by computer. The red marks dense blocks only, so the real edge was a little wider.','S',['u1945','m1955']]:
  i<12?['Picked out by computer from the dense blocks on the 1966 map.','S',['u1966']]:
- i<14?['The 1966 built-up area, filled out by eye from the 1974 aerial photo.','A',['u1966','a1974']]:['All lowland on today’s map that is not park, farmland or water. In the 1990s and 2000s the real edge was a little smaller.','A',['osm']],
+ i<13?['The 1966 built-up area, filled out by eye from the 1974 aerial photo.','A',['u1966','a1974']]:
+ i<14?['The town tint on the 1989 topographic map, picked out by computer, with the 1970s land kept where the tint leaves gaps. Edges are good to about 100 metres.','S',['m1989','u1966','a1974']]:['All lowland on today’s map that is not park, farmland or water. In the 1990s and 2000s the real edge was a little smaller.','A',['osm']],
 park:['Larger parks and the grassy riverbanks on today’s map. Most were laid out over several decades, so showing them all from the 1990s is a simplification.','A',['osm']],
 airport:['Opened in March 1936. The outline is today’s; the early field was smaller.','A',['air','osm']],
 river:[i<11?'The Tamsui, Xindian and Keelung rivers as surveyed in 1904. For earlier periods this is a stand-in, because rivers on a flood plain wander.':i<14?'The Keelung River after the first cut, in 1964 and 1965, when the bend at Shilin was filled in.':'Today’s course. Between 1991 and 1993 the loops near Songshan, Dazhi and Neihu were cut off.',i<5?'A':i<11?'S':'D',i<11?['u1904']:['keel','osm']]})[c];
@@ -433,7 +435,7 @@ places:[['Tamsui River',415,620,0,E,15,B],['Keelung River',800,655,0,10,14,B],['
  ...NT.districts.filter(d=>!['Sanchong','Banqiao','Yonghe'].includes(d[0])).map(([n,zh,p,at])=>[n,at[0],at[1],7,E,13,'#55534c']),['Sanchong',290,850,7,10,13,'#55534c'],['Banqiao',90,1210,7,10,13,'#55534c'],['Yonghe',510,1390,7,10,13,'#55534c'],['Elephant Mountain',1180,1240,0,E,13,GRN]],
 landNames:/River|plain|foothills|Mountain|Strait|Ocean/,
 until:b=>b===1?'the 1850s':b===2?'the 1870s':'',
-sheet:(i,sv)=>{const s=STEPS[i];return sv?(i<5?'No survey this early. Showing 1904.':SHEET[s.s][1]):s.d+', drawn from '+(i>13?'today’s map':SHEET[s.s][0])},
+sheet:(i,sv)=>{const s=STEPS[i];return sv?(i<5?'No survey this early. Showing 1904.':SHEET[s.s][1]):s.d+', drawn from '+(s.dr||(i>13?'today’s map':SHEET[s.s][0]))},
 how:{S:'Read from the old maps (1904, 1921, 1945 and 1966), the 1974 aerial photo and today’s map. The first date is the earliest map that shows it, so it may be older.',D:'Taken from the written sources listed on this card. The first date is when they say it opened or first appears.',A:'An estimate, or only partly documented. The text on this card says what is uncertain.'},
 pop:{name:'Taipei and New Taipei population',other:{name:'New Taipei'},years:[1875,2020],max:4300000,ticks:[1875,1920,1960,2000],last:'Taipei 2.6m',label:y=>y===1875?'people in the town, about 1875':'people in '+y,none:'No reliable figure was found for these years. An estimate for 1875 gives about 38,000.',refs:()=>['zhtp','ntpop']},
 layers:[['Map',[['land','Land and rivers',true],['ways','Roads, rail and metro',true],['names','Road names',true]]],['Places',[['marks','Landmarks',true],['faith','Temples and places of worship',true],['stations','Metro stations',false]]],['Migration',[['moves','Who moved where',true]]],['Boundaries',[['city','Show today’s city limits',true],['hoods','New Taipei districts',false]]]],

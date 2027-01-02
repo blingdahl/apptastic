@@ -15,7 +15,7 @@ To run it locally, serve the repo root (not this folder, because the map engine 
 - `photos.js`, `photos/`: pictures for the place cards, resized from Wikimedia Commons. Author and licence are shown on each card and listed in `data/pictures.csv`.
 - `survey-*.webp`: the old maps, lined up with the drawn map
 - `data/`: readable lists of places, lines, population and sources. Run `node tools/export_data.js` after changing `taipei.js`. It also stops with an error if a citation points at a source that is not listed.
-- `tools/`: the scripts behind the shapes. They are a record of the method and expect a working folder with the map images, which are not in the repo. Order: `rivers.py`, `land2.py` (uses `land.py`), `routes.py`, `roads2.py`, `build_geo.py`, `sheets.py`, `build_shapes.py`.
+- `tools/`: the scripts behind the shapes. They are a record of the method and expect a working folder with the map images, which are not in the repo. Order: `rivers.py`, `land2.py` (uses `land.py`), `routes.py`, `roads2.py`, `build_geo.py`, `sheets.py`, `build_shapes.py`, then `land_live.py`, which adds the 1950s and 1980s land from screenshots of the live 1955 and 1989 maps.
 
 ## What is approximate
 
@@ -23,7 +23,8 @@ To run it locally, serve the repo root (not this folder, because the map engine 
 - Migration counts are household registrations, so they miss people who moved without re-registering, and leave out foreign nationals. Arrivals start in 1968 and departures in 2011.
 - The city and county flows are for February 2025 to January 2026 (January 2025 is not published). In that table a row's `move_in_place` is where people went.
 - Arrows show direction, not routes.
-- Built-up land was picked out by computer from each old map, and partly by eye for the 1970s and 1980s. Edges are good to roughly 100 to 200 metres. The 1950s use the 1945 map, which covers the inner city only.
+- Built-up land was picked out by computer from each old map, and partly by eye for the 1970s. Edges are good to roughly 100 to 200 metres. The 1950s are the 1945 map, which covers the inner city only, with the red building blocks of the 1955 topographic map added; that map marks dense blocks only. The 1980s are the town tint of the 1989 topographic map. Both were picked out from the live map tiles in the app's survey view (`tools/land_live.py`).
+- The 1900s and 1910s both use the 1904 survey. The 1919 street map was tried, but its built-up blocks are too faint to pick out reliably.
 - Rivers before 1904 use the 1904 survey. Hills are the same in every period.
 - The city limits are today's, traced by eye, and run off the map in the east and south. Older limits are not drawn.
 - Only main roads are drawn.
