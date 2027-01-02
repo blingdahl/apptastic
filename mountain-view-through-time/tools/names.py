@@ -86,3 +86,34 @@ sub('white-space:nowrap;font:600 13px/1.15 "Public Sans",system-ui,sans-serif;co
 sub('#layers h3{','#pins .pin i[style*="#6a3fb5"],#pins .pin[style*="#6a3fb5"] i{width:16px;height:16px}\n#pins .pin[style*="#6a3fb5"] i svg{width:13px;height:13px}\n#layers h3{')
 sub('<circle r="8" fill="#6a3fb5"','<circle r="8.75" fill="#6a3fb5"')
 sub('transform="translate(-5 -5) scale(.625)" fill="#fff"','transform="translate(-6.5 -6.5) scale(.8125)" fill="#fff"')
+
+# ---------- picking a type in the map key makes those places stand out ----------
+sub('h+=`<li><svg viewBox="0 0 26 14"><circle cx="13" cy="7" r="7" fill="${col}"/>','h+=`<li class="kt" data-type="${c}" tabindex="0" role="button" aria-pressed="${hi===c}"><svg viewBox="0 0 26 14"><circle cx="13" cy="7" r="7" fill="${col}"/>')
+sub('<li><svg viewBox="0 0 26 14"><circle cx="13" cy="7" r="7" fill="#6a3fb5"/>','<li class="kt" data-type="school" tabindex="0" role="button" aria-pressed="${hi===\\\'school\\\'}"><svg viewBox="0 0 26 14"><circle cx="13" cy="7" r="7" fill="#6a3fb5"/>')
+sub("function keyRows(L){","let hi=null;\nfunction keyRows(L){")
+sub("`<button class=\"pin ${m.g||''}${sel&&sel.mark===m.id?' sel':''}\"","`<button class=\"pin ${m.g||''}${sel&&sel.mark===m.id?' sel':''}${hi?((m.ic||m.c)===hi?' lit':' dim'):''}\"")
+sub("function chips(){","""{const list=$('keylist'),flip=e=>{const li=e.target.closest('.kt');if(!li)return;e.preventDefault();hi=hi===li.dataset.type?null:li.dataset.type;for(const x of list.querySelectorAll('.kt'))x.setAttribute('aria-pressed',x.dataset.type===hi);$('world').classList.toggle('dimschools',!!hi&&hi!=='school');draw()};
+list.addEventListener('click',flip);list.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')flip(e)})}
+function chips(){""")
+sub('#layers h3{','#keylist .kt{cursor:pointer;border-radius:4px}\n#keylist .kt[aria-pressed=true]{background:#ffd40055;font-weight:700}\n#pins .pin.dim{opacity:.18}\n#pins .pin.lit{z-index:4}\n#pins .pin.lit i{box-shadow:0 0 0 3px #ffd400,0 0 0 4.5px #1b1a17}\n#world.dimschools .sicon{opacity:.18}\n#layers h3{')
+
+# ---------- every place marker is the same kind of thing: same size, name, click and highlight ----------
+sub("fetch('places.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{SPOTS=d;draw()})","fetch('places.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{SPOTS=d;SPOTS.forEach((p,n)=>{if(p[0]==='park')return;const t=p[8]??17;if(MARKS.some(m=>m.c==='school'&&m.sp===undefined&&m.f<=t&&m.t>=p[2]&&Math.hypot(m.at[0]-p[3][0],m.at[1]-p[3][1])<25))return;MARKS.push({id:'sp'+n,sp:n,n:p[1],at:p[3],f:p[2],t,c:'school',g:'spots',w:p[5],b:p[6],r:p[7]})});go(i)})")
+sub("if(p)return pick({mark:p.dataset.mark});","if(p)return pick(p.dataset.mark.startsWith('sp')?{spot:+p.dataset.mark.slice(2)}:{mark:p.dataset.mark});")
+sub("${sel&&sel.mark===m.id?' sel':''}","${sel&&(sel.mark===m.id||m.sp!==undefined&&sel.spot===m.sp)?' sel':''}")
+sub('else c+=`<g transform="translate(${q[0]} ${q[1]})">','else if(0)c+=`<g transform="translate(${q[0]} ${q[1]})">')
+sub("of SPOTS){if(i<f||i>e)continue;const X=tx+q[0]*k","of SPOTS){if(i<f||i>e||t!=='park')continue;const X=tx+q[0]*k")
+a=s.index('<li class="kt" data-type="school"');b=s.index('School</li>',a)+len('School</li>');s=s[:a]+s[b:]
+sub("school:'High or historic school'","school:'School'")
+sub('#layers h3{','#pins .pin i,#pins .pin i:has(path){width:16px;height:16px}\n#pins .pin i svg,#pins .pin i:has(path) svg{width:13px;height:13px}\n#pins .pin.sel i{width:22px;height:22px}\n#pins .pin.sel i svg{width:16px;height:16px}\n#layers h3{')
+
+# draw() already has a local called hi (a road layer), so the picked key type needs its own name
+sub("let hi=null;\nfunction keyRows","let keyHi=null;\nfunction keyRows")
+s=s.replace('aria-pressed="${hi===c}"','aria-pressed="${keyHi===c}"')
+sub("${hi?((m.ic||m.c)===hi?' lit':' dim'):''}","${keyHi?((m.ic||m.c)===keyHi?' lit':' dim'):''}")
+sub("hi=hi===li.dataset.type?null:li.dataset.type;","keyHi=keyHi===li.dataset.type?null:li.dataset.type;")
+sub("x.dataset.type===hi);$('world').classList.toggle('dimschools',!!hi&&hi!=='school')","x.dataset.type===keyHi)")
+assert "hi===c" not in s.replace('keyHi','')
+
+# highlighted pins must not sit on top of the key or a card
+sub('#layers h3{','#key,#card{z-index:8}\n#layers h3{')
