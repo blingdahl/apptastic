@@ -36,6 +36,7 @@ app.innerHTML=`<main id="stage">
     <h3>Sources</h3><ol class="src" id="srcs"></ol><h3>Something not working?</h3><p class="note" style="margin:0">This copies a short technical report you can paste into a chat.</p><button class="btn" id="diag">Copy problem report</button></div>
 </aside>
 <footer id="dock">
+  <button id="vbtn" aria-expanded="false" aria-controls="vpanel">Voice</button><div id="vpanel" role="group" aria-label="Narration voice and speed" hidden><div class="seg" id="voices"${C.recordings?'':' hidden'} role="group" aria-label="Narration voice"><button id="v-builtin" aria-pressed="true">Built-in</button><button id="v-kokoro" aria-pressed="false">Kokoro</button></div><select id="vname" aria-label="Voice and accent"></select><div class="seg" id="speeds" role="group" aria-label="Narration speed"><button data-v="0.8" aria-pressed="false">0.8×</button><button data-v="1" aria-pressed="true">1×</button><button data-v="1.25" aria-pressed="false">1.25×</button><button data-v="1.5" aria-pressed="false">1.5×</button></div></div>
   <div class="r1"><button id="play" aria-label="Play through time"><svg width="20" height="20" viewBox="0 0 20 20"><path id="pi" d="M5 2l13 8-13 8z" fill="currentColor"/></svg></button><div id="now"><b id="nd"></b><span id="nt"></span></div><button id="narrate" aria-pressed="false" aria-label="Narration: read each period aloud during play" title="Narration: read each period aloud during play"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8h3l5-4v14l-5-4H3z" fill="currentColor"/><path d="M14 8a4 4 0 010 6M16.5 5a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="more" aria-expanded="false">Story</button></div>
   <div class="r2"><div id="ticks"></div><div id="yt" hidden></div><input type="range" id="year" min="0" max="${E}" step="1" value="0" aria-label="Period"></div>
   <div class="r3"><div class="seg" role="group" aria-label="Map style"><button id="m-drawn" aria-pressed="true">Drawn map</button><button id="m-survey" aria-pressed="false">Survey map</button></div><button class="laybtn" id="laybtn" aria-expanded="false" aria-controls="layers"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l7 4-7 4-7-4zM2 10l7 4 7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Layers</button></div>
@@ -257,27 +258,54 @@ function go(n){i=n;if(sel){const q=sel.way?live(ROUTES.find(r=>r.id===sel.way)).
 // Play moves on a fixed beat, or with narration on, once the period has been read aloud.
 const tts=window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
 let narrate=false,run=0,utt=null;
-function hush(){run++;clearTimeout(timer);if(tts&&utt){utt=null;tts.cancel()}}
-function stop(){hush();timer=0;playing=false;$('pi').setAttribute('d','M5 2l13 8-13 8z');$('play').setAttribute('aria-label','Play through time')}
+function hush(){run++;clearTimeout(timer);player.pause();if(tts&&utt){utt=null;tts.cancel()}}
+const showVoice=o=>{$('vpanel').hidden=!o;$('vbtn').setAttribute('aria-expanded',o)};
+function stop(){if(playing)showVoice(false);hush();timer=0;playing=false;$('pi').setAttribute('d','M5 2l13 8-13 8z');$('play').setAttribute('aria-label','Play through time')}
 const spoken=t=>t.replace(/\[\w+\]/g,'').replace(/–/g,' to ').replace(/—/g,', ');
+// A recording's name carries a hash of its words, so an edited story never plays an out-of-date one.
+const clip=(i,s)=>{let h=0;for(const c of [s.d,s.t,...s.p].map(spoken).join('\n'))h=(h*31+c.charCodeAt(0))>>>0;return i+'-'+h.toString(36)+'.m4a'};
+// end of clip names
+let voice='builtin';try{if(localStorage.getItem(C.id+'-voice')==='kokoro'&&C.recordings)voice='kokoro'}catch(e){}
+const SPEEDS=[0.8,1,1.25,1.5];let speed=1;try{const v=+localStorage.getItem(C.id+'-speed');if(SPEEDS.includes(v))speed=v}catch(e){}
+// Kokoro voices that have recordings (the page lists them in C.recordings).
+const KOKORO=C.recordings||{};
+let kvoice=Object.keys(Object.values(KOKORO)[0]||{})[0],dvoice='';try{const k=localStorage.getItem(C.id+'-kokoro');if(Object.values(KOKORO).some(g=>k in g))kvoice=k;dvoice=localStorage.getItem(C.id+'-device')||''}catch(e){}
+const player=new Audio();
+// Plays the Kokoro recording; if it will not load, the built-in voice reads the period instead.
+function say(done){if(voice!=='kokoro')return sayBuiltIn(done);const n=run;let failed=false;
+  const fail=()=>{if(n!==run||failed)return;failed=true;oops('the Kokoro recording did not load, so the built-in voice is reading');sayBuiltIn(done)};
+  utt=null;player.onended=()=>{if(n===run&&!failed)done()};player.onerror=fail;player.src='narration/'+kvoice+'/'+clip(i,STEPS[i]);player.defaultPlaybackRate=player.playbackRate=speed;player.play().catch(fail)}
 // Prefer the natural British voices; some devices also list novelty ones under en-GB.
 const british=()=>{const v=tts.getVoices().filter(x=>/^en[-_]GB/i.test(x.lang));for(const n of['Serena','Kate','Google UK English Female','Microsoft Sonia','Microsoft Libby','Daniel','Arthur','Martha']){const m=v.find(x=>x.name.includes(n));if(m)return m}return v[0]};
-if(tts)tts.getVoices(); // the list loads late in some browsers, so ask early
-function say(done){const n=run,s=STEPS[i],q=[s.d,s.t,...s.p].map(spoken);
+// The picker lists Kokoro's voices, or the device's English ones (without the joke voices), grouped by accent.
+const ACCENT={GB:'British',US:'American',AU:'Australian',IN:'Indian',IE:'Irish',ZA:'South African',NZ:'New Zealand',CA:'Canadian',SG:'Singaporean'};
+const JOKE=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/;
+function voiceList(){const el=$('vname');let groups=KOKORO;
+  if(voice!=='kokoro'){groups={};for(const v of tts?tts.getVoices():[]){if(!/^en/i.test(v.lang)||JOKE.test(v.name))continue;const c=v.lang.split(/[-_]/)[1]||'';(groups[ACCENT[c]||'Other English']??={})[v.name]=v.name.replace(/ \(English.*\)$/,'')}}
+  el.replaceChildren(...(voice==='kokoro'?[]:[new Option('Automatic (British)','')]),...Object.keys(groups).sort().map(a=>{const g=document.createElement('optgroup');g.label=a;g.append(...Object.entries(groups[a]).map(([v,n])=>new Option(n,v)));return g}));
+  el.value=voice==='kokoro'?kvoice:dvoice;if(el.selectedIndex<0)el.value=''}
+if(tts){tts.getVoices();tts.addEventListener?.('voiceschanged',voiceList)} // the list loads late in some browsers
+function sayBuiltIn(done){const n=run,s=STEPS[i],q=[s.d,s.t,...s.p].map(spoken);
   // One utterance per line: some browsers cut off long ones. The timeout covers a voice that never reports the end.
-  const next=()=>{if(n!==run)return;if(!q.length)return done();const u=utt=new SpeechSynthesisUtterance(q.shift());u.lang='en-GB';const v=british();if(v)u.voice=v;
+  const next=()=>{if(n!==run)return;if(!q.length)return done();const u=utt=new SpeechSynthesisUtterance(q.shift());const v=tts.getVoices().find(x=>x.name===dvoice)||british();u.lang=v?v.lang.replace('_','-'):'en-GB';if(v)u.voice=v;u.rate=speed;
     const end=()=>{if(n!==run||utt!==u)return;clearTimeout(timer);next()};
     u.onend=end;u.onerror=()=>{if(n!==run||utt!==u)return;hush();narrate=false;chips();oops('narration is not available in this browser');beat()};
-    timer=setTimeout(()=>{tts.cancel();end()},4000+u.text.length*140);tts.speak(u)};
+    timer=setTimeout(()=>{tts.cancel();end()},4000+u.text.length*140/speed);tts.speak(u)};
   next()}
 function beat(){hush();if(!playing)return;
   const on1=()=>{if(i===E)return stop();go(i+1);if(i===E&&!narrate)return stop();beat()};
   if(narrate)say(()=>{timer=setTimeout(on1,700)});else timer=setTimeout(on1,2200)}
 $('play').onclick=()=>{if(playing)return stop();playing=true;$('pi').setAttribute('d','M4 2h4.5v16H4zM11.5 2H16v16h-4.5z');$('play').setAttribute('aria-label','Pause');
   // With narration, start by reading the period on screen instead of skipping past it.
-  if(i===E)go(0);else if(!narrate)go(i+1);if(i===E&&!narrate)return stop();beat()};
-if(!tts)$('narrate').hidden=true;
-$('narrate').onclick=()=>{narrate=!narrate;chips();if(playing)beat()};
+  if(i===E)go(0);else if(!narrate)go(i+1);if(i===E&&!narrate)return stop();if(narrate)showVoice(true);beat()};
+if(!tts)$('narrate').hidden=$('vbtn').hidden=true;
+$('vbtn').onclick=()=>showVoice($('vpanel').hidden);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showVoice(false)});
+$('narrate').onclick=()=>{narrate=!narrate;chips();if(playing){showVoice(narrate);beat()}};
+for(const v of['builtin','kokoro'])$('v-'+v).onclick=()=>{voice=v;try{localStorage.setItem(C.id+'-voice',v)}catch(e){}chips();if(playing&&narrate)beat()};
+for(const b of $('speeds').children)b.onclick=()=>{speed=+b.dataset.v;try{localStorage.setItem(C.id+'-speed',speed)}catch(e){}chips();player.defaultPlaybackRate=player.playbackRate=speed;
+  if(playing&&narrate&&utt)beat()};
+$('vname').onchange=e=>{const v=e.target.value;if(voice==='kokoro')kvoice=v;else dvoice=v;try{localStorage.setItem(voice==='kokoro'?C.id+'-kokoro':C.id+'-device',v)}catch(x){}if(playing&&narrate)beat()};
 addEventListener('pagehide',stop);
 $('year').addEventListener('input',e=>{stop();go(+e.target.value)});
 {const p=$('layers'),b=$('laybtn');const set=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o)};b.onclick=()=>set(p.hidden);
@@ -285,7 +313,7 @@ document.addEventListener('pointerdown',e=>{if(!p.hidden&&!p.contains(e.target)&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}})}
 {const list=$('keylist'),flip=e=>{const li=e.target.closest('.kt');if(!li)return;e.preventDefault();keyHi=keyHi===li.dataset.type?null:li.dataset.type;for(const x of list.querySelectorAll('.kt'))x.setAttribute('aria-pressed',x.dataset.type===keyHi);draw()};
 list.addEventListener('click',flip);list.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')flip(e)})}
-function chips(){$('narrate').setAttribute('aria-pressed',narrate);for(const l of LAYIDS)$('l-'+l).setAttribute('aria-pressed',on[l]);$('m-drawn').setAttribute('aria-pressed',mode==='drawn');$('m-survey').setAttribute('aria-pressed',mode==='survey')}
+function chips(){voiceList();for(const b of $('speeds').children)b.setAttribute('aria-pressed',+b.dataset.v===speed);for(const v of['builtin','kokoro'])$('v-'+v).setAttribute('aria-pressed',voice===v);$('narrate').setAttribute('aria-pressed',narrate);for(const l of LAYIDS)$('l-'+l).setAttribute('aria-pressed',on[l]);$('m-drawn').setAttribute('aria-pressed',mode==='drawn');$('m-survey').setAttribute('aria-pressed',mode==='survey')}
 for(const l of LAYIDS)$('l-'+l).onclick=()=>{on[l]=!on[l];chips();draw()};
 for(const m of['drawn','survey'])$('m-'+m).onclick=()=>{mode=m;if(m==='survey'&&op>.5){op=.35;$('op').value=35}else if(m==='drawn'&&op<.6){op=.85;$('op').value=85}chips();draw()};
 $('op').addEventListener('input',e=>{op=e.target.value/100;draw()});

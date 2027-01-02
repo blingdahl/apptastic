@@ -53,7 +53,12 @@ For drawings of your own, `extras(api)`, `waysExtra(api)` and `waterExtra(api)` 
 
 ## Narration
 
-The speaker button reads each period aloud during play, one paragraph at a time, with a British voice from the browser if there is one. It is the narration written for Mountain View, unchanged. Source numbers are left out of what is read, so write paragraphs that sound right without them. The button is hidden in browsers that cannot speak.
+The speaker button reads each period aloud during play. This is the narration written for Mountain View, unchanged:
+
+- The built-in voice comes from the browser, British if there is one. The Voice button picks another voice or a speed. The choices are remembered separately for each map, under its `id`.
+- Recordings are optional. Pass `recordings: {British: {bf_emma: 'Emma (female)'}}` and put the files in `narration/<voice>/` next to the page, as Mountain View's `tools/narrate.mjs` does. Without `recordings` the Kokoro choice is not shown. Taipei has none yet.
+
+Source numbers are left out of what is read, so write paragraphs that sound right without them.
 
 ## For whoever is working on Mountain View
 

@@ -72,6 +72,9 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 .pane h2{font:700 27px/1.12 var(--map);text-wrap:balance}.pane .dec{font-weight:600;color:var(--red);margin-bottom:3px}
 .pane h3{font:700 18px/1.25 var(--map);margin:26px 0 8px}
 .story li{padding:10px 0;border-bottom:1px solid var(--line);max-width:64ch}
+#vbtn,#vpanel{position:absolute;right:12px;background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0003;border-radius:4px;z-index:3}#vbtn{bottom:calc(100% + 12px);min-height:44px;padding:0 14px;font-weight:600;font-size:14px}
+#vpanel{bottom:calc(100% + 64px);width:min(270px,calc(100% - 24px));padding:10px;display:grid;gap:8px}#vpanel[hidden],#vbtn[hidden]{display:none}#vpanel .seg button{flex:1}
+#vname{min-height:44px;width:100%;font:inherit;font-size:14px;padding:0 8px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 #sp li{border:0;padding:0 0 12px;line-height:1.55}
 .note{font-size:14px;color:var(--mut);margin-top:10px;max-width:64ch}
 .cite{font-size:12px;font-weight:700;color:var(--blue);padding:3px 3px;vertical-align:3px;line-height:1}
@@ -133,6 +136,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 #layers .chip::after{content:"";flex:none;width:36px;height:20px;border-radius:99px;background:radial-gradient(circle at 10px 10px,var(--bg) 7px,transparent 8px) var(--line)}
 #layers .chip[aria-pressed=true]::after{background:radial-gradient(circle at 26px 10px,var(--bg) 7px,transparent 8px) var(--ink)}
 #layers .op{padding:0;justify-content:space-between}
-/* Keep the map key and cards under the story panel on phones. */
-#stage{isolation:isolate}
+/* On phones the story panel covers the map, so the map key must not show through it. */
+@media(max-width:899px){#app:has(#panel.open) #key{display:none}}
+#voices[hidden]{display:none}
 #card h2 span{font-weight:500;color:var(--mut)}
