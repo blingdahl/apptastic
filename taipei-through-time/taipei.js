@@ -5,6 +5,44 @@ const E=17;
 const P=HistoryMap.projector(121.4556,25.1425,9269.236);
 const W='https://en.wikipedia.org/wiki/',Z='https://zh.wikipedia.org/wiki/',V='https://gis.sinica.edu.tw/showwmts/index.php?';
 const SRC=[
+['yt','鶯歌區 (Yingge), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E9%B6%AF%E6%AD%8C%E5%8D%80','Clay and ceramics at Yingge.'],
+['tams','Tamsui District, Wikipedia','https://en.wikipedia.org/wiki/Tamsui_District','Used for the stories of the towns and the people who moved to them.'],
+['fort','Fort Santo Domingo, Wikipedia','https://en.wikipedia.org/wiki/Fort_Santo_Domingo','Used for the stories of the towns and the people who moved to them.'],
+['xzh','Xizhi District, Wikipedia','https://en.wikipedia.org/wiki/Xizhi_District','Used for the stories of the towns and the people who moved to them.'],
+['xzhuang','新莊區 (Xinzhuang), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E6%96%B0%E8%8E%8A%E5%8D%80','Used for the stories of the towns and the people who moved to them.'],
+['sanxia','三峽區 (Sanxia), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E4%B8%89%E5%B3%BD%E5%8D%80','Used for the stories of the towns and the people who moved to them.'],
+['xdian','Xindian District, Wikipedia','https://en.wikipedia.org/wiki/Xindian_District','Used for the stories of the towns and the people who moved to them.'],
+['zhbangka','艋舺 (Bangka), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E8%89%8B%E8%88%BA','Used for the stories of the towns and the people who moved to them.'],
+['lin','Lin Family Mansion and Garden, Wikipedia','https://en.wikipedia.org/wiki/Lin_Family_Mansion_and_Garden','Used for the stories of the towns and the people who moved to them.'],
+['dxj','頂下郊拚 (the 1853 feud), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E9%A0%82%E4%B8%8B%E9%83%8A%E6%8B%9A','Used for the stories of the towns and the people who moved to them.'],
+['tea','Taiwanese tea, Wikipedia','https://en.wikipedia.org/wiki/Taiwanese_tea','Used for the stories of the towns and the people who moved to them.'],
+['mackay','George Leslie Mackay, Wikipedia','https://en.wikipedia.org/wiki/George_Leslie_Mackay','Used for the stories of the towns and the people who moved to them.'],
+['sfw','Sino-French War, Wikipedia','https://en.wikipedia.org/wiki/Sino-French_War','Used for the stories of the towns and the people who moved to them.'],
+['sanchong','三重區 (Sanchong), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E4%B8%89%E9%87%8D%E5%8D%80','Used for the stories of the towns and the people who moved to them.'],
+['jiufen','Jiufen, Wikipedia','https://en.wikipedia.org/wiki/Jiufen','Used for the stories of the towns and the people who moved to them.'],
+['jpn','Taiwan under Japanese rule, Wikipedia','https://en.wikipedia.org/wiki/Taiwan_under_Japanese_rule','Used for the stories of the towns and the people who moved to them.'],
+['ntc','新北市 (New Taipei), history, Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%97%E5%B8%82','Used for the stories of the towns and the people who moved to them.'],
+['jing','Jinguashi, Wikipedia','https://en.wikipedia.org/wiki/Jinguashi','Used for the stories of the towns and the people who moved to them.'],
+['pingxi','平溪線 (Pingxi line), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E5%B9%B3%E6%BA%AA%E7%B7%9A','Used for the stories of the towns and the people who moved to them.'],
+['yilan','Yilan line, Wikipedia','https://en.wikipedia.org/wiki/Yilan_line','Used for the stories of the towns and the people who moved to them.'],
+['xmd','Ximending, Wikipedia','https://en.wikipedia.org/wiki/Ximending','Used for the stories of the towns and the people who moved to them.'],
+['raidzh','臺北大空襲 (the 1945 air raid), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E5%A4%A7%E7%A9%BA%E8%A5%B2','Used for the stories of the towns and the people who moved to them.'],
+['retreat','Retreat of the government to Taiwan, Wikipedia','https://en.wikipedia.org/wiki/Retreat_of_the_government_of_the_Republic_of_China_to_Taiwan','Used for the stories of the towns and the people who moved to them.'],
+['juan','Military dependents’ village, Wikipedia','https://en.wikipedia.org/wiki/Military_dependents%27_village','Used for the stories of the towns and the people who moved to them.'],
+['zhg','中和區 (Zhonghe), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%92%8C%E5%8D%80','Used for the stories of the towns and the people who moved to them.'],
+['yh','永和區 (Yonghe), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%92%8C%E5%8D%80','Used for the stories of the towns and the people who moved to them.'],
+['burma','緬甸華僑 (Chinese of Burma), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E7%B7%AC%E7%94%B8%E8%8F%AF%E5%83%91','Used for the stories of the towns and the people who moved to them.'],
+['banqiao','Banqiao District, Wikipedia','https://en.wikipedia.org/wiki/Banqiao_District','Used for the stories of the towns and the people who moved to them.'],
+['wild','Wild Lily student movement, Wikipedia','https://en.wikipedia.org/wiki/Wild_Lily_student_movement','Used for the stories of the towns and the people who moved to them.'],
+['wsh','Waishengren, Wikipedia','https://en.wikipedia.org/wiki/Waishengren','Used for the stories of the towns and the people who moved to them.'],
+['danhai','淡海輕軌 (Danhai light rail), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B5%B7%E8%BC%95%E8%BB%8C','Used for the stories of the towns and the people who moved to them.'],
+['wulai','Wulai District, Wikipedia','https://en.wikipedia.org/wiki/Wulai_District','Used for the stories of the towns and the people who moved to them.'],
+['ankeng','安坑輕軌 (Ankeng light rail), Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E5%AE%89%E5%9D%91%E8%BC%95%E8%BB%8C','Used for the stories of the towns and the people who moved to them.'],
+['sanying','Sanying line, Wikipedia','https://en.wikipedia.org/wiki/Sanying_line','Used for the stories of the towns and the people who moved to them.'],
+['ntczh','新北市 (New Taipei), people, Chinese Wikipedia','https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%97%E5%B8%82','Used for the stories of the towns and the people who moved to them.'],
+['ntpop','New Taipei City, population table, Wikipedia','https://en.wikipedia.org/wiki/New_Taipei_City','New Taipei population by year, the dashed line on the chart.'],
+['yb','In-migrations and out-migrations in Taipei City, Taipei City Statistical Yearbook','https://www-ws.gov.taipei/001/Upload/367/relfile/48245/8011536/195dfe90-13cd-41ac-9d08-08d0891abc13.pdf','Household registration counts by origin and destination, 1968 to 2025, table 19. Foreign nationals are not included.'],
+['ris','Moves between cities and counties (ODRP094), Department of Household Registration','https://www.ris.gov.tw/rs-opendata/api/Main/docs/v1','Monthly village counts by destination, added up here for February 2025 to January 2026. January 2025 is not published. Open Government Data License.'],
 ['u1904','Taiwan topographic map, 1:20,000, 1904 (Academia Sinica)',V+'s=tileserver&l=JM20K_1904','The earliest detailed survey used here. Rivers, settlements, roads and railways of the 1900s are traced from it.'],
 ['u1921','Topographic map, 1:25,000, 1921 (Academia Sinica)',V+'s=tileserver&l=JM25K_1921','Built-up land and roads of the 1920s.'],
 ['u1945','US Army city plan of Taihoku, 1945 (Academia Sinica)',V+'s=taipei&l=AMCityPlan_1945','Covers the inner city only. Built-up land and streets of the 1930s to 1950s.'],
@@ -93,85 +131,105 @@ const SRC=[
 ];
 const STEPS=[
 {d:'1700s',t:'A river plain, and the first farms',s:1904,p:[
- 'Before the city there was a wide river plain, and people had lived beside it for thousands of years. At Yuanshan, a hill above the Keelung River, a shell mound holds traces of people who lived there 3,200 to 2,300 years ago, and of others long before them.[yuan] By the 1700s the basin was home to Ketagalan people.[hist]',
- 'In 1709 Han Chinese settlers began to farm here.[hist] They built their temples early: Lungshan Temple went up at Bangka, beside the river, in 1738,[lung] and Ciyou Temple at Xikou, today’s Songshan, in the 1750s.[ciyou] Water followed. Work on the Liugong canal began in 1739, and by 1760 it was carrying river water to the fields.[liu]'],
- n:'No map this early is used here. Rivers are borrowed from the 1904 survey, and the villages are rough outlines. Ketagalan settlements are not drawn, because no source used here places them exactly.'},
-{d:'1800s–1850s',t:'Bangka, and a rival down the river',s:1904,p:[
- 'For years Bangka was the busiest place on the plain. Its name lives on in Wanhua, the district that stands there today.[wanhua] To the north, at Dalongdong, work on the great Baoan Temple began in 1804.[baoan]',
- 'Then the settlers fell out with each other. In 1853, after fighting in Bangka, people from Tong’an fled downriver and started again at Dadaocheng, where the first shop had opened just two years before.[zhdada] They brought their City God with them, and his temple was finished in 1859.[xiahai]'],
- n:'Settlement outlines are traced from the 1904 survey, so they show the towns as they were later.'},
+ 'Before there was a city there was a wide, wet plain where three rivers met, and people had lived beside them for thousands of years. At Yuanshan, a hill above the Keelung River, a shell mound holds traces of people who lived there 3,200 to 2,300 years ago, and of others long before them.[yuan] By the 1700s the basin was home to Ketagalan people. Their place names still hide under today’s: the river mouth at Tamsui was Hoba, and Xizhi was Kippanas.[hist][tams][xzh]',
+ 'Europeans had already come and gone. In 1629 the Spanish built a fort and a mission at the mouth of the Tamsui River. The Dutch drove them out in 1642 and built their own fort on the site, the one people still call the Red-Haired Fort.[fort][tams]',
+ 'Then the farmers came. Han Chinese settlers crossed from Fujian, and in 1709 they began to farm the Taipei basin.[hist] They built their temples early: Lungshan Temple went up at Bangka, beside the river, in 1738,[lung] and Ciyou Temple at Xikou, today’s Songshan, in the 1750s.[ciyou] Water followed. Work on the Liugong canal began in 1739, and by 1760 it was carrying river water to the fields.[liu]',
+ 'Across the water, on what is now New Taipei’s side, Xinzhuang grew into a busy river port. Others pushed up the valleys toward the hills, to Xizhi by 1758 and to Sanxia a few years later. Far up the Xindian River a trader opened a hut to barter with mountain peoples, and travellers called it simply the new store: Xindian.[xzhuang][xzh][sanxia][xdian]'],
+ n:'No map this early is used here. Rivers are borrowed from the 1904 survey, and towns are rough outlines. Ketagalan settlements are not drawn, because no source used here places them exactly.'},
+{d:'1800s–1850s',t:'Boats, feuds and a rival down the river',s:1904,p:[
+ 'Bangka took its name from a kind of canoe. Indigenous traders paddled down the rivers to exchange farm and mountain goods there, and in time it became the great town of the north. People liked to rank the island’s ports in order: first Tainan, second Lukang, third Bangka.[wanhua][zhbangka]',
+ 'Wealth moved about the basin. The Lins of Xinzhuang made a fortune selling rice, bought up land, and in 1851 moved their household to Banqiao. There they built a fortified mansion, defended by hundreds of armed men, because settlers from Zhangzhou and from Quanzhou were fighting each other and the Lins led the Zhangzhou side.[lin]',
+ 'The worst break came in 1853. At Bangka, merchants from three Quanzhou counties, who held the best wharves, fought their neighbours from Tong’an county. The Tong’an people lost. Carrying their City God, they fled downriver to Dadaocheng, a ground for drying rice where the first shop had opened only two years before.[dxj][zhdada] His temple there was finished in 1859, and a rival port was born.[xiahai]'],
+ n:'Settlement outlines are traced from the 1904 survey or drawn roughly, so they are only a guide.'},
 {d:'1860s–1870s',t:'Tea makes a port',s:1904,p:[
- 'The world came looking for tea. After Tamsui opened to foreign trade in 1860, the British merchant John Dodd began dealing in local leaves, and in 1869 a cargo of Formosa tea sailed for New York. By 1872 five British firms were doing business in Dadaocheng.[zhdada]',
- 'The Qing court took notice as well. In 1875 it created Taipeh Prefecture, whose name means the north of Taiwan, and about 38,000 people lived in the town.[hist][zhtp] A new walled capital was planned in 1879, on the rice fields between the two river ports.[walls]']},
-{d:'1880s',t:'A walled city rises from the rice fields',s:1904,p:[
- 'Work on the wall began in 1882, and by 1884 it was done: a stone rectangle with five gates, a little over a kilometre long and about 4.5 metres high.[zhwall] It was built on open ground, and much of the land inside was still empty.',
- 'The timing mattered. In 1887 Taiwan became a province of its own, and Taipei served as its temporary capital.[hist]']},
+ 'The world came looking for tea. Tamsui was opened to foreign trade in the early 1860s. In 1865 the British merchant John Dodd came looking for camphor, noticed the tea, brought in oolong seedlings from Anxi in Fujian and lent farmers the money to plant them.[zhdada] In 1869 a cargo of Formosa oolong sailed for New York, and by 1872 five British firms were doing business in Dadaocheng.[zhdada]',
+ 'Hillsides around the basin filled with tea bushes, and the leaves came down by boat to be fired, sorted and packed in the riverside warehouses.[tea] Foreigners could now sail right up to Bangka too, though it did not welcome them.[wanhua]',
+ 'In 1872 a Canadian missionary, George Leslie Mackay, landed at Tamsui. He began by walking the countryside pulling teeth, then built churches, a hospital and schools, including one for girls. He stayed until he died there in 1901.[mackay]',
+ 'The Qing court took notice of the north as well. In 1875 it created Taipeh Prefecture, whose name means the north of Taiwan. About 38,000 people lived in the town, and a walled capital was planned on the rice fields between the two river ports.[hist][zhtp][walls]']},
+{d:'1880s',t:'War at the river mouth, and a walled city',s:1904,p:[
+ 'In 1884 France and the Qing empire went to war, and the fighting reached the north. French troops took Keelung. On 8 October they came ashore at Tamsui and were thrown back by the defenders. A blockade followed.[sfw]',
+ 'Through it all the wall was rising: a stone rectangle with five gates, a little over a kilometre long and about 4.5 metres high, begun in 1882 and finished in 1884.[zhwall] Much of the land inside was still empty. Rich families were made to help pay, and the Lins of Banqiao gave generously.[hist]',
+ 'In 1887 Taiwan became a province of its own, and its first governor, Liu Mingchuan, made Taipei the temporary capital. He paved streets with stone, lit them with electricity for a while, and began a railway.[hist]']},
 {d:'1890s',t:'The railway, and a new empire',s:1904,p:[
- 'On 20 October 1891 the first station opened at Dadaocheng, on the new railway from Keelung.[tms] A wooden bridge, built two years earlier, carried the line across the Tamsui River.[tbr]',
- 'Four years later everything changed. In 1895 Taiwan passed from Qing to Japanese rule, and Taipei, now called Taihoku, became the colony’s capital.[hist] Resistance was quick to come: on New Year’s Day 1896, six Japanese teachers were killed at Zhishanyan, north of the city.[zhishan]'],
+ 'On 20 October 1891 the first station opened at Dadaocheng, on the new line from Keelung. A wooden bridge, built two years earlier, carried the rails over the Tamsui River to Sanchong, though floods kept breaking it.[tms][tbr][sanchong] Workers building the line found flakes of gold, and a rush into the northeastern hills began.[jiufen]',
+ 'Four years later everything changed. China ceded Taiwan to Japan. A republic was declared to resist, lasted twelve days, and collapsed into looting; leading men of Taipei sent an envoy to Keelung to ask the Japanese to come in and restore order.[jpn] Somewhere between 200,000 and 300,000 people fled the island that year.[jpn]',
+ 'Taipei, now called Taihoku, became the colony’s capital.[hist] Resistance went on: on New Year’s Day 1896, six Japanese teachers were killed at Zhishanyan, north of the city.[zhishan] Downriver, Tamsui still handled most of the island’s trade.[ntc]'],
  n:'The railway west of the river is approximate. The line was moved in 1901.'},
 {d:'1900s',t:'The wall comes down',s:1904,pop:[1905,74415],p:[
- 'The new rulers wanted streets, not walls. Demolition began in 1900, and by the end of 1904 almost the whole wall was gone; only four of the five gates were spared.[zhwall] In its place came a ring of wide, three-lane boulevards, finished in 1909.[zhwall]',
- 'The railway was moved too. In August 1901 a new main station opened on the spot where today’s stands, and so did the line to Tamsui.[tms][tam] That October a bridge across the Keelung River joined the city to the new Taiwan Grand Shrine, along a road that is now Zhongshan North Road.[meiji][shrine][shrroad]',
- 'This is also where our map gets sharper, because in 1904 surveyors drew the whole basin.[u1904]'],
- n:'From here on, roads and railways are traced from old maps.'},
+ 'The new rulers wanted streets, not walls. Demolition began in 1900, and by the end of 1904 almost the whole wall was gone; only four of the five gates were spared. In its place came a ring of wide, three-lane boulevards, finished in 1909.[zhwall]',
+ 'There were really three towns side by side. Officials from Japan lived in and around the old walls. Dadaocheng, the larger Chinese town, was where the tea merchants and the Europeans were. Bangka was the old port. Together they held more than 86,000 civilians, about one in six of them Japanese.[hist]',
+ 'The railway was moved, and in August 1901 a new main station opened where today’s stands, along with the line to Tamsui.[tms][tam] That October a bridge across the Keelung River joined the city to the new Taiwan Grand Shrine, along a road that is now Zhongshan North Road.[meiji][shrine][shrroad]',
+ 'In the hills to the northeast, Jiufen was booming. A visitor in 1903 said he had never seen so many houses in so small a space, with rivulets of water running past the doors.[jiufen] And in 1904 surveyors drew the whole basin, which is why this map suddenly gets sharper.[u1904]'],
+ n:'From here on, roads and railways in the old city are traced from old maps.'},
 {d:'1910s',t:'A capital in red brick',s:1904,p:[
  'Inside the vanished walls, a government quarter was going up. The Governor-General’s office, with its tall central tower, took from 1912 to 1919; it is the Presidential Office today.[pres] The museum in the park opened in its present building in 1915.[ntm]',
- 'There was more to do than govern. A zoo opened at Yuanshan in 1914,[zoo] and a winery that later became Huashan creative park started the same year.[hua] Out at Beitou, people soaked in a grand public bathhouse, built in 1913,[beitou] and from 1916 a branch railway took them there.[tam]'],
+ 'There was more to do than govern. A zoo opened at Yuanshan in 1914,[zoo] and a winery that later became Huashan creative park started the same year.[hua] Out at Beitou, people soaked in a grand public bathhouse, built in 1913,[beitou] and from 1916 a branch railway took them there.[tam]',
+ 'The hills paid for much of the empire’s ambition. Gold and copper came out of Jinguashi, and in 1918 a company was formed to dig the coal of Pingxi, deep in a valley that had no good road.[jing][pingxi]'],
  n:'No new survey of this decade is used. Built-up land is as of 1904.'},
 {d:'1920s',t:'Three towns become one city',s:1921,pop:[1920,162782],p:[
- 'On 1 October 1920, Bangka, Dadaocheng and the old walled town were officially joined as the city of Taihoku.[hist][zhtp] On the 1921 map they have already grown into one.[u1921]',
- 'A railway to Xindian opened in January 1921,[xdl] and in 1925 an iron bridge replaced the one that used to cross to the west bank.[tbr] In 1928 Taihoku Imperial University opened among the fields to the south. It is now National Taiwan University.[ntu]']},
-{d:'1930s',t:'Department stores and a great exhibition',s:1945,pop:[1935,274157],p:[
- 'The city had learned to shop. In December 1932 the Kikumoto Department Store opened, a few streets from the Governor-General’s office.[kiku] That same year planners drew up a new map of streets and parks for a far larger city.[zhtp]',
- 'In the autumn of 1935 the colonial government marked forty years of rule with an exhibition that ran for fifty days.[expo] A new public hall, now Zhongshan Hall, was finished the following year,[zsh] and in March 1936 an airfield opened at Matsuyama.[air] By then more than 270,000 people lived here.[zhtp]'],
+ 'On 1 October 1920, Bangka, Dadaocheng and the old walled town were officially joined as the city of Taihoku. The country around it, today’s New Taipei, became the rest of Taihoku Prefecture.[hist][ntc]',
+ 'Dadaocheng was where Taiwanese ideas caught fire. Liberal currents from Japan and the wider world set its intellectuals to launching a New Culture Movement that spread over the island.[zhdada]',
+ 'The rails reached further. A line to Xindian opened in January 1921,[xdl] and the Pingxi coal line that July.[pingxi] In 1924 the Yilan line was finished, round the northeast coast.[yilan] In 1925 an iron bridge replaced the old crossing to the west bank,[tbr] and in 1928 Taihoku Imperial University, now National Taiwan University, opened among the fields to the south.[ntu]']},
+{d:'1930s',t:'Department stores, theatres and a great exhibition',s:1945,pop:[1935,274157],p:[
+ 'The city had learned to shop and to go out. In December 1932 the Kikumoto Department Store opened near the Governor-General’s office.[kiku] Ximending, outside the old west gate, had become a street of theatres.[xmd] In Dadaocheng the Bolero restaurant opened in 1934, with a fine sound system and classical records.[zhdada]',
+ 'In the autumn of 1935 the colonial government marked forty years of rule with an exhibition that ran for fifty days.[expo] A new public hall, now Zhongshan Hall, was finished the following year,[zsh] and in March 1936 an airfield opened at Matsuyama.[air]',
+ 'War was coming closer. Japan was fighting in China from 1937 and turning Taiwan into a workshop and a base. By 1939 the island’s factories were producing more than its farms.[jpn] In the mountains, Jinguashi had become one of the empire’s largest sources of gold.[jing]'],
  n:'Built-up land and inner-city streets are from the 1945 city plan, the nearest one.'},
-{d:'1940s',t:'Bombs, surrender and 228',s:1945,p:[
- 'The war came from the air. On 31 May 1945, 117 American bombers struck the city. More than 3,000 people were killed, and the Governor-General’s office and Lungshan Temple were hit.[raid][lung] In October Japan’s forces in Taiwan surrendered in the public hall, and the Republic of China took over.[zsh]',
- 'Relief did not last. On 27 February 1947 agents beat a woman selling untaxed cigarettes outside the Tianma Tea House in Dadaocheng, and a bystander was shot dead. Protests spread across the island, and troops crushed them. A government commission later estimated that 18,000 to 28,000 people died; other estimates vary.[i228]',
- 'As the civil war in China was lost, the government moved here. On 7 December 1949 Taipei became its provisional capital.[hist]'],
+{d:'1940s',t:'Bombs, surrender, 228 and a government in flight',s:1945,p:[
+ 'The war came from the air. Families with children and old people were told to leave the crowded city, and factories were moved out to Xinzhuang.[raidzh][xzhuang] On 31 May 1945 more than a hundred American bombers struck. Over 3,000 people were killed, and the Governor-General’s office and Lungshan Temple were hit.[raid][lung] At Jinguashi, Allied prisoners of war were forced to work the mines, and many died.[jing]',
+ 'In October Japan’s forces in Taiwan surrendered in the public hall, and the Republic of China took over.[zsh] The prefecture around the city became Taipei County, run from Banqiao.[ntc]',
+ 'Relief did not last. On 27 February 1947 agents beat a woman selling untaxed cigarettes outside the Tianma Tea House in Dadaocheng, and a bystander was shot dead. Protests spread across the island, and troops crushed them. A government commission later estimated that 18,000 to 28,000 people died; other estimates vary.[i228] Martial law followed, and would last for 38 years.',
+ 'Then, as the civil war in China was lost, the government moved here, with soldiers, officials, their families and the treasures of the old capital. On 7 December 1949 Taipei became its provisional capital.[hist][retreat]'],
  n:'The 1945 plan covers the inner city only. Outside it, the survey view shows the 1921 map, faded.'},
-{d:'1950s',t:'A refuge, and a city under martial law',s:1945,pop:[1958,715000],p:[
- 'The newcomers needed somewhere to live. Military villages such as 44 South Village, started in 1948, filled up around the edges of the city.[v44] The population rose quickly, to 715,000 by 1958.[zhtp]',
- 'These were also fearful years. Under martial law, political prisoners were put to death on the riverbank at Machangding, now a memorial park.[mcd]',
+{d:'1950s',t:'A city of newcomers, under martial law',s:1945,pop:[1958,715000],pop2:[1955,638091],p:[
+ 'Where do you put a government and an army? Some newcomers took over Japanese houses. Many soldiers’ families went into military villages, meant to be temporary, with walls of mud and bamboo and roofs of straw. Across the island hundreds of them became permanent neighbourhoods with their own accents and cooking.[juan][v44]',
+ 'Across the Xindian River, Yonghe and Zhonghe were set aside for people evacuated from Taipei in case of air raids. Newcomers poured in: Zhonghe had about 20,000 people in 1946 and over 44,000 ten years later. In 1955 evacuees from the Dachen Islands arrived too.[zhg][yh] Others came from Burma, where life was turning hard for ethnic Chinese.[burma]',
+ 'These were fearful years. Under martial law, political prisoners were shot on the riverbank at Machangding, now a memorial park.[mcd]',
  'And the city began to stretch. Mayor Henry Kao widened Roosevelt Road and opened Nanjing East Road through the eastern fields.[kao]'],
- n:'No survey of this decade is used. Built-up land is as of 1945, so the city was larger than it looks here.'},
-{d:'1960s',t:'A million people, and a river is moved',s:1966,pop:[1966,1174883],p:[
- 'By 1966 Taipei had passed a million people.[zhtp] Along the railway, eight long buildings of shops, the Chunghwa Market, replaced the shacks in 1961,[chung] and in 1965 a new museum in the hills put the treasures of the Palace Museum on show.[npm]',
- 'Then engineers moved a river. Between 1964 and 1965 a new channel was cut for the Keelung River at Shilin, and the old bend was filled in. Jihe Road now follows the old bank.[keel] Watch for it on the map.',
- 'In 1967 Taipei became a special municipality, and the next year it took in six neighbouring districts, from Beitou to Muzha.[hist]']},
-{d:'1970s',t:'Boulevards and a freeway',s:1974,pop:[1975,2043318],p:[
- 'Two million people, and all of them on the move. The first section of the Sun Yat-sen Freeway opened in 1974,[fwy] and Dunhua and Ren’ai roads became the broad, leafy boulevards they are now.[kao]',
- 'In the east, the planned Minsheng Community had filled in beside the airport,[mins] and the Sun Yat-sen Memorial Hall opened in 1972.[sys] In 1976 planners turned to the land next door, and imagined a whole new downtown called Xinyi.[xinyi]',
- 'Few cities saved much. In 1977 a plan to widen Dihua Street threatened the old tea merchants’ houses. It would be fought for years.[zhdada]'],
- n:'Built-up land is approximate: the 1966 map, filled out from the 1974 aerial photo.'},
-{d:'1980s',t:'Trains go under, and people speak up',s:1974,pop:[1985,2507620],p:[
- 'The Chiang Kai-shek Memorial Hall opened in April 1980.[cks] Above the old canals and lanes, elevated expressways went up: Jianguo in 1982,[elev] and Xinsheng after it.',
- 'Below ground, a bigger job was under way. In 1989 the railway through the centre vanished into a tunnel, and the main station reopened above it.[under][tms] The old Tamsui line had run its last train in July 1988 to make way for a metro.[tam]',
- 'On 15 July 1987 martial law was lifted, after 38 years.[mlaw] A year later a campaign saved Dihua Street from the bulldozers.[zhdada]'],
- n:'Built-up land is approximate: the 1966 map, filled out from the 1974 aerial photo.'},
-{d:'1990s',t:'Wild lilies and the first metro',s:1974,pop:[1990,2719659],p:[
- 'In March 1990 thousands of students sat down in the square at the Chiang Kai-shek Memorial Hall and asked for democracy. They are remembered as the Wild Lily movement.[cks]',
+ n:'No survey of this decade is used. Built-up land in the old city is as of 1945, so it was larger than it looks here. Towns outside are approximate.'},
+{d:'1960s',t:'Factories, migrants and a river moved',s:1966,pop:[1966,1174883],pop2:[1965,1061552],p:[
+ 'By 1966 Taipei had passed a million people.[zhtp] Along the railway, where shacks had stood, eight long three-storey buildings opened in 1961 as the Chunghwa Market, with more than 1,600 tiny shops. People went there for radio parts, records, school uniforms, shoes and dumplings.[chung]',
+ 'Work was pulling people north from the farms of central and southern Taiwan. Many settled just over the river, in Sanchong, Zhonghe and Yonghe, and built temples to the gods of their home villages.[sanchong][zhg] Foreign firms set up assembly lines in the county: General Electric at Xindian in 1966, with other American electronics makers close behind.[ntc]',
+ 'Then engineers moved a river. Between 1964 and 1965 a new channel was cut for the Keelung River at Shilin and the old bend was filled in; Jihe Road follows the old bank.[keel] Watch for it on the map. In 1965 a museum in the hills put the treasures of the Palace Museum on show.[npm]',
+ 'In 1967 Taipei became a special municipality, and the next year it took in six neighbouring towns, from Beitou to Muzha.[hist]']},
+{d:'1970s',t:'Boulevards, apartments and a freeway',s:1974,pop:[1975,2043318],pop2:[1975,1629105],p:[
+ 'Two million people, and all of them on the move. The first section of the Sun Yat-sen Freeway opened in 1974,[fwy] and Dunhua and Ren’ai roads became the broad, leafy boulevards they are now.[kao] In the east, the planned Minsheng Community had filled in beside the airport, and the Sun Yat-sen Memorial Hall opened in 1972.[mins][sys]',
+ 'Across the rivers, farm towns turned into cities almost overnight. Banqiao was made a city in 1972. Builders put up great blocks of flats in Xinzhuang. Ethnic Chinese from Korea made a new home in Yonghe.[banqiao][xzhuang][yh]',
+ 'Old trades were fading. The mine at Jiufen shut in 1971, and the town was nearly forgotten.[jiufen] In 1977 a plan to widen Dihua Street threatened the old tea merchants’ houses. It would be fought for years.[zhdada]'],
+ n:'Built-up land is approximate: the 1966 map filled out from the 1974 aerial photo, and rough circles round the outer towns.'},
+{d:'1980s',t:'Trains go under, and people speak up',s:1974,pop:[1985,2507620],pop2:[1985,2663683],p:[
+ 'Around 1980 something quietly remarkable happened: Taipei County grew larger than the city it surrounds, with more than 2.2 million people.[ntc] Many crossed the bridges into Taipei each morning and went home at night.',
+ 'The city built upward and downward at once. Elevated expressways rose over the old canals, Jianguo in 1982 and Xinsheng after it.[elev] In 1989 the railway through the centre vanished into a tunnel, and the main station reopened above it.[under][tms] The old Tamsui line ran its last train in July 1988, to make way for a metro.[tam]',
+ 'In the Pingxi valley the coal mines closed and people left. The little railway nearly closed too, until residents fought to keep it.[pingxi]',
+ 'On 15 July 1987 martial law was lifted.[mlaw] A year later a campaign saved Dihua Street from the bulldozers.[zhdada] In 1989 the film A City of Sadness, set in Jiufen, broke the long silence about 228, and visitors began climbing to the old gold town again.[jiufen]'],
+ n:'Built-up land is approximate.'},
+{d:'1990s',t:'Wild lilies and the first metro',s:1974,pop:[1990,2719659],pop2:[1990,3048034],p:[
+ 'In March 1990 students sat down in the square at the Chiang Kai-shek Memorial Hall, wearing white lilies, and asked for real elections. Within days there were 22,000 of them. They are remembered as the Wild Lily movement.[wild]',
  'The city was being rearranged again. From 1991 to 1993 the Keelung River was straightened a second time, and its big loops near Songshan and Neihu disappeared.[keel] The Chunghwa Market came down in 1992,[chung] and a crowded settlement in Da’an was cleared for a forest park, which opened in 1994.[daan]',
- 'Then, on 28 March 1996, the first metro train ran to Muzha.[metro] By the end of 1999 lines reached Tamsui, Zhonghe, Xindian and City Hall.[mrtdates]'],
+ 'Then, on 28 March 1996, the first metro train ran to Muzha.[metro] By the end of 1999 lines reached Tamsui, Zhonghe, Xindian and City Hall,[mrtdates] and living across the river got a great deal easier.',
+ 'The county passed three million people in 1990 and kept growing.[ntc]'],
  n:'Rivers, parks and built-up land are from today’s map from here on.'},
-{d:'2000s',t:'The tallest tower in the world',s:1974,pop:[2000,2646474],p:[
+{d:'2000s',t:'The tallest tower in the world',s:1974,pop:[2000,2646474],pop2:[2000,3567896],p:[
  'On the last day of 2004, Taipei 101 opened in Xinyi, 508 metres tall. It was the world’s tallest building until 2009.[t101]',
- 'Old places found new uses. The winery at Huashan became a creative park in 2005,[hua] and in 2009 the lanes of Bopiliao were restored.[bopi] On the land the river had left behind, Neihu filled with technology companies.[keel][neihu]',
- 'High-speed trains reached the main station in March 2007,[tms] and in July 2009 the metro crossed to Neihu.[mrtdates]']},
-{d:'2010s',t:'Flowers, sunflowers and filled-in gaps',s:1974,pop:[2015,2704810],p:[
- 'The decade opened with a flower show, the international flora expo of 2010, whose grounds at Yuanshan are still a park.[flora] The tobacco factory in Songshan reopened as a creative park in 2011.[scp]',
+ 'Old places found new uses. The winery at Huashan became a creative park in 2005,[hua] and in 2009 the lanes of Bopiliao were restored.[bopi] On the land the river had left behind, Neihu filled with technology companies,[keel][neihu] and up the valley Xizhi, long plagued by floods until its levee was finished in 2002, did the same.[xzh]',
+ 'High-speed trains reached the main station in March 2007,[tms] and in July 2009 the metro crossed to Neihu.[mrtdates]',
+ 'Around Huaxin Street in Zhonghe, known as Burma Street, some 40,000 Chinese from Burma were living by 2008.[burma]']},
+{d:'2010s',t:'A new city around the old one',s:1974,pop:[2015,2704810],pop2:[2015,3970644],p:[
+ 'On 25 December 2010 Taipei County became a city in its own right, New Taipei, and its towns became 29 districts.[ntc] In May 2019 its population passed four million.[ntczh]',
+ 'The metro kept filling in the gaps: to Luzhou in 2010, to Xinzhuang in 2012, to Xinyi in 2013 and to Songshan in 2014.[mrtdates][metro] A line to Taoyuan airport opened in 2017,[xzhuang] and the first light rail ran at Tamsui at the end of 2018.[danhai]',
  'In the spring of 2014 students occupied the legislature for more than three weeks, in protest at a trade deal with China. It became known as the Sunflower movement.[sunf]',
- 'All the while the metro kept filling in the gaps: to Luzhou in 2010, to Xinyi in 2013 and to Songshan in 2014.[mrtdates][metro]']},
-{d:'2020s',t:'A dome, a globe and a city looking inward',s:1974,pop:[2020,2602418],p:[
- 'The Circular line opened in January 2020, looping around the city’s south and west.[metro] In 2022 the Performing Arts Center opened in Shilin, a theatre with a great sphere on its side.[tpac]',
- 'The Taipei Dome, begun in 2011 and stopped for years in 2015, finally opened in 2023.[dome] And in August 2026 the metro reached Guangci and Fengtian Temple, at the foot of the eastern hills.[metro]',
- 'Fewer people live in the city than in 1990.[zhtp] But look back to the first map, to a few villages beside three rivers, and everything else you see has been added since.']},
+ 'In August 2015 Typhoon Soudelor tore through Wulai, the mountain district where Atayal people live, wrecking hot spring hotels and moving the river’s course.[wulai]']},
+{d:'2020s',t:'One metropolis, two cities',s:1974,pop:[2020,2602418],pop2:[2020,4030954],p:[
+ 'The Circular line opened in January 2020, linking the ring of towns without going through the centre.[metro] In 2022 the Performing Arts Center opened in Shilin, a theatre with a great sphere on its side.[tpac] The Taipei Dome, begun in 2011 and stopped for years in 2015, finally opened in 2023.[dome]',
+ 'Light rail reached the Ankeng valley in Xindian in 2023,[ankeng] and on 30 June 2026 a new line ran out to Sanxia and Yingge, the pottery town.[sanying] In August 2026 the metro reached Guangci and Fengtian Temple, at the foot of the eastern hills.[metro]',
+ 'The city itself is emptying a little. In 2025, about 51,000 people moved into Taipei from elsewhere in Taiwan and 92,000 moved out. More than half of those leaving went to New Taipei.[yb] Yet each day the traffic flows back: New Taipei’s daytime population is more than 600,000 smaller than its night-time one.[ntczh]',
+ 'Look back to the first map, to a few villages beside three rivers, and everything else you see has been added since.']},
 ];
 // Lines: seg is [shape, first period, last period, style]. k: fwy, exp, art, loc, rail, metro, water, wall.
 const R=(id,n,zh,k,b,seg,w,r,x)=>({id,n,zh,k,b,seg,w,r,...x});
 const ROUTES=[
-{id:'city',n:'City limits today',zh:'臺北市界',k:'city',b:'A',seg:[['city',0,E]],w:'Today’s boundary, drawn in every period for comparison. It took this shape in 1968, when six districts joined. It is traced by eye, and its eastern and southern corners run off this map.',r:['osm','hist']},
+{id:'city',n:'Outer edge of New Taipei today',zh:'新北市界',k:'city',b:'A',seg:[['city',0,E]],w:'Today’s outer boundary of Taipei and New Taipei together, drawn in every period for comparison. Land outside it is faded.',r:['osm','ntc']},
+R('tpcity','Taipei city limits today','臺北市界','city','A',[['tp_city',0,E]],'Today’s boundary of Taipei City, which took this shape in 1968, when six towns joined. Everything around it is New Taipei.',['osm','hist']),
 R('wall','Taipei city wall','臺北城牆','wall','D',[['wall',3,4]],'Built between 1882 and 1884, with five gates. Demolition began in 1900 and was almost finished by the end of 1904, so it is drawn for the 1880s and 1890s. Today’s Zhonghua, Zhongxiao West, Zhongshan South and Aiguo West roads follow its line.',['walls','zhwall','u1904'],{short:'City wall'}),
 R('zsn','Zhongshan North Road','中山北路','art','D',[['zhongshan_n',5,E],['zhongshan_n2',5,E]],'The road to the Taiwan Grand Shrine, which opened in 1901. Officials and imperial envoys used it, and Crown Prince Hirohito drove along it in 1923.',['shrroad','shrine','u1904'],{short:'Zhongshan N Rd'}),
 R('ring','Ring boulevards','三線路','art','D',[['zhonghua',5,E],['zhongxiao_w',5,E],['zhongshan_s',5,E],['aiguo_w',5,E]],'Laid out where the city wall had stood and finished in 1909, with three lanes divided by trees. Now Zhonghua, Zhongxiao West, Zhongshan South and Aiguo West roads.',['zhwall','u1904'],{short:'Ring boulevard'}),
@@ -209,6 +267,24 @@ R('bl','Bannan line','板南線','metro','D',[['bl1',14,E],['bl2',15,E],['bl4',1
 R('y','Circular line','環狀線','metro','D',[['y1',17,E]],'Opened on 31 January 2020. Most of it is in New Taipei.',['metro','osm'],{colour:'#e0b800',key:'Yellow line',short:'Yellow line'}),
 R('canal','Xinsheng canal','堀川','water','A',[['canal_hori',8,11]],'A long drainage canal, drawn in blue on the 1945 plan. Xinsheng Road runs over it today. When each part was covered is not certain.',['u1945','a1974'],{short:'Canal'}),
 ];
+// ---------- beyond the old city: New Taipei's lines, from today's map ----------
+const NTS=(g,f,t=E,st)=>(NT.groups[g]||[]).map(k=>[k,f,t,st]),route=id=>ROUTES.find(r=>r.id===id);
+route('r').seg.push(...NTS('nt_red',14));route('bl').seg.push(...NTS('nt_blue',15));route('o').seg.push(...NTS('nt_orange',16));route('g').seg.push(...NTS('nt_green',14));route('y').seg.push(...NTS('nt_yellow',17));
+route('tamrail').seg.push(...NTS('nt_red',5,13));route('fwy1').seg.push(...NTS('nt_f1',12));
+ROUTES.push(
+R('west','West Coast railway','縱貫線','rail','A',NTS('nt_west',4),'The main line south-west through Banqiao, Shulin and Yingge, and east through Xizhi to Keelung. Drawn on today’s route, which differs in places from the line of the 1890s.',['hist','tms','osm'],{short:'West Coast line'}),
+R('yilanl','Yilan line','宜蘭線','rail','D',NTS('nt_yilan',7),'Built from 1917 and finished in 1924, up the Keelung River and round the northeast coast.',['yilan','osm'],{short:'Yilan line'}),
+R('pingxil','Pingxi line','平溪線','rail','D',NTS('nt_pingxi',7),'Opened in 1921 to carry coal out of the valley. When the mines closed in the 1980s residents fought to keep it.',['pingxi','osm'],{short:'Pingxi line'}),
+R('shenaol','Shen’ao line','深澳線','rail','A',NTS('nt_shenao',12),'A short coast branch from Ruifang. No opening date was checked, so the first period shown is an estimate.',['osm'],{short:'Shen’ao line'}),
+R('hsr','High-speed rail','高速鐵路','rail','D',NTS('nt_hsr',15),'High-speed trains reached Taipei main station in March 2007.',['tms','osm'],{short:'High-speed rail'}),
+R('fwy3','Freeway 3','國道三號','fwy','A',NTS('nt_f3',14),'The second north–south freeway. It is shown from the 1990s; exact opening dates of each part were not checked.',['osm','xdian'],{short:'Freeway 3'}),
+R('fwy5','Freeway 5','國道五號','fwy','A',NTS('nt_f5',15),'Through the mountains towards Yilan. The first period shown is an estimate.',['osm'],{short:'Freeway 5'}),
+...[['p1','Provincial Highway 1','台1線'],['p2','Provincial Highway 2','台2線'],['p3','Provincial Highway 3','台3線'],['p9','Provincial Highway 9','台9線']].map(([g,n,zh])=>R(g,n,zh,'art','A',NTS('nt_'+g,12),'A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.',['osm'],{short:'Highway '+g.slice(1)})),
+R('airport','Taoyuan Airport line','機場捷運','metro','D',NTS('nt_airport',16),'Opened in March 2017.',['xzhuang','osm'],{colour:'#8246af',key:'Airport line',short:'Airport line'}),
+R('danhail','Danhai light rail','淡海輕軌','metro','D',NTS('nt_danhai',16),'The first part opened in December 2018 and a second in November 2020.',['danhai','osm'],{colour:'#c8405a',key:'Danhai light rail',short:'Danhai LRT'}),
+R('ankengl','Ankeng light rail','安坑輕軌','metro','D',NTS('nt_ankeng',17),'Opened in February 2023.',['ankeng','osm'],{colour:'#a58b50',key:'Ankeng light rail',short:'Ankeng LRT'}),
+R('sanyingl','Sanying line','三鶯線','metro','D',NTS('nt_sanying',17),'Opened on 30 June 2026, to Sanxia and Yingge.',['sanying','osm'],{colour:'#4a8fb8',key:'Sanying line',short:'Sanying line'}),
+);
 // Places: id, name, Chinese name, kind, [lat,lon], first period, last period, text, sources, basis
 const M=(id,n,zh,c,at,f,t,w,r,b='D',x)=>({id,n,zh,c,at:P(...at),f,t,w,r,b,...x});
 const F={g:'faith',ic:'temple'};
@@ -282,6 +358,20 @@ M('flora','Taipei Expo Park','花博公園','green',[25.0702,121.5213],16,E,'Mai
 M('sunf','Legislative Yuan','立法院','gov',[25.04382,121.52103],11,E,'Taiwan’s parliament. Students occupied its chamber from 18 March to 10 April 2014, the Sunflower movement. The first period shown is an estimate.',['sunf'],'A'),
 M('dome','Taipei Dome','臺北大巨蛋','fun',[25.04239,121.55958],17,E,'Work began in 2011 and was halted in 2015. It opened in 2023.',['dome']),
 M('tpac','Taipei Performing Arts Center','臺北表演藝術中心','fun',[25.08511,121.52424],17,E,'Opened in July 2022, with a round theatre built into its side.',['tpac']),
+// New Taipei
+M('fort','Fort Santo Domingo','紅毛城','gov',[25.1753,121.4330],0,E,'The Spanish built a fort at the river mouth in 1629. The Dutch drove them out in 1642 and rebuilt on the site in 1644; that is the Red-Haired Fort.',['fort','tams']),
+M('tamsui','Tamsui port','淡水','shop',[25.1697,121.4390],2,8,'Opened to foreign trade in the early 1860s, it was where the north’s tea, camphor and visitors passed. By the 1890s it handled most of the island’s trade.',['tams','ntc']),
+M('oxford','Mackay’s mission school','牛津學堂','school',[25.1757,121.4345],3,E,'George Leslie Mackay arrived in 1872 and opened Oxford College here in 1882, then a girls’ school. It grew into today’s Aletheia University.',['mackay']),
+M('xzport','Xinzhuang old port','新莊老街','shop',[25.0335,121.4505],0,2,'The busiest inland port of the north before Bangka and Dadaocheng overtook it, as silt filled the river.',['xzhuang','sanchong']),
+M('lin','Lin Family Mansion and Garden','林本源園邸','town',[25.0110,121.4547],1,E,'Home of the rice-trading Lin family from 1851, once guarded by hundreds of militia. The garden is the most complete of Taiwan’s old Chinese gardens.',['lin']),
+M('zushi','Sanxia Zushi Temple','三峽祖師廟','faith',[24.9336,121.3702],1,E,'The temple of the old river town of Sanxia. The first period shown is an estimate.',['sanxia'],'A',F),
+M('yingge','Yingge pottery town','鶯歌','shop',[24.9543,121.3470],5,E,'Good local clay made Yingge Taiwan’s town of ceramics. The first period shown is an estimate.',['yt'],'A'),
+M('jiufen','Jiufen','九份','town',[25.1095,121.8443],4,E,'Gold was found nearby in 1890. The town boomed under Japanese rule, emptied after the mine shut in 1971, and came back to life after the 1989 film A City of Sadness.',['jiufen']),
+M('jingua','Jinguashi mines','金瓜石','work',[25.1070,121.8590],5,E,'Gold and copper mines, among the Japanese empire’s richest. From 1942 to 1945 Allied prisoners of war were forced to work here.',['jing']),
+M('pingxim','Pingxi coal valley','平溪','work',[25.0257,121.7385],6,E,'Coal was mined here from the Japanese era until the 1980s. The railway built for it is still running.',['pingxi']),
+M('burma','Burma Street','華新街','shop',[24.9925,121.5095],11,E,'The heart of Zhonghe’s community of Chinese from Burma, about 40,000 people in 2008.',['burma','zhg']),
+M('airforce','Sanchong Air Force Village','三重空軍一村','town',[25.0795,121.4935],10,E,'One of the military villages for families who came from the mainland, now kept as a culture park.',['sanchong'],'A'),
+M('wulaim','Wulai','烏來','town',[24.8636,121.5507],0,E,'An Atayal district in the southern mountains, known for its hot springs. The name comes from an Atayal phrase meaning hot and poisonous.',['wulai']),
 ];
 // Metro stations: one pin each, from the period the first line through it opened.
 for(const[name,zh,x,y,f,lines]of GEO.stations)MARKS.push({id:'st'+MARKS.length,n:name,zh,c:'rail',ic:'metro',g:'stations',at:[x,y],f,t:E,b:'D',w:'Metro station on the '+lines+'. Shown from the decade this stretch of line opened.',r:['metro','mrtdates','osm']});
@@ -289,16 +379,18 @@ for(const[name,zh,x,y,f,lines]of GEO.stations)MARKS.push({id:'st'+MARKS.length,n
 const SHEET={1904:['the 1904 survey','Topographic survey, 1904'],1921:['the 1921 survey','Topographic map, 1921'],1945:['the 1945 city plan','US Army city plan, 1945'],1966:['the 1966 map','City map, 1966'],1974:['the 1974 photo','Aerial photo, 1974']};
 const LAND={
 farm:{n:i=>i<5?'Paddy fields and open plain':'Farmland and open ground',c:'#efe3b0'},
+sea:{n:()=>'Sea',c:'#b7d5e6'},
 hills:{n:()=>'Hills',c:'#9dbf8f'},
 urban:{n:i=>i<3?'Market towns':'Built-up land',c:'#f1ad86'},
 park:{n:()=>'Parks and riverside green',c:'#a9d6a0'},
 airport:{n:i=>i<10?'Matsuyama airfield':'Songshan Airport',c:'#b9bdb6'},
 river:{n:()=>'River',c:'#8fc3e0'}};
 const landWhy=(c,i)=>({
+sea:['The coast on today’s map, used for every period.','A',['osm']],
 farm:['Everything that is not hill, water or town. The 1904 survey marks most of the plain as paddy fields.',i<5?'A':'S',['u1904']],
-hills:['Outlined from the wooded slopes on today’s map, and drawn the same in every period.','A',['osm']],
-urban:i<3?['Bangka, Dalongdong, Shilin and Xikou, and from the 1850s Dadaocheng and others. The outlines are traced from the 1904 survey.','A',['u1904','hist']]:
- i<5?['The river towns and, from 1884, the walled city. The outlines are traced from the 1904 survey.','A',['u1904','zhwall']]:
+hills:['The wooded slopes on today’s map, drawn the same in every period. Outside the old city they are the forests recorded in OpenStreetMap, so some hills may be missing.','A',['osm']],
+urban:i<3?['Bangka, Dalongdong, Shilin and Xikou, and from the 1850s Dadaocheng and others, traced from the 1904 survey. Towns outside today’s city are rough circles.','A',['u1904','hist']]:
+ i<5?['The river towns and, from 1884, the walled city, traced from the 1904 survey. Towns outside today’s city are rough circles.','A',['u1904','zhwall']]:
  i<7?['Streets and buildings on the 1904 survey.','S',['u1904']]:i<8?['Picked out by computer from the dense streets printed on the 1921 survey.','S',['u1921']]:
  i<11?['The town tint on the 1945 city plan. It covers the inner city only, and in the 1950s the real city was larger.','S',['u1945']]:
  i<12?['Picked out by computer from the dense blocks on the 1966 map.','S',['u1966']]:
@@ -309,26 +401,29 @@ river:[i<11?'The Tamsui, Xindian and Keelung rivers as surveyed in 1904. For ear
 // ---------- start ----------
 const B='#14609c',GRN='#2d5b28';
 HistoryMap.start({id:'taipei',title:'Taipei through time',place:'Taipei',startAt:8,STEPS,ROUTES,MARKS,SRC,GEO,
-frame:[0,0,1509,1760],homeBox:[390,640,1180,1400],allBox:[0,0,1509,1760],
+frame:NT.frame,sheetBox:[0,0,1509,1760],homeBox:[-420,-100,1620,2050],allBox:NT.frame,
+hoods:NT.districts.map(([n,zh,p,at])=>[n,p,'新北市'+zh+'. One of New Taipei’s 29 districts since 2010; before that a town or township of Taipei County.','D',[]]),
+extras:api=>MIG.draw(api,P),cards:MIG.cards,peopleExtra:MIG.panel,
 land:LAND,landWhy,markColours:{library:'#6b5a3a',market:'#8a4b9c'},pinNamesFrom:.5,mainRoad:'zsn',
 icons:{temple:'M8 0l1 2.200c2.600.300 5 1.300 7 .800c-.600 2-2.200 3-4 3.200V8h2l-.500 1.500H13V14h2v2H1v-2h2V9.500H2.500L2 8h2V6.200C2.200 6 .600 5 0 3c2 .500 4.400-.500 7-.800zM6.500 10v4h3v-4z',
  gate:'M1 1h14v2.500h-1.500V16H10v-5a2 2 0 00-4 0v5H2.500V3.500H1z',bridge:'M0 5c4-3 12-3 16 0v2.500h-1.500V13h-2V9.200a6 6 0 00-9 0V13h-2V7.500H0z',tower:'M7.500 0h1v2.500H10v3h1v3h1v3h1V16H3v-4.500h1v-3h1v-3h1v-3h1.500z',metro:'M4 1h8a2 2 0 012 2v8a2 2 0 01-2 2l1.500 2h-2L10 13H6l-1.500 2h-2L4 13a2 2 0 01-2-2V3a2 2 0 012-2zM4 4v4h8V4zM5 9.500a1 1 0 100 2a1 1 0 000-2zM11 9.500a1 1 0 100 2a1 1 0 000-2z'},
-keyPlaces:{temple:'Temple or shrine',gate:'City gate',bridge:'Bridge',tower:'Skyscraper',metro:'Metro station',town:'Quarter or old site',library:'Museum',crescent:'Mosque',air:'Airport',people:'People and events'},
+keyPlaces:{shop:'Port, market or old street',work:'Mine',school:'School',temple:'Temple or shrine',gate:'City gate',bridge:'Bridge',tower:'Skyscraper',metro:'Metro station',town:'Quarter or old site',library:'Museum',crescent:'Mosque',air:'Airport',people:'People and events'},
 places:[['Tamsui River',415,620,0,E,15,B],['Keelung River',800,655,0,10,14,B],['Keelung River',800,690,11,E,13,B],['Xindian River',600,1235,0,E,14,B],
  ['Bangka',432,1030,0,7,15,'#1b1a17'],['Dadaocheng',525,850,1,7,15,'#1b1a17'],['Dalongdong',540,705,0,7,13,'#1b1a17'],['Xikou',1120,935,0,7,13,'#1b1a17'],['Walled city',535,1035,3,4,14,'#1b1a17'],
  ['Taihoku',640,1030,5,9,20,'#1b1a17'],['Taipei',720,990,10,E,20,'#1b1a17'],['Shilin',640,500,0,E,14,'#1b1a17'],['Beitou',425,110,1,E,14,'#1b1a17'],['Jingmei',800,1590,1,E,13,'#1b1a17'],
  ['Guandu plain',230,180,0,E,14,'#6a5a1a'],['Dazhi',830,640,12,E,13,'#55534c'],['Neihu',1210,620,12,E,14,'#55534c'],['Nangang',1400,950,8,E,13,'#55534c'],['Xinyi',1020,1090,14,E,14,'#1b1a17'],['Muzha',1060,1600,12,E,13,'#55534c'],
  ['Sanchong',290,850,11,E,14,'#55534c'],['Banqiao',90,1210,11,E,14,'#55534c'],['Yonghe',510,1390,11,E,13,'#55534c'],['Shezi',430,500,11,E,13,'#55534c'],
- ['Yangmingshan foothills',1000,260,0,E,14,GRN],['Elephant Mountain',1180,1240,0,E,13,GRN]],
-landNames:/River|plain|foothills|Mountain/,
+ ['Yangmingshan foothills',1000,260,0,E,14,GRN],['Taiwan Strait',-1100,-1100,0,E,18,B],['Pacific Ocean',4300,300,0,E,18,B],
+ ...NT.districts.filter(d=>!['Sanchong','Banqiao','Yonghe'].includes(d[0])).map(([n,zh,p,at])=>[n,at[0],at[1],7,E,13,'#55534c']),['Sanchong',290,850,7,10,13,'#55534c'],['Banqiao',90,1210,7,10,13,'#55534c'],['Yonghe',510,1390,7,10,13,'#55534c'],['Elephant Mountain',1180,1240,0,E,13,GRN]],
+landNames:/River|plain|foothills|Mountain|Strait|Ocean/,
 until:b=>b===1?'the 1850s':b===2?'the 1870s':'',
 sheet:(i,sv)=>{const s=STEPS[i];return sv?(i<5?'No survey this early. Showing 1904.':SHEET[s.s][1]):s.d+', drawn from '+(i>13?'today’s map':SHEET[s.s][0])},
 how:{S:'Read from the old maps (1904, 1921, 1945 and 1966), the 1974 aerial photo and today’s map. The first date is the earliest map that shows it, so it may be older.',D:'Taken from the written sources listed on this card. The first date is when they say it opened or first appears.',A:'An estimate, or only partly documented. The text on this card says what is uncertain.'},
-pop:{years:[1875,2020],max:2900000,ticks:[1875,1920,1960,2000],last:'2.6m',label:y=>y===1875?'people in the town, about 1875':'people in '+y,none:'No reliable figure was found for these years. An estimate for 1875 gives about 38,000.',refs:()=>['zhtp']},
-layers:[['Map',[['land','Land and rivers',true],['ways','Roads, rail and metro',true],['names','Road names',true]]],['Places',[['marks','Landmarks',true],['faith','Temples and places of worship',true],['stations','Metro stations',false]]],['Boundaries',[['city','Show today’s city limits',true]]]],
-text:{axis:['1700s','1900s','1950s','2020s'],edgeHead:'Water and boundaries',edgeGroup:'City limits, wall and water',waterKey:'Canal',
- popNote:'Counts for the city limits of the time. The city grew in 1920, 1938 and 1968.',
- landNote:'Measured from the shapes on this map, inside today’s city outline. The far north and south-east of the city are off the map.',
+pop:{name:'Taipei and New Taipei population',other:{name:'New Taipei'},years:[1875,2020],max:4300000,ticks:[1875,1920,1960,2000],last:'Taipei 2.6m',label:y=>y===1875?'people in the town, about 1875':'people in '+y,none:'No reliable figure was found for these years. An estimate for 1875 gives about 38,000.',refs:()=>['zhtp','ntpop']},
+layers:[['Map',[['land','Land and rivers',true],['ways','Roads, rail and metro',true],['names','Road names',true]]],['Places',[['marks','Landmarks',true],['faith','Temples and places of worship',true],['stations','Metro stations',false]]],['Migration',[['moves','Who moved where',true]]],['Boundaries',[['city','Show today’s city limits',true],['hoods','New Taipei districts',false]]]],
+text:{axis:['1700s','1900s','1950s','2020s'],edgeHead:'Water and boundaries',edgeGroup:'Boundaries, wall and water',waterKey:'Canal',
+ popNote:'The solid line and the big number are Taipei City, within the limits of the time; it grew in 1920, 1938 and 1968. The dashed line is Taipei County, now New Taipei.',
+ landNote:'Taipei City only, measured from the shapes on this map. The far north and south-east of the city are not counted.',
  whenNote:'Something appears in the decade it opened, if a written source gives a date. Otherwise it appears in the decade of the first old map that shows it. Tap a row to find it on the map.',
  surveyed:'Seen on an old map or photo, and dated by the first one that shows it.',
- method:'Old maps of 1904, 1921, 1945, 1966 and 1974 from Academia Sinica were lined up with today’s OpenStreetMap to within about 20 to 60 metres. Rivers were traced from the 1904 survey and from today’s map. Built-up land was picked out by computer from the dense streets on each map, and by eye for the 1970s and 1980s, so its edges are good to roughly 100 to 200 metres. Roads follow today’s lines and were checked against each map. Railways were traced from the 1904 and 1921 surveys, and metro lines and stations follow OpenStreetMap. Hills are the same in every period. Only main roads are drawn. The history comes mostly from Wikipedia, in English and Chinese, and was not checked against archives. The old maps are licensed for non-commercial use (CC BY-NC, Academia Sinica). This is for exploring, not for legal or property use.'}});
+ method:'Old maps of 1904, 1921, 1945, 1966 and 1974 from Academia Sinica were lined up with today’s OpenStreetMap to within about 20 to 60 metres. Rivers were traced from the 1904 survey and from today’s map. Built-up land was picked out by computer from the dense streets on each map, and by eye for the 1970s and 1980s, so its edges are good to roughly 100 to 200 metres. Roads follow today’s lines and were checked against each map. Railways were traced from the 1904 and 1921 surveys, and metro lines and stations follow OpenStreetMap. Outside the old city, New Taipei’s coast, rivers, forests, railways and roads are today’s, from OpenStreetMap, and its towns before the 1990s are rough circles round each old centre: a guide to where growth happened, not a survey. The old maps shown in survey view cover the old city only. The migration arrows show direction, not routes. Hills are the same in every period. Only main roads are drawn. The history comes mostly from Wikipedia, in English and Chinese, and was not checked against archives. The old maps are licensed for non-commercial use (CC BY-NC, Academia Sinica). This is for exploring, not for legal or property use.'}});
