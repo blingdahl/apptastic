@@ -590,7 +590,7 @@ function resize(){
   for(const g of Object.values(groups))g.mat.resolution.set(innerWidth,innerHeight);
 }
 addEventListener('resize',resize);
-resize();setEx($('ex').value);goRegion('all',true);
+resize();setEx($('ex').value);goRegion('taipei',true);
 if(innerWidth<=640)$('side').classList.add('closed');
 
 const clock=new THREE.Clock();
