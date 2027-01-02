@@ -36,6 +36,9 @@ label.slider{display:block;margin-top:10px}
 label.slider input{width:100%}
 footer{margin-top:10px;font-size:11px;opacity:.6}
 a{color:#8cbcff}
+#where{margin:-4px 0 10px;font-size:12px}
+#where:empty{display:none}
+#where button{padding:0 6px}
 #info{right:10px;bottom:10px;width:260px;padding:12px;display:none}
 #info h3{margin:0;font-size:16px}
 #info p{margin:4px 0 0}
@@ -58,7 +61,9 @@ a{color:#8cbcff}
 <button id="tLabels" aria-pressed="true">Names</button>
 <button id="tGround" aria-pressed="true">Ground</button>
 <button id="tTop" aria-pressed="false">Top view</button>
+<button id="tMe" aria-pressed="false">My location</button>
 </div>
+<p id="where" role="status"></p>
 <div id="legend"></div>
 <label class="slider">Height exaggeration <b id="exVal"></b><input id="ex" type="range" min="1" max="40" value="14"></label>
 <footer>Route and station data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), <span id="built"></span>.
@@ -178,6 +183,58 @@ function layout(){
   if(selected)marker.position.copy(V(selected.x,selected.y,selected.h));
 }
 
+/* my location: drawn on the ground, never sent anywhere */
+const me=new THREE.Group();me.visible=false;scene.add(me);
+const meColor=0x2f9bff;
+const meDot=new THREE.Mesh(dot,new THREE.MeshBasicMaterial({color:meColor,depthTest:false,transparent:true}));
+const meRim=new THREE.Mesh(dot,new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false,transparent:true,opacity:.55}));
+meDot.renderOrder=3;meRim.renderOrder=2;
+const meArea=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshBasicMaterial({color:meColor,transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}));
+meArea.rotation.x=-Math.PI/2;
+me.add(meArea,meRim,meDot);
+const KX=111.32*Math.cos(23.8*Math.PI/180), KY=110.9;   // same projection as tools/build.py
+let watch=null, here=null, arrived=false;
+const far=km=>km<1?`${Math.round(km*100)*10} m`:`${km<10?km.toFixed(1):Math.round(km).toLocaleString('en')} km`;
+function say(text,action,fn){
+  $('where').textContent=text;
+  if(action){const b=document.createElement('button');b.textContent=action;b.onclick=fn;$('where').append(' ',b)}
+}
+function flyToMe(){
+  for(const b of $('regions').children)b.setAttribute('aria-pressed',false);
+  fly(V(here.x,here.y),4.5);
+}
+function located({coords}){
+  const {latitude:lat,longitude:lon,accuracy}=coords;
+  const x=(lon-121)*KX, y=(lat-23.8)*KY;
+  const km=s=>Math.hypot(s.x-x,s.y-y);
+  const near=D.stations.reduce((a,b)=>km(b)<km(a)?b:a);
+  if(lat<21.8||lat>25.4||lon<119.9||lon>122.1){
+    here=null;me.visible=false;arrived=false;
+    const rad=Math.PI/180, globe=s=>12742*Math.asin(Math.sqrt(Math.sin((s.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(s.lat*rad)*Math.sin((s.lon-lon)*rad/2)**2));   // great circle
+    say(`You're outside Taiwan, about ${far(Math.min(...D.stations.map(globe)))} from the nearest station, so you aren't shown on the map.`);
+    return;
+  }
+  here={x,y};me.visible=true;
+  for(const m of [meDot,meRim,meArea])m.position.set(x,0,-y);
+  meArea.scale.setScalar(Math.max(accuracy,1)/1000);
+  say(`Nearest station: ${near.name} ${near.zh}, ${far(km(near))} in a straight line (location accurate to ${far(accuracy/1000)}).`,'Show station',()=>select(near,true));
+  if(!arrived){arrived=true;flyToMe()}
+}
+function stopLocating(message=''){
+  if(watch!==null)navigator.geolocation.clearWatch(watch);
+  watch=null;here=null;arrived=false;me.visible=false;
+  $('tMe').setAttribute('aria-pressed',false);say(message);
+}
+$('tMe').onclick=()=>{
+  if(watch!==null)return stopLocating();
+  if(!navigator.geolocation)return say('This browser cannot share a location.');
+  $('tMe').setAttribute('aria-pressed',true);say('Finding your location…');
+  watch=navigator.geolocation.watchPosition(located,e=>{
+    if(e.code===1)stopLocating('Location permission was denied. Allow it for this site in your browser settings, then try again.');
+    else if(!here)say('Your location is not available yet. Still trying…');
+  },{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+};
+
 /* labels */
 const CITIES=[['taipei','Taipei 雙北'],['taoyuan','Taoyuan 桃園'],['taichung','Taichung 台中'],['kaohsiung','Kaohsiung 高雄']];
 const regionStations=r=>D.stations.filter(s=>r==='all'||lineById[s.line].region===r);
@@ -208,6 +265,7 @@ function drawLabels(){
   };
   const d=camera.position.distanceTo(controls.target);
   if(selected)put(V(selected.x,selected.y,selected.h),`${selected.name} ${selected.zh}`,'sel',true);
+  if(here)put(V(here.x,here.y),'You are here','sel',true);
   if(showLabels){
     if(d>70){
       for(const [r,name] of CITIES){const st=regionStations(r).filter(s=>groups[s.line].on);if(st.length)put(V(mean(st.map(s=>s.x)),mean(st.map(s=>s.y))),name,'city')}
@@ -350,6 +408,7 @@ renderer.setAnimationLoop(()=>{
     t.m.position.set(a[0]+(b[0]-a[0])*k,yOf(a[2]+(b[2]-a[2])*k),-(a[1]+(b[1]-a[1])*k));
     t.m.scale.setScalar(dotSize*.8);
   }
+  if(here){meDot.scale.setScalar(dotSize*1.5);meRim.scale.setScalar(dotSize*(2.3+.3*Math.sin(clock.elapsedTime*3)))}
   if(selected){marker.scale.setScalar(dotSize*2.4);marker.quaternion.copy(camera.quaternion)}
   renderer.render(scene,camera);
   drawLabels();
