@@ -16,7 +16,7 @@ const app=document.createElement('div');app.id='app';document.body.prepend(app);
 app.innerHTML=`<main id="stage">
   <div id="map" tabindex="0" role="application" aria-label="Map of ${C.place}. Drag to move, pinch or use plus and minus to zoom, arrow keys to pan.">
     <svg id="svg"><defs>
-      ${C.defs||''}<clipPath id="frame"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs><g id="world"><rect id="base" x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="#f8f2da" stroke="#1b1a17" stroke-width="3"/><image id="survey" x="${(C.sheetBox||C.frame)[0]}" y="${(C.sheetBox||C.frame)[1]}" width="${(C.sheetBox||C.frame)[2]-(C.sheetBox||C.frame)[0]}" height="${(C.sheetBox||C.frame)[3]-(C.sheetBox||C.frame)[1]}" preserveAspectRatio="none" hidden/><g clip-path="url(#frame)"><g id="land"></g><image id="elevimg" x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" preserveAspectRatio="none"${C.elev?` href="${C.elev}"`:''} style="display:none;pointer-events:none"/><g id="cityhit"></g><g id="water"></g><g id="ways"></g><g id="city"></g></g></g><g id="names"></g></svg>
+      ${C.defs||''}<clipPath id="frame"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs><g id="world"><rect id="base" x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="#f8f2da" stroke="#1b1a17" stroke-width="3"/><image id="survey" x="${(C.sheetBox||C.frame)[0]}" y="${(C.sheetBox||C.frame)[1]}" width="${(C.sheetBox||C.frame)[2]-(C.sheetBox||C.frame)[0]}" height="${(C.sheetBox||C.frame)[3]-(C.sheetBox||C.frame)[1]}" preserveAspectRatio="none" hidden/>${C.maps?'<g id="tiles"></g>':''}<g clip-path="url(#frame)"><g id="land"></g><image id="elevimg" x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" preserveAspectRatio="none"${C.elev?` href="${C.elev}"`:''} style="display:none;pointer-events:none"/><g id="cityhit"></g><g id="water"></g><g id="ways"></g><g id="city"></g></g></g><g id="names"></g></svg>
     <div id="pins"></div>
   </div>
   <div id="title"><h1>${esc(C.title)}</h1><p id="sheet"></p></div>
@@ -24,6 +24,7 @@ app.innerHTML=`<main id="stage">
   <details id="key"><summary>Map key</summary><ul id="keylist"></ul></details>
   <section id="card" hidden aria-live="polite"></section>
   <div id="toast" role="alert" hidden></div>
+  ${C.maps?'<p id="credit" hidden></p>':''}
 </main>
 <aside id="panel" aria-label="History and sources">
   <div id="tabs" role="tablist"><button role="tab" data-t="story" aria-selected="true">Story</button><button role="tab" data-t="when" aria-selected="false">What’s drawn when</button><button role="tab" data-t="src" aria-selected="false">Sources</button><button id="shut" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2"/></svg></button></div>
@@ -33,13 +34,13 @@ app.innerHTML=`<main id="stage">
   <div class="pane" id="t-when" role="tabpanel" hidden><p>${T.whenNote}</p><div class="axis">${T.axis.map(a=>`<span>${a}</span>`).join('')}</div><div id="gantt"></div></div>
   <div class="pane" id="t-src" role="tabpanel" hidden><h2>Where this comes from</h2><p style="margin-top:8px">Every line and area has one of three labels when you tap it.</p><ul class="story"><li><span class="basis">Surveyed</span> ${T.surveyed}</li><li><span class="basis">Documented</span> A written source gives the date.</li><li><span class="basis">Approximate</span> The date or the exact position is an estimate.</li></ul>
     <h3>How the shapes were made</h3><p>${T.method}</p>
-    <h3>Sources</h3><ol class="src" id="srcs"></ol><h3>Something not working?</h3><p class="note" style="margin:0">This copies a short technical report you can paste into a chat.</p><button class="btn" id="diag">Copy problem report</button></div>
+    ${C.maps?`<h3>Old maps</h3><p>${C.maps.intro||''}</p><ul class="maplist" id="maplist"></ul>`:''}<h3>Sources</h3><ol class="src" id="srcs"></ol><h3>Something not working?</h3><p class="note" style="margin:0">This copies a short technical report you can paste into a chat.</p><button class="btn" id="diag">Copy problem report</button></div>
 </aside>
 <footer id="dock">
   <button id="vbtn" aria-expanded="false" aria-controls="vpanel">Voice</button><div id="vpanel" role="group" aria-label="Narration voice and speed" hidden><div class="seg" id="voices"${C.recordings?'':' hidden'} role="group" aria-label="Narration voice"><button id="v-builtin" aria-pressed="true">Built-in</button><button id="v-kokoro" aria-pressed="false">Kokoro</button></div><select id="vname" aria-label="Voice and accent"></select><div class="seg" id="speeds" role="group" aria-label="Narration speed"><button data-v="0.8" aria-pressed="false">0.8×</button><button data-v="1" aria-pressed="true">1×</button><button data-v="1.25" aria-pressed="false">1.25×</button><button data-v="1.5" aria-pressed="false">1.5×</button></div></div>
   <div class="r1"><button id="play" aria-label="Play through time"><svg width="20" height="20" viewBox="0 0 20 20"><path id="pi" d="M5 2l13 8-13 8z" fill="currentColor"/></svg></button><div id="now"><b id="nd"></b><span id="nt"></span></div><button id="narrate" aria-pressed="false" aria-label="Narration: read each period aloud during play" title="Narration: read each period aloud during play"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8h3l5-4v14l-5-4H3z" fill="currentColor"/><path d="M14 8a4 4 0 010 6M16.5 5a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="more" aria-expanded="false">Story</button></div>
   <div class="r2"><div id="ticks"></div><div id="yt" hidden></div><input type="range" id="year" min="0" max="${E}" step="1" value="0" aria-label="Period"></div>
-  <div class="r3"><div class="seg" role="group" aria-label="Map style"><button id="m-drawn" aria-pressed="true">Drawn map</button><button id="m-survey" aria-pressed="false">Survey map</button></div><button class="laybtn" id="laybtn" aria-expanded="false" aria-controls="layers"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l7 4-7 4-7-4zM2 10l7 4 7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Layers</button></div>
+  <div class="r3"><div class="seg" role="group" aria-label="Map style"><button id="m-drawn" aria-pressed="true">Drawn map</button><button id="m-survey" aria-pressed="false">Survey map</button></div>${C.maps?'<label class="mapsel" id="mapwrap" hidden><span>Old map</span><select id="mapsel"></select></label>':''}<button class="laybtn" id="laybtn" aria-expanded="false" aria-controls="layers"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l7 4-7 4-7-4zM2 10l7 4 7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Layers</button></div>
   <div id="layers" role="group" aria-label="Map layers" hidden>${LAYERS.map(([h,ids])=>`<h3>${h}</h3>`+ids.map(([id,n,v])=>`<button class="chip" id="l-${id}" aria-pressed="${v}">${n}</button>`).join('')).join('')}<label class="op">Colour strength <input type="range" id="op" min="15" max="100" step="5" value="85"></label></div>
 </footer>`;
 const probs=[];
@@ -85,6 +86,10 @@ const at=m=>typeof m.at==='string'?GEO.pts[m.at]:m.at;
 // ---------- state ----------
 let i=C.startAt??0,mode='drawn',sel=null,timer=0,playing=false,tab='story',op=.85;const on={agri:false,land:true,ways:true,marks:true,names:true,city:true,elev:false,faith:true,photo:true,then:true,spots:true,hoods:false};for(const g of LAYERS)for(const[id,,v]of g[1])on[id]=v
 let k=1,tx=0,ty=0;
+// Old maps a page can offer per period (C.maps): live map tiles from the holder's server, or a saved sheet in the page's folder.
+const MAPS=C.maps,pickMap={};
+const mapsFor=n=>MAPS?(MAPS.by[n]||[]).map(id=>Object.assign({id},MAPS.list[id])):[];
+const mapNow=()=>{const l=mapsFor(i);return l.find(m=>m.id===pickMap[i])||l[0]||null};
 const SN=Object.fromEntries(SRC.map((s,n)=>[s[0],n+1]));
 const cite=r=>`<button class="cite" data-src="${r}" aria-label="Source ${SN[r]}">${SN[r]}</button>`;
 const withCites=t=>esc(t).replace(/\[(\w+)\]/g,(m,r)=>SN[r]?cite(r):m);
@@ -118,8 +123,10 @@ function draw(fade){
   const st=STEPS[i],L=GEO.land[GEO.landOf[i]],sv=mode==='survey';
   // survey map
   const im=$('survey');im.toggleAttribute('hidden',!sv);im.style.display=sv?'':'none';
-  const[sx,sy]=C.sheetShift&&C.sheetShift[st.s]||[0,0],sb=C.sheetBox||C.frame;im.setAttribute('x',sb[0]+sx);im.setAttribute('y',sb[1]+sy);
-  if(sv){const u=(window.SHEETS&&SHEETS[st.s])||`survey-${st.s}.webp`;if(im.getAttribute('href')!==u)im.setAttribute('href',u)}
+  const mp=sv&&MAPS?mapNow():null,sk=mp?mp.s:st.s,useImg=sv&&(!mp||!mp.url);if(sv&&!useImg){im.toggleAttribute('hidden',true);im.style.display='none'}
+  const[sx,sy]=C.sheetShift&&C.sheetShift[sk]||[0,0],sb=C.sheetBox||C.frame;im.setAttribute('x',sb[0]+sx);im.setAttribute('y',sb[1]+sy);
+  if(useImg){const u=(window.SHEETS&&SHEETS[sk])||(mp&&mp.img)||`survey-${sk}.webp`;if(im.getAttribute('href')!==u)im.setAttribute('href',u)}
+  if(MAPS)mapUi(mp);
   $('elevimg').style.display=on.elev?'':'none';
   // land
   let h='';if(on.land||on.agri){for(const c of Object.keys(LAND)){if(c===BASE){if(!sv)h+=`<rect class="area" data-land="${BASE}" x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="${LAND[BASE].c}" fill-opacity="${op*.55}"/>`;continue}
@@ -145,7 +152,7 @@ $('water').innerHTML=wa;$('ways').innerHTML=sideSvg()+sl+lo+hi+ht;
   // pins
   $('pins').innerHTML=MARKS.filter(m=>on[m.g||'marks']&&i>=m.f&&i<=m.t).map(m=>`<button class="pin ${m.g||''}${sel&&(sel.mark===m.id||m.sp!==undefined&&sel.spot===m.sp)?' sel':''}${keyHi?((m.ic||m.c)===keyHi?' lit':' dim'):''}" data-mark="${m.id}" style="--c:${MC[m.c]}" aria-label="${esc(m.n)}" title="${esc(m.n)}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icon(m)}" fill="#fff" fill-rule="evenodd"/></svg></i><span aria-hidden="true">${esc(m.n)}${m.ph&&m.ph.length&&m.g!=="photo"?`<svg class="cam" viewBox="0 0 16 16"><path d="${ICON.photo}" fill-rule="evenodd"/></svg>`:""}</span></button>`).join('');
   place();
-  $('sheet').textContent=C.sheet(i,sv);
+  $('sheet').textContent=sv&&mp?mp.y+': '+mp.n:C.sheet(i,sv);
   $('nd').textContent=st.d;$('nt').textContent=st.t;$('year').value=i;$('year').setAttribute('aria-valuetext',st.d+', '+st.t);
   $('keylist').innerHTML=keyRows(L);panelStory();panelWhen();if(sel)card();
 }
@@ -160,7 +167,7 @@ const PRI={fwy:0,exp:1,rail:2,lrt:2,art:3,water:4,loc:5,metro:1.5,wall:4};
 const nameOf=r=>C.roadName&&C.roadName(r,i)||r.short||r.n;
 function size(){const b=$('map').getBoundingClientRect();return[b.width,b.height]}
 function place(){
-  const[w,h]=size();$('world').setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`);
+  const[w,h]=size();$('world').setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`);if(MAPS)tilesSoon();
   const box=[],hitb=(x,y,a,b)=>box.some(q=>Math.abs(q[0]-x)<(q[2]+a)/2&&Math.abs(q[1]-y)<(q[3]+b)/2);
   const tl=$('title').getBoundingClientRect(),mb=$('map').getBoundingClientRect();box.push([tl.left-mb.left+tl.width/2,tl.top-mb.top+tl.height/2,tl.width,tl.height],[w-34,80,48,140],[60,h-34,110,48]);
   const pins=[...$('pins').children],ps=pins.map(e=>{const m=MARKS.find(m=>m.id===e.dataset.mark),q=at(m);return[e,tx+q[0]*k,ty+q[1]*k,m]});
@@ -319,17 +326,45 @@ function chips(){voiceList();for(const b of $('speeds').children)b.setAttribute(
 for(const l of LAYIDS)$('l-'+l).onclick=()=>{on[l]=!on[l];chips();draw()};
 for(const m of['drawn','survey'])$('m-'+m).onclick=()=>{mode=m;if(m==='survey'&&op>.5){op=.35;$('op').value=35}else if(m==='drawn'&&op<.6){op=.85;$('op').value=85}chips();draw()};
 $('op').addEventListener('input',e=>{op=e.target.value/100;draw()});
-$('survey').addEventListener('error',()=>{if(mode==='survey')oops('the '+STEPS[i].s+' map did not load. Check your connection and try again.')});
+$('survey').addEventListener('error',()=>{if(mode==='survey')oops('the '+(MAPS&&mapNow()?mapNow().y:STEPS[i].s)+' map did not load. Check your connection and try again.')});
 $('ticks').innerHTML='<i></i>'.repeat(N);
 $('diag').onclick=async()=>{const t=[C.title+', problem report',new Date().toISOString(),navigator.userAgent,`period ${STEPS[i].d}, ${mode}, zoom ${k.toFixed(2)}, window ${innerWidth}x${innerHeight}`,'layers '+JSON.stringify(on),probs.length?probs.join('\n'):'no errors recorded'].join('\n');try{await navigator.clipboard.writeText(t);$('diag').textContent='Copied'}catch(e){$('diag').textContent='Could not copy here'}setTimeout(()=>$('diag').textContent='Copy problem report',1800)};
 const ro=new ResizeObserver(()=>{document.documentElement.style.setProperty('--dock',$('dock').offsetHeight+'px');if(!ro.d){ro.d=1;fit()}else{lim();place()}popChart()});ro.observe($('stage'));
+// ---------- old maps ----------
+// Credit line, picker and tiles for the old map chosen for this period.
+function mapUi(mp){const l=mode==='survey'?mapsFor(i):[],w=$('mapwrap'),s=$('mapsel'),c=$('credit');
+  w.hidden=l.length<2;const o=l.map(m=>`<option value="${m.id}"${mp&&m.id===mp.id?' selected':''}>${esc(m.y+': '+m.n)}</option>`).join('');if(s.dataset.o!==o){s.innerHTML=o;s.dataset.o=o}
+  c.hidden=!mp;if(mp)c.innerHTML=`${esc(mp.y)} map: ${esc(mp.by)}. ${esc(mp.lic)}${mp.url?'. Shown live from '+esc(mp.host||'the holder’s server'):''} ${(mp.r||[]).map(cite).join('')}`;
+  tilesDraw()}
+let tq=0;const tilesSoon=()=>{if(!tq)tq=requestAnimationFrame(()=>{tq=0;tilesDraw()})};
+const R2=180/Math.PI,merc=p=>R2*Math.log(Math.tan(Math.PI/4+p/R2/2));let tileKey='',tileFail=0,tileOk=0;
+function tilesDraw(){const g=$('tiles');if(!g)return;const mp=mode==='survey'?mapNow():null;
+  if(!mp||!mp.url){if(g.firstChild)g.innerHTML='';tileKey='';return}
+  const[w,h]=size(),[W,NL,PD]=MAPS.frame,NM=merc(NL),dpr=Math.min(devicePixelRatio||1,2);
+  let x0=Math.max(-tx/k,X0),x1=Math.min((w-tx)/k,X1),y0=Math.max(-ty/k,Y0),y1=Math.min((h-ty)/k,Y1);
+  if(mp.box){const[a,b,c,d]=mp.box;x0=Math.max(x0,(a-W)*PD);x1=Math.min(x1,(c-W)*PD);y0=Math.max(y0,(NM-merc(d))*PD);y1=Math.min(y1,(NM-merc(b))*PD)}
+  if(x1<=x0||y1<=y0){g.innerHTML='';return}
+  let z=Math.max(mp.min||0,Math.min(mp.max||18,Math.round(Math.log2(PD*360*k*dpr/256)))),n,c0,c1,r0,r1;
+  for(;;){n=2**z;const col=u=>Math.floor((W+u/PD+180)/360*n),row=u=>Math.floor((180-NM+u/PD)/360*n);c0=col(x0);c1=col(x1);r0=row(y0);r1=row(y1);if((c1-c0+1)*(r1-r0+1)<=120||z<=(mp.min||0))break;z--}
+  const key=mp.id+'/'+z,tu=PD*360/n,have=new Map();
+  if(key!==tileKey){for(const e of g.querySelectorAll('image:not(.old)')){e.classList.add('old');setTimeout(()=>e.remove(),1500)}tileKey=key;tileFail=tileOk=0}
+  for(const e of g.querySelectorAll('image:not(.old)'))have.set(e.dataset.t,e);
+  const want=new Set(),ns='http://www.w3.org/2000/svg';
+  for(let c=c0;c<=c1;c++)for(let r=r0;r<=r1;r++){const t=c+'/'+r;want.add(t);if(have.has(t))continue;const e=document.createElementNS(ns,'image');
+    e.dataset.t=t;e.setAttribute('x',((c*360/n-180-W)*PD).toFixed(2));e.setAttribute('y',((NM-180+r*360/n)*PD).toFixed(2));e.setAttribute('width',(tu*1.004).toFixed(3));e.setAttribute('height',(tu*1.004).toFixed(3));e.setAttribute('preserveAspectRatio','none');
+    e.addEventListener('load',()=>{tileOk++});e.addEventListener('error',()=>{e.remove();if(++tileFail===6&&!tileOk&&mode==='survey')oops('the '+mp.y+' map did not load from '+(mp.host||'its server')+'. Check your connection, or pick another old map.')});
+    e.setAttribute('href',mp.url.replace('{z}',z).replace('{x}',c).replace('{y}',r));g.append(e)}
+  for(const[t,e]of have)if(!want.has(t))e.remove()}
+if(MAPS){$('mapsel').onchange=e=>{pickMap[i]=e.target.value;draw()};
+  const seen=new Map();STEPS.forEach((s,n)=>(MAPS.by[n]||[]).forEach(id=>{if(!seen.has(id))seen.set(id,[]);seen.get(id).push(s.d)}));
+  $('maplist').innerHTML=[...seen].map(([id,ds])=>{const m=MAPS.list[id];return`<li><b>${esc(m.y)}: ${esc(m.n)}</b>${m.zh?` <span lang="${C.altLang||'zh-Hant'}">${esc(m.zh)}</span>`:''}. ${esc(m.by)}. ${esc(m.lic)}. ${m.url?'Shown live from '+esc(m.host||'the holder’s server')+', not stored in this app.':'A copy is saved with this app.'} Offered for ${esc(ds.length>2?ds[0]+' to '+ds[ds.length-1]:ds.join(' and '))}. ${(m.r||[]).map(cite).join('')}</li>`}).join('')}
 // ---------- keep place when the page updates ----------
-const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({i,mode,on,tab,op,narrate}));
-function start(d){d=d||{};if(Number.isInteger(d.i)&&STEPS[d.i])i=d.i;if(d.mode==='survey')mode='survey';if(d.on)Object.assign(on,d.on);if(d.op)op=d.op;if(d.narrate&&tts)narrate=true;$('op').value=op*100;chips();draw();setTab(d.tab||'story')}
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({i,mode,on,tab,op,narrate,pickMap}));
+function start(d){d=d||{};if(Number.isInteger(d.i)&&STEPS[d.i])i=d.i;if(d.mode==='survey')mode='survey';if(d.on)Object.assign(on,d.on);if(d.op)op=d.op;if(d.narrate&&tts)narrate=true;if(d.pickMap)Object.assign(pickMap,d.pickMap);$('op').value=op*100;chips();draw();setTab(d.tab||'story')}
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 if(C.placesUrl)fetch(C.placesUrl).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{SPOTS=d;SPOTS.forEach((p,n)=>{if(p[0]==='park')return;const t=p[8]??E;if(MARKS.some(m=>m.c==='school'&&m.sp===undefined&&m.f<=t&&m.t>=p[2]&&Math.hypot(m.at[0]-p[3][0],m.at[1]-p[3][1])<25))return;MARKS.push({id:'sp'+n,sp:n,n:p[1],at:p[3],f:p[2],t,c:'school',g:'spots',w:p[5],b:p[6],r:p[7]})});go(i)}).catch(()=>oops('parks and schools did not load'));
 if(C.streetsUrl)fetch(C.streetsUrl).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{STREETS=d;draw()}).catch(()=>oops('the side streets did not load'));
-return window.__map=Object.assign(api,{STEPS,ROUTES,MARKS,SN,go,pick,focus,size});
+return window.__map=Object.assign(api,{STEPS,ROUTES,MARKS,SN,go,pick,focus,size,mapsFor,mapNow,pickMap});
 }
 return{start,ICON,projector};
 })();

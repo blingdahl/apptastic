@@ -140,3 +140,11 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 @media(max-width:899px){#app:has(#panel.open) #key{display:none}}
 #voices[hidden]{display:none}
 #card h2 span{font-weight:500;color:var(--mut)}
+
+/* old maps: picker, credit line and list (only on maps that pass C.maps) */
+.mapsel{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}.mapsel[hidden]{display:none}
+.mapsel select{min-height:42px;max-width:min(62vw,340px);border:1.5px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;padding:0 8px}
+#credit{position:absolute;right:12px;bottom:12px;max-width:min(360px,calc(100% - 190px));background:#fffe;color:#1b1a17;font-size:12px;line-height:1.35;padding:5px 8px;border-radius:4px;box-shadow:0 1px 4px #0003}
+#credit[hidden]{display:none}#credit .cite{font-size:11px}
+.maplist{display:grid;gap:8px;font-size:14px;line-height:1.4;margin:6px 0 10px}
+@media(max-width:899px){#app:has(#panel.open) #credit{display:none}}

@@ -134,3 +134,44 @@ sunf,"Sunflower Student Movement, Wikipedia",https://en.wikipedia.org/wiki/Sunfl
 fwy,"National Freeway 1, Wikipedia",https://en.wikipedia.org/wiki/National_Freeway_1,
 kao,"高玉樹, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E9%AB%98%E7%8E%89%E6%A8%B9,The mayor behind many of the wide roads.
 elev,"Taipei elevated roads, Taipei City Government",https://www-ws.gov.taipei/001/Upload/public/Attachment/17414333478.pdf,Opening dates of the elevated expressways.
+sinicalic,Licence for the Academia Sinica historical map tiles,https://iptt.sinica.edu.tw/shares/1121,Creative Commons Attribution-NonCommercial (CC BY-NC). This app is free and carries no ads.
+uddterms,"Taipei City history map tile service, terms (Chinese, PDF)",https://www.historygis.udd.gov.taipei/urban/map/doc/臺北市政府都市發展局WMTS圖磚服務介接說明.pdf,"The city lets other sites show its tiles from its own server. They may not be copied, passed on or downloaded in bulk, so this app only links to them."
+nlscterms,"NLSC map services, terms of use (Chinese)",https://maps.nlsc.gov.tw/pro/use_clause.jsp,Free to show with a credit to the source. No bulk downloading.
+m_udd,"Taipei City history maps, Department of Urban Development",https://www.historygis.udd.gov.taipei/urban/map/,"Aerial photos of the city from 1945 to 2025, lined up on today’s map by the city."
+m_emap,"Taiwan e-Map, National Land Surveying and Mapping Center",https://maps.nlsc.gov.tw/,Today’s streets and place names.
+m_photo,"National aerial photo mosaic, National Land Surveying and Mapping Center",https://maps.nlsc.gov.tw/,Today’s aerial photos of Taiwan.
+m_abm,"Qianlong-era Indigenous boundary map, reconstructed by Ke Zhiming and Chen Zhaoyong (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=tileserver&l=abm,A modern reconstruction of the 1700s line between Han settlement and Indigenous land.
+m1888,"Map of Taipei Prefecture, 1888, by Ozawa Tokuhei (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1888,The earliest known map of the walled city. Original at the Library of Congress.
+m1895,"Sketch of Taipei, Dadaocheng and Bangka, 1:4,000, 1895 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1895,"The three towns street by street, as the Japanese army found them."
+m1895b,"Map of the Taipei area, 1895 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1895b,Japanese army map of the basin at the handover.
+m1897a,"Plan of Taipei, Dadaocheng and Bangka, 1897 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1897a,The towns two years into Japanese rule.
+m1903,"Latest survey map of all Taipei, 1903 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1903,The city as the wall came down.
+m1905,"Taipei street-widening plan, 1905 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1905,The plan for new wide streets.
+m1907,"Full Taipei street-widening plan, 1907 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1907,"The widened plan, with Dadaocheng and Bangka."
+m1913,"Taipei flood map, 1913 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_10K_1913,How far the 1913 flood spread.
+m1914,"Taipei street map, 1914 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1914,Streets of the 1910s.
+m1916,"Taipei street plan, 1916 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1916,"Streets of the 1910s, a wider area."
+m1919,"Complete map of Taipei streets, 1919 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_10K_1919,The city at the end of the 1910s.
+m1922,"Taipei street map with the new district names, 1922 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1922c,The 1922 renaming into Japanese-style districts.
+m1927,"Taipei street map, 1927 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_13K_1927,The city in the late 1920s.
+m1928,"Map of shops and trades in Taipei, 1928 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1928,"Every shop and trade, building by building."
+m1932,"Plan of Taipei streets and parks, 1932 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1932,The 1932 city plan.
+m1935,"Taiwan Exposition guide map of Taipei, 1935 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1935c,The 1935 exhibition and the city around it.
+m1936,"Revised map of all Taipei, 1936 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1936,The whole city in the mid-1930s.
+m1937,"Taipei survey, 1:3,000, 1937 (Taipei Department of Urban Development, via Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_3K_1937,"The most detailed prewar map: buildings, lanes and field lines."
+m1944t,"Topographic map revised from aerial photos, 1:25,000, 1944 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=tileserver&l=JM25K_1944,The basin just before the air raids.
+m1944a,"US aerial photos of Taipei, 1944 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_aerialphoto_1944,Wartime photos of the city.
+m194503,"US aerial photos of Taipei, 13 March 1945 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_aerialphoto_194503,The city before the May 1945 raid.
+m194506,"US aerial photos of Taipei, 17 June 1945 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_aerialphoto_194506,The city after the May 1945 raid.
+m1947,"Taipei zoning plan, 1947 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_15K_1947,The first postwar plan.
+m1955,"Topographic map of Taiwan Province, 1:25,000, 1955 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=tileserver&l=TM25K_1955,The basin in the 1950s.
+m1956,"Taipei road system plan, 1956 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_12K_1956,The planned road network.
+m1957,"Taipei street map, 1957 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1957,Streets of the 1950s.
+m1968,"Taipei street map, 1968 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_15K_1968,The city as it grew in 1968.
+m1976,"Taipei street map, 1976 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_17.5K_1976,Streets of the 1970s.
+m1980,"Aerial photos of Taipei, 1980 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_aerialphoto_1980,The city in 1980.
+m1980ai,"Aerial photos of Taipei, 1980s, coloured by computer (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_aerialphoto_1980_AI,Black-and-white photos with colour added by a computer program.
+m1983,"Map of Taipei’s districts, 1983 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_1983,The districts before the 1990 merger.
+m1989,"Topographic map, 1:25,000, first edition, 1989 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=tileserver&l=TM25K_1989,The basin at the end of the 1980s.
+m1995,"Taipei street map, 1995 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_20K_1995,Streets of the 1990s.
+m2003,"Aerial photos of Taipei, 2003 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_aerialphoto_2003,The city in 2003.

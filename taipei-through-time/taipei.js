@@ -414,7 +414,9 @@ river:[i<11?'The Tamsui, Xindian and Keelung rivers as surveyed in 1904. For ear
 // ---------- start ----------
 const B='#14609c',GRN='#2d5b28';
 for(const m of MARKS)if(PHOTOS[m.id])m.ph=PHOTOS[m.id];
+SRC.push(...MAP_SRC);
 HistoryMap.start({id:'taipei',title:'Taipei through time',place:'Taipei',startAt:8,STEPS,ROUTES,MARKS,SRC,GEO,
+maps:MAPS,
 frame:NT.frame,sheetBox:[0,0,1509,1760],homeBox:[-420,-100,1620,2050],allBox:NT.frame,
 hoods:NT.districts.map(([n,zh,p,at])=>[n,p,'新北市'+zh+'. One of New Taipei’s 29 districts since 2010; before that a town or township of Taipei County.','D',[]]),
 extras:api=>MIG.draw(api,P),cards:MIG.cards,peopleExtra:MIG.panel,

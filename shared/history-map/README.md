@@ -49,6 +49,25 @@ Periods are numbered from 0. Every "from" and "to" below is a period number, bot
 
 Optional: `sheetBox` (where the old maps sit, if they cover only part of the frame), `sheetShift` (`{1899: [26, -32]}` moves one old map to line it up, in map units), `peopleExtra(api, cite)` (HTML under the population chart), `pop.other` with `pop2` on each step (a second place on the chart, dashed), `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
 
+## Old maps by period
+
+`maps` (optional) lets the "Survey map" view offer several old maps for each period, with a picker, a credit line on the map and a list in the Sources tab. Without it, the view shows `survey-<s>.webp` as before, so Mountain View is unchanged.
+
+```js
+maps: {
+  frame: [west, north, unitsPerDegree],   // the same numbers given to HistoryMap.projector
+  by: [['t1888', 's1904'], ...],          // for each period, map ids, first choice first
+  intro: 'Text above the list in the Sources tab',
+  list: {
+    t1888: {y: '1888', n: 'Map of Taipei Prefecture', zh: '臺北府之圖', by: 'holder', lic: 'licence', r: ['sourceId'],
+            url: 'https://.../{z}/{x}/{y}.png', host: 'who serves it', max: 17, box: [west, south, east, north]},
+    s1904: {y: '1904', n: 'Saved copy', img: 'survey-1904.webp', s: 1904, by: 'holder', lic: 'licence', r: ['sourceId']},
+  },
+}
+```
+
+A map with `url` is drawn live from Web Mercator (EPSG:3857) tiles, `{z}/{x}/{y}` in any order, only inside `box` and never past `max`. Use this for maps whose terms allow showing but not copying. A map with `img` is a saved sheet in the page's folder, lined up with `sheetBox` and `sheetShift[s]`.
+
 For drawings of your own, `extras(api)`, `waysExtra(api)` and `waterExtra(api)` return SVG. `api` gives the current state (`i`, `on`, `sel`, `mode`, `k`, `G`) and a few helpers. Give a shape `data-mark="id"` to open a place, or `data-x="kind:3"` to open `cards.kind(3)`.
 
 ## Narration

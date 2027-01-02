@@ -11,6 +11,7 @@ To run it locally, serve the repo root (not this folder, because the map engine 
 - `shapes.js`: the shapes: lines, rivers, hills, built-up land by period, metro stations (made by `tools/build_shapes.py`)
 - `newtaipei.js`: New Taipei's coast, rivers, hills, towns, boundaries and lines (made by `tools/build_newtaipei.py` from OpenStreetMap)
 - `migration.js`: who moved where (yearly totals, origins and destinations, movements from the Stone Age on) and who ruled
+- `maps.js`: the old maps offered for each period in the survey view, best first, with their holders, licences and sources. Most are shown live from Academia Sinica, Taipei City or NLSC, because their terms allow showing them but not copying them here.
 - `photos.js`, `photos/`: pictures for the place cards, resized from Wikimedia Commons. Author and licence are shown on each card and listed in `data/pictures.csv`.
 - `survey-*.webp`: the old maps, lined up with the drawn map
 - `data/`: readable lists of places, lines, population and sources. Run `node tools/export_data.js` after changing `taipei.js`. It also stops with an error if a citation points at a source that is not listed.
@@ -30,6 +31,10 @@ To run it locally, serve the repo root (not this folder, because the map engine 
 
 ## Credits and licences
 
-- Old maps of 1904, 1921, 1945, 1966 and 1974: Center for GIS, RCHSS, Academia Sinica, from [Taipei historical maps](https://gis.sinica.edu.tw/taipei/), [CC BY-NC](https://iptt.sinica.edu.tw/shares/1121). They may not be used commercially. They have been cropped, joined and resized, and the 1945 sheet is laid over a faded 1921 one.
+- Old maps in the survey view: each one's holder and licence are on the map and listed in the Sources tab and `data/old_maps.csv`.
+  - Academia Sinica, Center for GIS, RCHSS: [Taipei](https://gis.sinica.edu.tw/taipei/) and Taiwan historical map tiles, [CC BY-NC](https://iptt.sinica.edu.tw/shares/1121), shown live.
+  - Taipei City Government, Department of Urban Development: city aerial photos 1945 to 2025, shown live from the city's server and not copied, as its [tile service terms](https://www.historygis.udd.gov.taipei/urban/map/doc/臺北市政府都市發展局WMTS圖磚服務介接說明.pdf) require.
+  - National Land Surveying and Mapping Center: today's e-Map and aerial photos, shown live with credit, under its [terms](https://maps.nlsc.gov.tw/pro/use_clause.jsp).
+- Saved old maps of 1904, 1921, 1945, 1966 and 1974 (the ones that work offline): Center for GIS, RCHSS, Academia Sinica, from [Taipei historical maps](https://gis.sinica.edu.tw/taipei/), [CC BY-NC](https://iptt.sinica.edu.tw/shares/1121). They may not be used commercially. They have been cropped, joined and resized, and the 1945 sheet is laid over a faded 1921 one.
 - Today's roads, rivers, parks, metro and place positions: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 - Migration counts: Taipei City Statistical Yearbook, and the Department of Household Registration (Open Government Data License).
