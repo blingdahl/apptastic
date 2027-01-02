@@ -340,8 +340,9 @@ let tq=0;const tilesSoon=()=>{if(!tq)tq=requestAnimationFrame(()=>{tq=0;tilesDra
 const R2=180/Math.PI,merc=p=>R2*Math.log(Math.tan(Math.PI/4+p/R2/2));let tileKey='',tileFail=0,tileOk=0;
 function tilesDraw(){const g=$('tiles');if(!g)return;const mp=mode==='survey'?mapNow():null;
   if(!mp||!mp.url){if(g.firstChild)g.innerHTML='';tileKey='';return}
-  const[w,h]=size(),[W,NL,PD]=MAPS.frame,NM=merc(NL),dpr=Math.min(devicePixelRatio||1,2);
-  let x0=Math.max(-tx/k,X0),x1=Math.min((w-tx)/k,X1),y0=Math.max(-ty/k,Y0),y1=Math.min((h-ty)/k,Y1);
+  const[w,h]=size(),[W,NL,PD]=MAPS.frame,NM=merc(NL),dpr=Math.min(devicePixelRatio||1,2),[sx,sy]=mp.shift||[0,0];
+  g.setAttribute('transform',sx||sy?`translate(${sx} ${sy})`:'');
+  let x0=Math.max(-tx/k,X0)-sx,x1=Math.min((w-tx)/k,X1)-sx,y0=Math.max(-ty/k,Y0)-sy,y1=Math.min((h-ty)/k,Y1)-sy;
   if(mp.box){const[a,b,c,d]=mp.box;x0=Math.max(x0,(a-W)*PD);x1=Math.min(x1,(c-W)*PD);y0=Math.max(y0,(NM-merc(d))*PD);y1=Math.min(y1,(NM-merc(b))*PD)}
   if(x1<=x0||y1<=y0){g.innerHTML='';return}
   let z=Math.max(mp.min||0,Math.min(mp.max||18,Math.round(Math.log2(PD*360*k*dpr/256)))),n,c0,c1,r0,r1;
@@ -353,7 +354,7 @@ function tilesDraw(){const g=$('tiles');if(!g)return;const mp=mode==='survey'?ma
   for(let c=c0;c<=c1;c++)for(let r=r0;r<=r1;r++){const t=c+'/'+r;want.add(t);if(have.has(t))continue;const e=document.createElementNS(ns,'image');
     e.dataset.t=t;e.setAttribute('x',((c*360/n-180-W)*PD).toFixed(2));e.setAttribute('y',((NM-180+r*360/n)*PD).toFixed(2));e.setAttribute('width',(tu*1.004).toFixed(3));e.setAttribute('height',(tu*1.004).toFixed(3));e.setAttribute('preserveAspectRatio','none');
     e.addEventListener('load',()=>{tileOk++});e.addEventListener('error',()=>{e.remove();if(++tileFail===6&&!tileOk&&mode==='survey')oops('the '+mp.y+' map did not load from '+(mp.host||'its server')+'. Check your connection, or pick another old map.')});
-    e.setAttribute('href',mp.url.replace('{z}',z).replace('{x}',c).replace('{y}',r));g.append(e)}
+    e.setAttribute('href',mp.url.replace('{z}',z).replace('{x}',c).replace('{y}',r).replace('{bbox}',()=>{const m=40075016.686/n,L=-20037508.343;return[L+c*m,-L-(r+1)*m,L+(c+1)*m,-L-r*m].map(v=>v.toFixed(1)).join(',')}));g.append(e)}
   for(const[t,e]of have)if(!want.has(t))e.remove()}
 if(MAPS){$('mapsel').onchange=e=>{pickMap[i]=e.target.value;draw()};
   const seen=new Map();STEPS.forEach((s,n)=>(MAPS.by[n]||[]).forEach(id=>{if(!seen.has(id))seen.set(id,[]);seen.get(id).push(s.d)}));

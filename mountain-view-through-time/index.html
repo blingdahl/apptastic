@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mountain View through time</title>
-<meta name="claude:search" content="Interactive historical map of Mountain View, California, from the 1770s to the 2020s. Slide or play through 18 periods to see roads, railroads, creeks, marsh, orchards, built-up land and landmarks appear and disappear. Switch to original USGS survey maps from 1899 to 1991. Tap any line, area or landmark to see why it is drawn then, with cited sources.">
+<meta name="claude:search" content="Interactive historical map of Mountain View, California, from the 1770s to the 2020s. Slide or play through 18 periods to see roads, railroads, creeks, marsh, orchards, built-up land and landmarks appear and disappear. Switch to original USGS survey maps from 1897 to 1997, or aerial photos from 2005 on, with several maps to pick from in most periods. Tap any line, area or landmark to see why it is drawn then, with cited sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/history-map/history-map.css">
+<link rel="stylesheet" href="../shared/history-map/history-map.css?v=20270102c">
 </head>
 <body>
-<script src="../shared/history-map/history-map.js"></script>
+<script src="../shared/history-map/history-map.js?v=20270102c"></script>
+<script src="maps.js?v=20270102c"></script>
 <script>
 // Everything about Mountain View: shapes, periods, lines, places and sources.
 // The map itself (drawing, panning, cards, timeline, narration) is in ../shared/history-map/.
@@ -730,8 +731,10 @@ wa+=`<g pointer-events="none" transform="translate(26 -32)">`+fan(443,1074,[[442
 return wa};
 MARKS.push({"id": "sv_whis", "n": "Whisman School", "at": [725, 478], "f": 9, "t": 10, "c": "school", "r": ["u1943", "u1953"], "b": "A", "w": "The 1943 and 1953 survey maps label a Whisman school here, on Stierlin Road. The position is read from the map, and opening and closing dates were not checked."},{"id": "sv_dana", "n": "Dana Street School", "at": [657, 1022], "f": 10, "t": 10, "c": "school", "r": ["u1953"], "b": "A", "w": "Labelled on the 1953 survey map. The position is read from the map, and opening and closing dates were not checked."},{"id": "sv_high", "n": "Highway School", "at": [750, 1260], "f": 10, "t": 10, "c": "school", "r": ["u1953"], "b": "A", "w": "Labelled on the 1953 survey map, beside El Camino Real. The position is read from the map, and opening and closing dates were not checked."},{"id": "sv_carm", "n": "Carmel School", "at": [672, 1725], "f": 11, "t": 12, "c": "school", "r": ["u1961"], "b": "A", "w": "A Los Altos School District school, labelled on the 1961 and 1973 survey maps. The position is read from the map, and opening and closing dates were not checked."},{"id": "sv_ramon", "n": "San Ramon School", "at": [501, 691], "f": 11, "t": 13, "c": "school", "r": ["u1961"], "b": "A", "w": "Labelled on the 1961, 1973 and 1981 survey maps. The position is read from the map, and opening and closing dates were not checked."},{"id": "sv_holy", "n": "Holy Cross High School", "at": [537, 1251], "f": 11, "t": 13, "c": "school", "r": ["u1961"], "b": "A", "w": "Labelled on the 1961, 1973 and 1981 survey maps. The position is read from the map, and opening and closing dates were not checked."});
 {const c=GEO.city[0],xs=c.map(q=>q[0]),ys=c.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+SRC.push(...MAP_SRC);
 HistoryMap.start({id:'mv',title:'Mountain View through time',place:'Mountain View',startAt:9,STEPS,ROUTES,MARKS,SRC,GEO,
  recordings:{British:{bf_emma:'Emma (female)',bm_george:'George (male)'},American:{af_heart:'Heart (female)',am_michael:'Michael (male)'}},
+ maps:MAPS,
  frame:[-300,-960,1640,2212],sheetShift:{1899:[26,-32]},homeBox:[x0,70,x1,y1],allBox:[x0,y0,x1,y1],
  land:LAND,fill:FILL,landWhy,agri:['orchard','office'],elev:'elev-1943.webp',placesUrl:'places.json',streetsUrl:'streets.json',
  then:{shapes:THEN,notes:THENNOTE,until:14},hoods:HOODS,extras,waterExtra,

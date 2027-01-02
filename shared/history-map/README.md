@@ -66,7 +66,7 @@ maps: {
 }
 ```
 
-A map with `url` is drawn live from Web Mercator (EPSG:3857) tiles, `{z}/{x}/{y}` in any order, only inside `box` and never past `max`. Use this for maps whose terms allow showing but not copying. A map with `img` is a saved sheet in the page's folder, lined up with `sheetBox` and `sheetShift[s]`.
+A map with `url` is drawn live from Web Mercator (EPSG:3857) tiles, `{z}/{x}/{y}` in any order, only inside `box` and never past `max`. For an ArcGIS image or map server that has no tiles, put `{bbox}` in an `exportImage` or `export` address instead, with `bboxSR=3857&imageSR=3857&size=256,256`: it becomes each tile's corners in metres. `shift: [x, y]` moves a live map by that many map units, like `sheetShift` does for a saved one. Use this for maps whose terms allow showing but not copying. A map with `img` is a saved sheet in the page's folder, lined up with `sheetBox` and `sheetShift[s]`.
 
 For drawings of your own, `extras(api)`, `waysExtra(api)` and `waterExtra(api)` return SVG. `api` gives the current state (`i`, `on`, `sel`, `mode`, `k`, `G`) and a few helpers. Give a shape `data-mark="id"` to open a place, or `data-x="kind:3"` to open `cards.kind(3)`.
 
