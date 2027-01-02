@@ -28,7 +28,7 @@ for n in ['Cooper Park','Crittenden School Park','Cuesta Park','Fairmont Park','
 P['Rengstorff Park']=[10,'Began as the city Recreation Center park; its pool opened in 1959. It was renamed Rengstorff Park in 1970. The 1961 survey prints “Recreation Center” here.','D',['mvha','u1961']]
 P['Eagle Park']=[13,'Laid out on the old high school campus, which was demolished in 1987.','D',['mvha','u1991']]
 P['Shoreline Park']=[13,'Opened in 1983, mostly over a closed landfill.','D',['shore']]
-# ---- documented opening dates (research of 1 January 2027) ----
+# ---- documented opening dates (research of January 1, 2027) ----
 def D(period,text,src,b='D'): return [period,text,b,src]
 PLAN='The district’s 2010 facilities plan says '
 LASD='The Los Altos School District’s history '
@@ -38,7 +38,7 @@ DOC={
  "The Girls' Middle":D(16,'The school moved to Palo Alto in 2011 from its first campus in Mountain View.',['gms']),
  'Waldorf School':D(17,'No opening year was found for this site.',['osm'],'A'),
  'Mountain View Los Altos Adult':D(14,HS+'gives 1991 as the year the adult education centre opened.',['mvlamp']),
- 'Stevenson PACT':D(11,'A school campus was built here in 1964 and later rented to the YMCA as a preschool. The PACT program moved in from Castro on 25 August 2009, and new buildings followed in 2018.',['sfip','pact','mfp']),
+ 'Stevenson PACT':D(11,'A school campus was built here in 1964 and later rented to the YMCA as a preschool. The PACT program moved in from Castro on August 25, 2009, and new buildings followed in 2018.',['sfip','pact','mfp']),
  'Benjamin Bubb':D(10,PLAN+'Bubb was built in 1953. It is first printed on the 1961 survey.',['sfip','u1961']),
  'Mariano Castro':D(9,'The campus that Mistral and Castro now share was built in 1947. It opened in 1948 as Escuela Avenue School and was renamed for Mariano Castro in 1959. The present Castro buildings date from 2018.',['mfp','cpark']),
  'Crittenden Middle':D(9,PLAN+'the campus was built in 1948.',['sfip']),
@@ -79,7 +79,7 @@ DOC={
  'Homestead':D(11,'Opened in 1962, according to a search summary of the high school district’s history page.',['fuhsd'],'A'),
 }
 PDOC={'Pioneer Park':D(11,'The Mountain View Cemetery was turned into Pioneer Memorial Park in 1966.',['mvtl']),
- 'Heritage Park':D(16,'Dedicated on 10 December 2016.',['jlee'])}
+ 'Heritage Park':D(16,'Dedicated on December 10, 2016.',['jlee'])}
 places=json.load(open('wide/places.preclick.json'))
 for p in places:
     kind,name=p[0],p[1]
