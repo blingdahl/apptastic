@@ -117,3 +117,14 @@ assert "hi===c" not in s.replace('keyHi','')
 
 # highlighted pins must not sit on top of the key or a card
 sub('#layers h3{','#key,#card{z-index:8}\n#layers h3{')
+
+# ---------- on the 1899 survey two creeks fan out and stop: draw that, and say so ----------
+sub("$('water').innerHTML=wa;","""if(i<=7){const blue='#2b7fb8',fan=(x,y,ends)=>ends.map(([a,b])=>`<path d="M${x} ${y}Q${(x+a)/2} ${(y+b)/2+4} ${a} ${b}" fill="none" stroke="${blue}" stroke-width="1.5" stroke-dasharray="5 2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join(''),
+lbl=(x,y)=>`<g transform="translate(${x} ${y})"><text class="fanlbl" x="-6" y="0" text-anchor="end" font-size="12" font-weight="600" font-style="italic" fill="#14567f" stroke="#fff" stroke-width="3" paint-order="stroke">creek fans out and ends</text></g>`;
+wa+=`<g pointer-events="none">`+fan(443,1074,[[442,1042],[450,1036],[459,1035],[468,1039],[475,1047]])+lbl(440,1042)
++`<polyline points="338,1736 338,1700 326,1660 322,1620 330,1588 358,1560 374,1532 368,1496 370,1464 376,1440 366,1416 346,1392 344,1368 346,1356" fill="none" stroke="${blue}" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
++fan(346,1356,[[332,1334],[340,1326],[350,1325],[359,1331]])+lbl(332,1336)+`</g>`}
+$('water').innerHTML=wa;""")
+sub("$('world').style.setProperty('--iz',z/k);","$('world').style.setProperty('--iz',z/k);$('world').style.setProperty('--inv',1/k);")
+sub('#layers h3{','#world .fanlbl{scale:var(--inv,1)}\n#layers h3{')
+sub("if(on.land||on.agri)h+=H('Land');","if(i<=7)h+=H('Creeks')+'<li><svg viewBox=\"0 0 26 14\"><path d=\"M2 12L9 9M9 9L22 2M9 9L24 7M9 9L18 12\" fill=\"none\" stroke=\"#2b7fb8\" stroke-width=\"1.5\" stroke-dasharray=\"4 2\"/></svg>Creek fans out and ends (1899 survey)</li><li><svg viewBox=\"0 0 26 14\"><path d=\"M1 7H25\" stroke=\"#2b7fb8\" stroke-width=\"2\" stroke-dasharray=\"1.5 4\" stroke-linecap=\"round\"/></svg>Seasonal creek, dotted on the survey</li>';if(on.land||on.agri)h+=H('Land');")
