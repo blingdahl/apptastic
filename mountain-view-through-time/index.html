@@ -133,7 +133,8 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 #dock{background:var(--bg);border-top:1px solid var(--line);padding:8px 0 max(8px,env(safe-area-inset-bottom));position:relative}
 .r1{display:flex;align-items:center;gap:12px;padding:0 12px}
 #play{flex:none;width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center}
-#now{flex:1}#now b{font:700 22px/1.1 var(--map);display:block}#now span{font-size:14px;line-height:1.25;color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#narrate{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);color:var(--mut);display:grid;place-items:center}#narrate[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#narrate[hidden]{display:none}
+#now{flex:1;min-width:0}#now b{font:700 22px/1.1 var(--map);display:block}#now span{font-size:14px;line-height:1.25;color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #more{flex:none;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:4px;font-weight:600;font-size:15px}
 .r2{position:relative;padding:0 14px;height:44px}
 #yt{position:absolute;bottom:40px;white-space:nowrap;background:#fff;color:#1b1a17;font-size:13px;font-weight:600;padding:4px 9px;border-radius:4px;box-shadow:0 2px 8px #0006;pointer-events:none;z-index:5}
@@ -176,7 +177,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 #layers .op{padding:0;justify-content:space-between}
 </style>
 <footer id="dock">
-  <div class="r1"><button id="play" aria-label="Play through time"><svg width="20" height="20" viewBox="0 0 20 20"><path id="pi" d="M5 2l13 8-13 8z" fill="currentColor"/></svg></button><div id="now"><b id="nd"></b><span id="nt"></span></div><button id="more" aria-expanded="false">Story</button></div>
+  <div class="r1"><button id="play" aria-label="Play through time"><svg width="20" height="20" viewBox="0 0 20 20"><path id="pi" d="M5 2l13 8-13 8z" fill="currentColor"/></svg></button><div id="now"><b id="nd"></b><span id="nt"></span></div><button id="narrate" aria-pressed="false" aria-label="Narration: read each period aloud during play" title="Narration: read each period aloud during play"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8h3l5-4v14l-5-4H3z" fill="currentColor"/><path d="M14 8a4 4 0 010 6M16.5 5a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="more" aria-expanded="false">Story</button></div>
   <div class="r2"><div id="ticks"></div><div id="yt" hidden></div><input type="range" id="year" min="0" max="17" step="1" value="0" aria-label="Period"></div>
   <div class="r3"><div class="seg" role="group" aria-label="Map style"><button id="m-drawn" aria-pressed="true">Drawn map</button><button id="m-survey" aria-pressed="false">Survey map</button></div><button class="chip" id="l-land" aria-pressed="true">Land use</button><button class="chip" id="l-ways" aria-pressed="true">Roads and rail</button><button class="chip" id="l-marks" aria-pressed="true">Landmarks</button><button class="chip" id="l-city" aria-pressed="true">Show modern city limits</button><button class="chip" id="l-then" aria-pressed="true">City limits then</button><button class="chip" id="l-elev" aria-pressed="false">Elevation lines, feet (1943 survey)</button><button class="chip" id="l-names" aria-pressed="true">Street names</button><button class="chip" id="l-faith" aria-pressed="true">Places of worship</button><button class="chip" id="l-photo" aria-pressed="true">Photos</button><button class="chip" id="l-hoods" aria-pressed="false">Today’s Neighborhoods</button><button class="chip" id="l-spots" aria-pressed="true">Parks and schools</button><label class="op">Colour strength <input type="range" id="op" min="15" max="100" step="5" value="85"></label></div>
 </footer>
@@ -813,7 +814,7 @@ for(const k in G)for(const q of G[k]){q[0]=Math.round(q[0]);q[1]=Math.round(q[1]
 const pl=p=>p.map(q=>q.join(',')).join(' ');
 const at=m=>typeof m.at==='string'?GEO.pts[m.at]:m.at;
 // ---------- state ----------
-let i=9,mode='drawn',sel=null,timer=0,tab='story',op=.85;const on={faith:true,photo:true,names:true,elev:false,land:true,ways:true,marks:true,agri:false,city:true,then:true,spots:true,hoods:false};
+let i=9,mode='drawn',sel=null,timer=0,playing=false,tab='story',op=.85;const on={faith:true,photo:true,names:true,elev:false,land:true,ways:true,marks:true,agri:false,city:true,then:true,spots:true,hoods:false};
 let k=1,tx=0,ty=0;
 const SN=Object.fromEntries(SRC.map((s,n)=>[s[0],n+1]));
 const cite=r=>`<button class="cite" data-src="${r}" aria-label="Source ${SN[r]}">${SN[r]}</button>`;
@@ -1012,11 +1013,28 @@ mp.addEventListener('keydown',e=>{const d={ArrowLeft:[60,0],ArrowRight:[-60,0],A
 $('zin').onclick=()=>{const[w,h]=size();zoomAt(w/2,h/2,1.5)};$('zout').onclick=()=>{const[w,h]=size();zoomAt(w/2,h/2,1/1.5)};$('zfit').onclick=()=>fit(true);
 // ---------- controls ----------
 function go(n){i=n;if(sel){const q=sel.way?live(ROUTES.find(r=>r.id===sel.way)).length:sel.mark?(m=>i>=m.f&&i<=m.t)(MARKS.find(m=>m.id===sel.mark)):sel.st!==undefined?live2(STREETS[sel.st]):sel.spot!==undefined?i>=SPOTS[sel.spot][2]&&i<=(SPOTS[sel.spot][8]??17):1;if(!q){sel=null;$('card').hidden=true;$('key').style.display=''}}draw(true)}
-function stop(){clearInterval(timer);timer=0;$('pi').setAttribute('d','M5 2l13 8-13 8z');$('play').setAttribute('aria-label','Play through time')}
-$('play').onclick=()=>{if(timer)return stop();$('pi').setAttribute('d','M4 2h4.5v16H4zM11.5 2H16v16h-4.5z');$('play').setAttribute('aria-label','Pause');if(i===17)go(0);else go(i+1);timer=setInterval(()=>{if(i===17)return stop();go(i+1);if(i===17)stop()},2200)};
-{const y=$('year'),t=$('yt');y.addEventListener('pointermove',e=>{const b=y.getBoundingClientRect(),n=Math.max(0,Math.min(17,Math.round((e.clientX-b.left-14)/(b.width-28)*17)));t.textContent=STEPS[n].d+' · '+STEPS[n].t;t.hidden=false;
-  const p=y.parentNode.getBoundingClientRect(),w=t.offsetWidth;t.style.left=Math.max(6,Math.min(p.width-w-6,b.left-p.left+14+n/17*(b.width-28)-w/2))+'px'});
-  for(const ev of['pointerleave','pointerup','pointercancel'])y.addEventListener(ev,()=>t.hidden=true)}
+// Play moves on a fixed beat, or with narration on, once the period has been read aloud.
+const tts=window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
+let narrate=false,run=0,utt=null;
+function hush(){run++;clearTimeout(timer);if(tts&&utt){utt=null;tts.cancel()}}
+function stop(){hush();timer=0;playing=false;$('pi').setAttribute('d','M5 2l13 8-13 8z');$('play').setAttribute('aria-label','Play through time')}
+const spoken=t=>t.replace(/\[\w+\]/g,'').replace(/–/g,' to ').replace(/—/g,', ');
+function say(done){const n=run,s=STEPS[i],q=[s.d,s.t,...s.p].map(spoken);
+  // One utterance per line: some browsers cut off long ones. The timeout covers a voice that never reports the end.
+  const next=()=>{if(n!==run)return;if(!q.length)return done();const u=utt=new SpeechSynthesisUtterance(q.shift());u.lang='en-US';
+    const end=()=>{if(n!==run||utt!==u)return;clearTimeout(timer);next()};
+    u.onend=end;u.onerror=()=>{if(n!==run||utt!==u)return;hush();narrate=false;chips();oops('narration is not available in this browser');beat()};
+    timer=setTimeout(()=>{tts.cancel();end()},4000+u.text.length*140);tts.speak(u)};
+  next()}
+function beat(){hush();if(!playing)return;
+  const on1=()=>{if(i===E)return stop();go(i+1);if(i===E&&!narrate)return stop();beat()};
+  if(narrate)say(()=>{timer=setTimeout(on1,700)});else timer=setTimeout(on1,2200)}
+$('play').onclick=()=>{if(playing)return stop();playing=true;$('pi').setAttribute('d','M4 2h4.5v16H4zM11.5 2H16v16h-4.5z');$('play').setAttribute('aria-label','Pause');
+  // With narration, start by reading the period on screen instead of skipping past it.
+  if(i===E)go(0);else if(!narrate)go(i+1);if(i===E&&!narrate)return stop();beat()};
+if(!tts)$('narrate').hidden=true;
+$('narrate').onclick=()=>{narrate=!narrate;chips();if(playing)beat()};
+addEventListener('pagehide',stop);
 $('year').addEventListener('input',e=>{stop();go(+e.target.value)});
 (()=>{const bar=document.querySelector('.r3'),p=document.createElement('div'),b=document.createElement('button');
 p.id='layers';p.hidden=true;p.setAttribute('role','group');p.setAttribute('aria-label','Map layers');
@@ -1029,7 +1047,7 @@ document.addEventListener('pointerdown',e=>{if(!p.hidden&&!p.contains(e.target)&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}})})();
 {const list=$('keylist'),flip=e=>{const li=e.target.closest('.kt');if(!li)return;e.preventDefault();keyHi=keyHi===li.dataset.type?null:li.dataset.type;for(const x of list.querySelectorAll('.kt'))x.setAttribute('aria-pressed',x.dataset.type===keyHi);draw()};
 list.addEventListener('click',flip);list.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')flip(e)})}
-function chips(){for(const l of['land','ways','elev','names','marks','faith','photo','city','then','spots','hoods'])$('l-'+l).setAttribute('aria-pressed',on[l]);$('m-drawn').setAttribute('aria-pressed',mode==='drawn');$('m-survey').setAttribute('aria-pressed',mode==='survey')}
+function chips(){$('narrate').setAttribute('aria-pressed',narrate);for(const l of['land','ways','elev','names','marks','faith','photo','city','then','spots','hoods'])$('l-'+l).setAttribute('aria-pressed',on[l]);$('m-drawn').setAttribute('aria-pressed',mode==='drawn');$('m-survey').setAttribute('aria-pressed',mode==='survey')}
 for(const l of['land','ways','elev','names','marks','faith','photo','city','then','spots','hoods'])$('l-'+l).onclick=()=>{on[l]=!on[l];chips();draw()};
 for(const m of['drawn','survey'])$('m-'+m).onclick=()=>{mode=m;if(m==='survey'&&op>.5){op=.35;$('op').value=35}else if(m==='drawn'&&op<.6){op=.85;$('op').value=85}chips();draw()};
 $('op').addEventListener('input',e=>{op=e.target.value/100;draw()});
@@ -1038,8 +1056,8 @@ $('ticks').innerHTML='<i></i>'.repeat(18);
 $('diag').onclick=async()=>{const t=['Mountain View through time, problem report',new Date().toISOString(),navigator.userAgent,`period ${STEPS[i].d}, ${mode}, zoom ${k.toFixed(2)}, window ${innerWidth}x${innerHeight}`,'layers '+JSON.stringify(on),probs.length?probs.join('\n'):'no errors recorded'].join('\n');try{await navigator.clipboard.writeText(t);$('diag').textContent='Copied'}catch(e){$('diag').textContent='Could not copy here'}setTimeout(()=>$('diag').textContent='Copy problem report',1800)};
 const ro=new ResizeObserver(()=>{document.documentElement.style.setProperty('--dock',$('dock').offsetHeight+'px');if(!ro.d){ro.d=1;fit()}else{lim();place()}popChart()});ro.observe($('stage'));
 // ---------- keep place when the page updates ----------
-const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({i,mode,on,tab,op}));
-function start(d){d=d||{};if(Number.isInteger(d.i)&&STEPS[d.i])i=d.i;if(d.mode==='survey')mode='survey';if(d.on)Object.assign(on,d.on);if(d.op)op=d.op;$('op').value=op*100;chips();draw();setTab(d.tab||'story')}
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({i,mode,on,tab,op,narrate}));
+function start(d){d=d||{};if(Number.isInteger(d.i)&&STEPS[d.i])i=d.i;if(d.mode==='survey')mode='survey';if(d.on)Object.assign(on,d.on);if(d.op)op=d.op;if(d.narrate&&tts)narrate=true;$('op').value=op*100;chips();draw();setTab(d.tab||'story')}
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 fetch('places.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{SPOTS=d;SPOTS.forEach((p,n)=>{if(p[0]==='park')return;const t=p[8]??17;if(MARKS.some(m=>m.c==='school'&&m.sp===undefined&&m.f<=t&&m.t>=p[2]&&Math.hypot(m.at[0]-p[3][0],m.at[1]-p[3][1])<25))return;MARKS.push({id:'sp'+n,sp:n,n:p[1],at:p[3],f:p[2],t,c:'school',g:'spots',w:p[5],b:p[6],r:p[7]})});go(i)}).catch(()=>oops('parks and schools did not load'));
 fetch('streets.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{STREETS=d;draw()}).catch(()=>oops('the side streets did not load'));
