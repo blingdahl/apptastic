@@ -118,6 +118,7 @@ function draw(fade){
   const st=STEPS[i],L=GEO.land[GEO.landOf[i]],sv=mode==='survey';
   // survey map
   const im=$('survey');im.toggleAttribute('hidden',!sv);im.style.display=sv?'':'none';
+  const[sx,sy]=C.sheetShift&&C.sheetShift[st.s]||[0,0],sb=C.sheetBox||C.frame;im.setAttribute('x',sb[0]+sx);im.setAttribute('y',sb[1]+sy);
   if(sv){const u=(window.SHEETS&&SHEETS[st.s])||`survey-${st.s}.webp`;if(im.getAttribute('href')!==u)im.setAttribute('href',u)}
   $('elevimg').style.display=on.elev?'':'none';
   // land
@@ -249,7 +250,7 @@ function nearSpot(x,y,X,Y){if(!on.spots)return;for(const[tx_,ty_,l,n]of tags)if(
   let best,d=Math.max(9,11/k);SPOTS.forEach((p,n)=>{if(i<p[2]||i>(p[8]??E))return;const q=Math.hypot(x-p[3][0],y-p[3][1]);if(q<d){d=q;best=n}});return best}
 function inPark(x,y){if(!on.spots)return;const cx=landAt.c||(landAt.c=document.createElement('canvas').getContext('2d'));const n=SPOTS.findIndex(p=>i>=p[2]&&i<=(p[8]??E)&&p[4].some(r=>cx.isPointInPath(new Path2D('M'+r[0]+' '+r[1]+'L'+r.slice(2).join(' ')+'Z'),x,y)));return n<0?undefined:n}
 mp.addEventListener('click',e=>{if(moved>6)return;const p=e.target.closest('[data-mark]'),q=e.target.closest('[data-way]'),l=e.target.closest('[data-land]'),t=Date.now();if(!p&&!q&&t-last<320){last=0;const[x,y]=rel(e);zoomAt(x,y,1.8);return}last=t;
-  if($('panel').classList.contains('open'))openPanel(false);if(p)return pick(p.dataset.mark.startsWith('sp')?{spot:+p.dataset.mark.slice(2)}:{mark:p.dataset.mark});const ow=e.target.closest('[data-x]');if(ow){const[x,n]=ow.dataset.x.split(':');return pick({x,n:+n})}const hd=e.target.closest('[data-hood]');if(hd)return pick({hood:+hd.dataset.hood});const[X,Y]=rel(e),x=(X-tx)/k,y=(Y-ty)/k,sp=nearSpot(x,y,X,Y),st=nearStreet(x,y,8/k);
+  if($('panel').classList.contains('open'))openPanel(false);if(p)return pick(/^sp\d+$/.test(p.dataset.mark)?{spot:+p.dataset.mark.slice(2)}:{mark:p.dataset.mark});const ow=e.target.closest('[data-x]');if(ow){const[x,n]=ow.dataset.x.split(':');return pick({x,n:+n})}const hd=e.target.closest('[data-hood]');if(hd)return pick({hood:+hd.dataset.hood});const[X,Y]=rel(e),x=(X-tx)/k,y=(Y-ty)/k,sp=nearSpot(x,y,X,Y),st=nearStreet(x,y,8/k);
   if(sp!==undefined)pick({spot:sp});else if(st&&(!q||st.d<3/k))pickStreet(st.n);else if(q)pick({way:q.dataset.way});else{const park=inPark(x,y);if(park!==undefined)pick({spot:park});else if(x>=X0&&x<=X1&&y>=Y0&&y<=Y1)pick({land:l?l.dataset.land:landAt(x,y,i),at:[x,y]});else pick(null)}});
 mp.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=rel(e);zoomAt(x,y,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)))},{passive:false});
 mp.addEventListener('keydown',e=>{const d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];const[w,h]=size();if(d){tx+=d[0];ty+=d[1];upd()}else if(e.key==='+'||e.key==='=')zoomAt(w/2,h/2,1.4);else if(e.key==='-')zoomAt(w/2,h/2,1/1.4);else if(e.key==='Escape')pick(null);else return;e.preventDefault()});

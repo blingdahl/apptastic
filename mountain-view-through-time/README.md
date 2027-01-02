@@ -2,11 +2,12 @@
 
 Interactive historical map of Mountain View, California, from the 1770s to the 2020s.
 
-Serve the folder and open it in a browser (the street data does not load from `file://`):
+Serve the repo root and open `mountain-view-through-time/` in a browser (the map engine is in `../shared/history-map/`, and the street data does not load from `file://`):
 
     python3 -m http.server
 
-- `index.html`: the map, its data and its sources
+- `index.html`: the map's data, stories and sources, and the drawings only this city has
+- [`../shared/history-map/`](../shared/history-map/): the map itself: timeline, drawing, cards, narration. Changes there also reach the other history maps
 - `data/`: readable lists of landmarks, sources, roads, streets, parks and schools (regenerate with `node tools/export_data.js`)
 - `streets.json`: streets, extra rail and creek lines, each with the first period it is drawn
 - `places.json`: today's parks and schools

@@ -2,7 +2,7 @@
 
 The engine behind the "through time" maps. A city page brings its own periods, shapes, places and sources. This folder draws them: timeline and play button, narration, panning and zooming, land, roads and pins, name placement, cards with sources, the story panel, the layer menu and the map key.
 
-Used by [Taipei through time](../../taipei-through-time/). It was taken out of [Mountain View through time](../../mountain-view-through-time/).
+Used by [Mountain View through time](../../mountain-view-through-time/), where it began, and [Taipei through time](../../taipei-through-time/).
 
 - `history-map.js`: defines `HistoryMap.start(city)`, `HistoryMap.projector(west, north, unitsPerDegree)` and `HistoryMap.ICON`
 - `history-map.css`: the look
@@ -47,7 +47,7 @@ Periods are numbered from 0. Every "from" and "to" below is a period number, bot
 | `text`, `how` | Wording that differs by city |
 | `icons`, `markColours`, `keyPlaces` | Extra icons, colours and key labels |
 
-Optional: `sheetBox` (where the old maps sit, if they cover only part of the frame), `peopleExtra(api, cite)` (HTML under the population chart), `pop.other` with `pop2` on each step (a second place on the chart, dashed), `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
+Optional: `sheetBox` (where the old maps sit, if they cover only part of the frame), `sheetShift` (`{1899: [26, -32]}` moves one old map to line it up, in map units), `peopleExtra(api, cite)` (HTML under the population chart), `pop.other` with `pop2` on each step (a second place on the chart, dashed), `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
 
 For drawings of your own, `extras(api)`, `waysExtra(api)` and `waterExtra(api)` return SVG. `api` gives the current state (`i`, `on`, `sel`, `mode`, `k`, `G`) and a few helpers. Give a shape `data-mark="id"` to open a place, or `data-x="kind:3"` to open `cards.kind(3)`.
 
@@ -60,8 +60,7 @@ The speaker button reads each period aloud during play. This is the narration wr
 
 Source numbers are left out of what is read, so write paragraphs that sound right without them.
 
-## For whoever is working on Mountain View
+## Who changes what
 
-- Mountain View still has its own copy of this code in its `index.html`. Nothing in its folder depends on this one until the pull request that moves it over is merged.
-- After that, changes to the map itself belong here, and changes to Mountain View's content stay in its folder.
-- Until then, a fix made to the map code in one place needs making in the other.
+- Changes to the map itself (drawing, cards, timeline, narration) belong here and reach every map.
+- Stories, shapes, places and sources stay in each map's own folder.
