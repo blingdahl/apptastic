@@ -38,3 +38,51 @@ for n in ('sa_up','rengstorff_n','miramonte','miramonte_s','moffett','middlefiel
     s,c=re.subn(r"\['%s',9,"%n,"['%s',8,"%n,s);assert c,n
 for a,b in (("['stevens99',0,8],['stevens43',9,10]","['stevens99',0,7],['stevens43',8,10]"),("['perm99a',0,8],['perm99b',0,8],['perm43',9,10]","['perm99a',0,7],['perm99b',0,7],['perm43',8,10]")):
     assert a in s,a;s=s.replace(a,b)
+
+# ---------- elevation contours, traced from the 1943 survey map ----------
+sub('<g id="land"></g>','<g id="land"></g><image id="elevimg" x="-300" y="-960" width="1940" height="3172" preserveAspectRatio="none" href="elev-1943.webp" style="display:none;pointer-events:none"/>')
+sub("faith:true,photo:true,names:true,","faith:true,photo:true,names:true,elev:false,")
+sub('<button class="chip" id="l-names"','<button class="chip" id="l-elev" aria-pressed="false">Elevation lines, feet (1943 survey)</button><button class="chip" id="l-names"')
+assert s.count("'land','ways','names',")>=2
+s=s.replace("'land','ways','names',","'land','ways','elev','names',")
+sub("  // land\n","  $('elevimg').style.display=on.elev?'':'none';\n  // land\n")
+
+# ---------- one Layers button instead of a row of toggles ----------
+sub('</style>\n<footer id="dock">','''#dock{position:relative}
+.laybtn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.laybtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+#layers{position:absolute;left:12px;bottom:calc(100% + 8px);z-index:30;width:min(320px,calc(100vw - 24px));max-height:min(calc(100vh - 175px),640px);overflow:auto;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:6px 14px 12px}
+#layers[hidden]{display:none}
+#layers h3{margin:10px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#layers .chip{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-weight:500;text-align:left}
+#layers .chip::after{content:"";flex:none;width:36px;height:20px;border-radius:99px;background:radial-gradient(circle at 10px 10px,var(--bg) 7px,transparent 8px) var(--line)}
+#layers .chip[aria-pressed=true]::after{background:radial-gradient(circle at 26px 10px,var(--bg) 7px,transparent 8px) var(--ink)}
+#layers .op{padding:0;justify-content:space-between}
+</style>
+<footer id="dock">''')
+sub("function chips(){","""(()=>{const bar=document.querySelector('.r3'),p=document.createElement('div'),b=document.createElement('button');
+p.id='layers';p.hidden=true;p.setAttribute('role','group');p.setAttribute('aria-label','Map layers');
+b.className='laybtn';b.id='laybtn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','layers');
+b.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l7 4-7 4-7-4zM2 10l7 4 7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Layers';
+for(const[title,ids]of[['Map',['land','ways','elev','names']],['Places',['marks','spots','faith','photo']],['Boundaries',['then','city','hoods']]]){const h=document.createElement('h3');h.textContent=title;p.append(h,...ids.map(x=>document.getElementById('l-'+x)))}
+p.append(document.getElementById('op').closest('label'));bar.append(b);document.getElementById('dock').append(p);
+const set=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o)};b.onclick=()=>set(p.hidden);
+document.addEventListener('pointerdown',e=>{if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}})})();
+function chips(){""")
+
+# ---------- every school gets the school icon, sized like the other places ----------
+sub('else c+=`<path d="M${q[0]} ${q[1]-6}l6 6l-6 6l-6-6Z"/>`','else c+=`<g transform="translate(${q[0]} ${q[1]})"><g class="sicon"><circle r="8" fill="#6a3fb5" stroke="#fff" stroke-width="1.5"/><path d="${ICON.school||ICON.town}" transform="translate(-5 -5) scale(.625)" fill="#fff" fill-rule="evenodd"/></g></g>`')
+sub('<g fill="#6a3fb5" stroke="#fff" stroke-width="1.2" pointer-events="none">${c}</g>','<g pointer-events="none">${c}</g>')
+sub("$('pins').style.setProperty('--z',z);","$('pins').style.setProperty('--z',z);$('world').style.setProperty('--iz',z/k);")
+sub('#layers h3{','#world .sicon{scale:var(--iz,1)}\n#layers h3{')
+s,n=re.subn(r'<path d="M13 1l6 6l-6 6l-6-6Z" fill="#6a3fb5"/></svg>School',lambda m:'<circle cx="13" cy="7" r="7" fill="#6a3fb5"/><path d="${ICON.school||ICON.town}" transform="translate(8 2) scale(.625)" fill="#fff" fill-rule="evenodd"/></svg>School',s);assert n==1
+
+# ---------- the close button stays in view while a card scrolls ----------
+sub('#layers h3{','#card .x{position:sticky;float:right;top:-8px;right:auto;margin:-8px -10px 0 8px;background:var(--bg);border-radius:99px;box-shadow:0 0 0 1px var(--line);z-index:3}\n#card h2{padding-right:0}\n#layers h3{')
+
+# ---------- school icons as big as church icons; names and camera marks are clickable ----------
+sub('white-space:nowrap;font:600 13px/1.15 "Public Sans",system-ui,sans-serif;color:#1b1a17;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;pointer-events:none}','white-space:nowrap;font:600 13px/1.15 "Public Sans",system-ui,sans-serif;color:#1b1a17;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;pointer-events:auto;cursor:pointer}')
+sub('#layers h3{','#pins .pin i[style*="#6a3fb5"],#pins .pin[style*="#6a3fb5"] i{width:16px;height:16px}\n#pins .pin[style*="#6a3fb5"] i svg{width:13px;height:13px}\n#layers h3{')
+sub('<circle r="8" fill="#6a3fb5"','<circle r="8.75" fill="#6a3fb5"')
+sub('transform="translate(-5 -5) scale(.625)" fill="#fff"','transform="translate(-6.5 -6.5) scale(.8125)" fill="#fff"')

@@ -56,7 +56,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 #keylist li.kh:first-child{margin-top:0;border-top:0}
 #pop circle.hit{cursor:pointer;fill:transparent}
 #pop circle.hit:hover,#pop circle.hit:focus{stroke:var(--red);stroke-width:2;outline:none}
-.pin span{position:absolute;left:33px;top:50%;translate:0 -50%;white-space:nowrap;font:600 13px/1.15 "Public Sans",system-ui,sans-serif;color:#1b1a17;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;pointer-events:none}
+.pin span{position:absolute;left:33px;top:50%;translate:0 -50%;white-space:nowrap;font:600 13px/1.15 "Public Sans",system-ui,sans-serif;color:#1b1a17;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;pointer-events:auto;cursor:pointer}
 .pin.l span{left:auto;right:33px}
 #title{position:absolute;left:12px;top:12px;background:#fff;color:#1b1a17;padding:8px 12px;border-radius:4px;box-shadow:0 1px 4px #0003;pointer-events:none;max-width:calc(100% - 84px)}
 #title h1{font:700 19px/1.15 var(--map)}#title p{font-size:13px;line-height:1.3;color:#55534c;margin-top:2px}
@@ -84,7 +84,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
       <pattern id="p-orchard" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#cfe5a2"/><circle cx="2.2" cy="2.2" r="1.7" fill="#4f9a3a"/><circle cx="6.7" cy="6.7" r="1.7" fill="#4f9a3a"/></pattern>
       <pattern id="p-marsh" width="16" height="9" patternUnits="userSpaceOnUse"><rect width="16" height="9" fill="#cfe6ea"/><path d="M0 2.2H10M5 6.7H16" stroke="#4b93b5" stroke-width="1"/></pattern>
       <pattern id="p-landfill" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#d3c7b6"/><path d="M0 9L9 0" stroke="#8d7c66" stroke-width="1.1"/></pattern>
-    <clipPath id="frame"><rect x="-300" y="-960" width="1940" height="3172"/></clipPath></defs><g id="world"><rect id="base" x="-300" y="-960" width="1940" height="3172" fill="#f8f2da" stroke="#1b1a17" stroke-width="3"/><image id="survey" x="-300" y="-960" width="1940" height="3172" preserveAspectRatio="none" hidden/><g clip-path="url(#frame)"><g id="land"></g><g id="cityhit"></g><g id="water"></g><g id="ways"></g><g id="city"></g></g></g><g id="names"></g></svg>
+    <clipPath id="frame"><rect x="-300" y="-960" width="1940" height="3172"/></clipPath></defs><g id="world"><rect id="base" x="-300" y="-960" width="1940" height="3172" fill="#f8f2da" stroke="#1b1a17" stroke-width="3"/><image id="survey" x="-300" y="-960" width="1940" height="3172" preserveAspectRatio="none" hidden/><g clip-path="url(#frame)"><g id="land"></g><image id="elevimg" x="-300" y="-960" width="1940" height="3172" preserveAspectRatio="none" href="elev-1943.webp" style="display:none;pointer-events:none"/><g id="cityhit"></g><g id="water"></g><g id="ways"></g><g id="city"></g></g></g><g id="names"></g></svg>
     <div id="pins"></div>
   </div>
   <div id="title"><h1>Mountain View through time</h1><p id="sheet"></p></div>
@@ -147,11 +147,26 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .seg{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}.seg button{min-height:42px;padding:0 13px;font-weight:600;font-size:14px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .op{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);padding:0 6px}.op input{width:110px;height:44px;accent-color:var(--red)}
+#dock{position:relative}
+.laybtn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.laybtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+#layers{position:absolute;left:12px;bottom:calc(100% + 8px);z-index:30;width:min(320px,calc(100vw - 24px));max-height:min(calc(100vh - 175px),640px);overflow:auto;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:6px 14px 12px}
+#layers[hidden]{display:none}
+#world .sicon{scale:var(--iz,1)}
+#card .x{position:sticky;float:right;top:-8px;right:auto;margin:-8px -10px 0 8px;background:var(--bg);border-radius:99px;box-shadow:0 0 0 1px var(--line);z-index:3}
+#card h2{padding-right:0}
+#pins .pin i[style*="#6a3fb5"],#pins .pin[style*="#6a3fb5"] i{width:16px;height:16px}
+#pins .pin[style*="#6a3fb5"] i svg{width:13px;height:13px}
+#layers h3{margin:10px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#layers .chip{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-weight:500;text-align:left}
+#layers .chip::after{content:"";flex:none;width:36px;height:20px;border-radius:99px;background:radial-gradient(circle at 10px 10px,var(--bg) 7px,transparent 8px) var(--line)}
+#layers .chip[aria-pressed=true]::after{background:radial-gradient(circle at 26px 10px,var(--bg) 7px,transparent 8px) var(--ink)}
+#layers .op{padding:0;justify-content:space-between}
 </style>
 <footer id="dock">
   <div class="r1"><button id="play" aria-label="Play through time"><svg width="20" height="20" viewBox="0 0 20 20"><path id="pi" d="M5 2l13 8-13 8z" fill="currentColor"/></svg></button><div id="now"><b id="nd"></b><span id="nt"></span></div><button id="more" aria-expanded="false">Story</button></div>
   <div class="r2"><div id="ticks"></div><div id="yt" hidden></div><input type="range" id="year" min="0" max="17" step="1" value="0" aria-label="Period"></div>
-  <div class="r3"><div class="seg" role="group" aria-label="Map style"><button id="m-drawn" aria-pressed="true">Drawn map</button><button id="m-survey" aria-pressed="false">Survey map</button></div><button class="chip" id="l-land" aria-pressed="true">Land use</button><button class="chip" id="l-ways" aria-pressed="true">Roads and rail</button><button class="chip" id="l-marks" aria-pressed="true">Landmarks</button><button class="chip" id="l-city" aria-pressed="true">Show modern city limits</button><button class="chip" id="l-then" aria-pressed="true">City limits then</button><button class="chip" id="l-names" aria-pressed="true">Street names</button><button class="chip" id="l-faith" aria-pressed="true">Places of worship</button><button class="chip" id="l-photo" aria-pressed="true">Photos</button><button class="chip" id="l-hoods" aria-pressed="false">Today’s Neighborhoods</button><button class="chip" id="l-spots" aria-pressed="true">Parks and schools</button><label class="op">Colour strength <input type="range" id="op" min="15" max="100" step="5" value="85"></label></div>
+  <div class="r3"><div class="seg" role="group" aria-label="Map style"><button id="m-drawn" aria-pressed="true">Drawn map</button><button id="m-survey" aria-pressed="false">Survey map</button></div><button class="chip" id="l-land" aria-pressed="true">Land use</button><button class="chip" id="l-ways" aria-pressed="true">Roads and rail</button><button class="chip" id="l-marks" aria-pressed="true">Landmarks</button><button class="chip" id="l-city" aria-pressed="true">Show modern city limits</button><button class="chip" id="l-then" aria-pressed="true">City limits then</button><button class="chip" id="l-elev" aria-pressed="false">Elevation lines, feet (1943 survey)</button><button class="chip" id="l-names" aria-pressed="true">Street names</button><button class="chip" id="l-faith" aria-pressed="true">Places of worship</button><button class="chip" id="l-photo" aria-pressed="true">Photos</button><button class="chip" id="l-hoods" aria-pressed="false">Today’s Neighborhoods</button><button class="chip" id="l-spots" aria-pressed="true">Parks and schools</button><label class="op">Colour strength <input type="range" id="op" min="15" max="100" step="5" value="85"></label></div>
 </footer>
 </div>
 <script>
@@ -755,8 +770,8 @@ const live2=s=>i>=s[1]&&(s[5]===undefined||i<=s[5]);
 const dOf=p=>'M'+p[0]+' '+p[1]+'L'+p.slice(2).join(' ');
 const spotSvg=()=>{if(!on.spots)return'';let g='',c='',g0='',ga=i>=17?'<path d="M547.8 1185.0L550.9 1185.5L553.0 1186.4L555.2 1188.0L556.9 1190.0L558.5 1192.2L559.8 1194.7L560.6 1196.5L559.9 1196.9L555.8 1196.9L555.8 1196.6L550.1 1196.7L548.3 1197.0L547.3 1197.0L546.5 1196.3L546.3 1191.0L546.0 1190.9L547.8 1185.0ZM528.0 1178.1L533.9 1179.2L534.1 1178.3L539.0 1179.0L544.9 1181.8L546.1 1182.7L541.4 1195.6L539.3 1197.2L525.8 1197.1L525.4 1197.0L525.1 1196.8L524.9 1196.5L524.8 1196.2L524.7 1191.3L525.0 1189.7L525.5 1189.8L527.2 1178.7L528.0 1178.1Z" fill="#c9a36a" stroke="#1f5f99" stroke-width="1.6" stroke-dasharray="3 2" pointer-events="none"/>':'';for(const[t,,f,q,r,,,,e=17]of SPOTS){if(i<f||i>e)continue;if(t!=='park'&&r.length)g0+=r.map(p=>dOf(p)+'Z').join('');
     if(t==='park'&&q[0]===618&&q[1]===1484)ga+='<path d="M629.4 1457.2L637.8 1460.8L637.8 1487.8L635.0 1492.2L630.9 1495.9L628.9 1500.6L630.6 1510.8L611.7 1509.8L602.0 1509.4L601.8 1481.7L601.8 1457.2Z" fill="#b9a23f" fill-opacity=".75" stroke="#6d5c12" stroke-width="1.2" pointer-events="none"/>';else if(t==='park')g+=r.length?r.map(p=>dOf(p)+'Z').join(''):`M${q[0]-5} ${q[1]}a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z`;
-    else c+=`<path d="M${q[0]} ${q[1]-6}l6 6l-6 6l-6-6Z"/>`}
-  if(g0)g0='<path d="'+g0+'" fill="#8b5fd0" fill-opacity=".38" stroke="#4b2a85" stroke-width="1.3" stroke-linejoin="round" pointer-events="none"/>';return g0+(g?`<path d="${g}" fill="#5fa845" fill-opacity=".6" stroke="#2f6b1f" stroke-width="1" pointer-events="none"/>`:'')+ga+(c?`<g fill="#6a3fb5" stroke="#fff" stroke-width="1.2" pointer-events="none">${c}</g>`:'')};
+    else c+=`<g transform="translate(${q[0]} ${q[1]})"><g class="sicon"><circle r="8.75" fill="#6a3fb5" stroke="#fff" stroke-width="1.5"/><path d="${ICON.school||ICON.town}" transform="translate(-6.5 -6.5) scale(.8125)" fill="#fff" fill-rule="evenodd"/></g></g>`}
+  if(g0)g0='<path d="'+g0+'" fill="#8b5fd0" fill-opacity=".38" stroke="#4b2a85" stroke-width="1.3" stroke-linejoin="round" pointer-events="none"/>';return g0+(g?`<path d="${g}" fill="#5fa845" fill-opacity=".6" stroke="#2f6b1f" stroke-width="1" pointer-events="none"/>`:'')+ga+(c?`<g pointer-events="none">${c}</g>`:'')};
 const sideSvg=()=>{let h='';if(sideOn()){const d=['','','','',''];for(const s of STREETS)if(live2(s))d[s[4]||0]+=dOf(s[3]);
     const path=(x,c,w,o='')=>x?`<path d="${x}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${o?'butt':'round'}" stroke-linejoin="round" pointer-events="none" ${o}/>`:'';
     h=path(d[4],'#2b7fb8',2)+(d[0]?`<path id="side" d="${d[0]}" fill="none" stroke="#6f6a5e" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`:'')+path(d[1],'#45423b',3.2)+path(d[1],'#fff',1.6)+path(d[2],'#111',2)+path(d[2],'#111',7,'stroke-dasharray="1.6 8"')+path(d[3],'#0a7f8a',3)}
@@ -786,7 +801,7 @@ for(const k in G)for(const q of G[k]){q[0]=Math.round(q[0]);q[1]=Math.round(q[1]
 const pl=p=>p.map(q=>q.join(',')).join(' ');
 const at=m=>typeof m.at==='string'?GEO.pts[m.at]:m.at;
 // ---------- state ----------
-let i=9,mode='drawn',sel=null,timer=0,tab='story',op=.85;const on={faith:true,photo:true,names:true,land:true,ways:true,marks:true,agri:false,city:true,then:true,spots:true,hoods:false};
+let i=9,mode='drawn',sel=null,timer=0,tab='story',op=.85;const on={faith:true,photo:true,names:true,elev:false,land:true,ways:true,marks:true,agri:false,city:true,then:true,spots:true,hoods:false};
 let k=1,tx=0,ty=0;
 const SN=Object.fromEntries(SRC.map((s,n)=>[s[0],n+1]));
 const cite=r=>`<button class="cite" data-src="${r}" aria-label="Source ${SN[r]}">${SN[r]}</button>`;
@@ -832,6 +847,7 @@ function draw(fade){
   // survey map
   const im=$('survey');im.toggleAttribute('hidden',!sv);im.style.display=sv?'':'none';
   if(sv){const u=(window.SHEETS&&SHEETS[st.s])||`survey-${st.s}.webp`;if(im.getAttribute('href')!==u)im.setAttribute('href',u)}
+  $('elevimg').style.display=on.elev?'':'none';
   // land
   let h='';if(on.land||on.agri){for(const c of Object.keys(LAND)){if(c==='farm'){if(!sv)h+=`<rect class="area" data-land="farm" x="-300" y="-960" width="1940" height="3172" fill="${on.agri?'#efe3b0':LAND.farm.c}" fill-opacity="${op*.55}"/>`;continue}
     if(!L[c])continue;if(on.agri&&c!=='orchard'&&c!=='office')continue;
@@ -862,7 +878,7 @@ function draw(fade){
   $('nd').textContent=st.d;$('nt').textContent=st.t;$('year').value=i;$('year').setAttribute('aria-valuetext',st.d+', '+st.t);
   $('keylist').innerHTML=keyRows(L);panelStory();panelWhen();if(sel)card();
 }
-function keyRows(L){const H=t=>`<li class="kh">${t}</li>`;let h=H('Places');const seen=new Map();for(const m of MARKS)if(on[m.g||'marks']&&i>=m.f&&i<=m.t&&!seen.has(m.ic||m.c))seen.set(m.ic||m.c,MC[m.c]);const PN={gov:'City and government building',medical:'Hospital',shop:'Shops',food:'Food and lodging',stage:'Stage stop',school:'High or historic school',faith:'Church',dharma:'Buddhist temple or Zen centre',crescent:'Muslim place of worship',magen:'Synagogue',om:'Hindu temple',library:'Library',market:'Market',photo:'Photos',people:'People and community',tech:'Technology company',town:'Town landmark',air:'Aviation and research',water:'Water and landings',rail:'Railway',green:'Park or open space',farm:'Farming',work:'Industry',fun:'Entertainment'};for(const[c,col]of seen)h+=`<li><svg viewBox="0 0 26 14"><circle cx="13" cy="7" r="7" fill="${col}"/><path d="${ICON[c]}" transform="translate(8.2 2.2) scale(.6)" fill="#fff"/></svg>${PN[c]}</li>`;if(on.spots&&SPOTS.some(p=>i>=p[2]))h+='<li><svg viewBox="0 0 26 14"><rect x="6" y="1" width="14" height="12" fill="#5fa845"/></svg>Park grounds</li><li><svg viewBox="0 0 26 14"><path d="M13 1l6 6l-6 6l-6-6Z" fill="#6a3fb5"/></svg>School</li>';if(on.land||on.agri)h+=H('Land');if(on.land||on.agri)for(const c in LAND)if((c==='farm'||L[c])&&(!on.agri||['farm','orchard','office'].includes(c)))h+=`<li><svg viewBox="0 0 26 14"><rect width="26" height="14" fill="${FILL[c]||LAND[c].c}" stroke="#0004"/></svg>${esc(LAND[c].n())}</li>`;
+function keyRows(L){const H=t=>`<li class="kh">${t}</li>`;let h=H('Places');const seen=new Map();for(const m of MARKS)if(on[m.g||'marks']&&i>=m.f&&i<=m.t&&!seen.has(m.ic||m.c))seen.set(m.ic||m.c,MC[m.c]);const PN={gov:'City and government building',medical:'Hospital',shop:'Shops',food:'Food and lodging',stage:'Stage stop',school:'High or historic school',faith:'Church',dharma:'Buddhist temple or Zen centre',crescent:'Muslim place of worship',magen:'Synagogue',om:'Hindu temple',library:'Library',market:'Market',photo:'Photos',people:'People and community',tech:'Technology company',town:'Town landmark',air:'Aviation and research',water:'Water and landings',rail:'Railway',green:'Park or open space',farm:'Farming',work:'Industry',fun:'Entertainment'};for(const[c,col]of seen)h+=`<li><svg viewBox="0 0 26 14"><circle cx="13" cy="7" r="7" fill="${col}"/><path d="${ICON[c]}" transform="translate(8.2 2.2) scale(.6)" fill="#fff"/></svg>${PN[c]}</li>`;if(on.spots&&SPOTS.some(p=>i>=p[2]))h+='<li><svg viewBox="0 0 26 14"><rect x="6" y="1" width="14" height="12" fill="#5fa845"/></svg>Park grounds</li><li><svg viewBox="0 0 26 14"><circle cx="13" cy="7" r="7" fill="#6a3fb5"/><path d="${ICON.school||ICON.town}" transform="translate(8 2) scale(.625)" fill="#fff" fill-rule="evenodd"/></svg>School</li>';if(on.land||on.agri)h+=H('Land');if(on.land||on.agri)for(const c in LAND)if((c==='farm'||L[c])&&(!on.agri||['farm','orchard','office'].includes(c)))h+=`<li><svg viewBox="0 0 26 14"><rect width="26" height="14" fill="${FILL[c]||LAND[c].c}" stroke="#0004"/></svg>${esc(LAND[c].n())}</li>`;
   const ln=(k,n,s)=>ROUTES.some(r=>r.k===k&&live(r).length)?`<li><svg viewBox="0 0 26 14">${s}</svg>${n}</li>`:'',q=(c)=>`<path d="M1 7H25" stroke="${CLS[c][0]}" stroke-width="${CLS[c][2]}"/><path d="M1 7H25" stroke="${CLS[c][1]}" stroke-width="${CLS[c][3]}"/>`;
   if(on.ways)h+=H('Roads and rail')+ln('fwy','Highway',q('fwy'))+ln('exp','Expressway',q('exp'))+ln('art','Main road',q('art'))+ln('loc','Smaller road',q('loc'))+($('side')?'<li><svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#6f6a5e" stroke-width="1.6"/></svg>Side street (date approximate)</li>':'')+ln('rail','Railroad','<path d="M1 7H25" stroke="#111" stroke-width="2"/><path d="M1 7H25" stroke="#111" stroke-width="8" stroke-dasharray="1.6 6"/>')+ln('lrt','Light rail','<path d="M1 7H25" stroke="#0a7f8a" stroke-width="3.5"/>')+ln('grant','Rancho grant line','<path d="M1 7H25" stroke="#a65a12" stroke-width="2.2" stroke-dasharray="9 3 2 3"/>')+(i<2?'<li><svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#a65a12" stroke-width="3" stroke-dasharray="6 4"/></svg>Early trail, approximate</li>':'');
   return h+H('Water and boundaries')+`<li><svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#2b7fb8" stroke-width="2.4"/></svg>Creek</li>`+'<li><svg viewBox="0 0 26 14"><rect width="26" height="14" fill="#fff" stroke="#1b1a17" stroke-opacity=".35"/><rect width="13" height="14" fill="#efe3b0"/></svg>Faded: outside today’s city limits</li>'}
@@ -885,7 +901,7 @@ function place(){
   const lines=[];{const add=(p)=>{for(let j=0;j+1<p.length;j++){const a=tx+p[j][0]*k,b=ty+p[j][1]*k,c=tx+p[j+1][0]*k,d=ty+p[j+1][1]*k;if(Math.max(a,c)<0||Math.min(a,c)>w||Math.max(b,d)<0||Math.min(b,d)>h)continue;lines.push([a,b,c,d])}};
     if(on.ways&&mode!=='survey'){for(const r of ROUTES)for(const sg of live(r))add(G[sg[0]]);if(k>=1.4)for(const st of STREETS){if(!live2(st))continue;const p=st[3],q=[];for(let j=0;j+1<p.length;j+=2)q.push([p[j],p[j+1]]);add(q)}}}
   const covers=(X,Y,bw,bh)=>{const x0=X-bw/2,x1=X+bw/2,y0=Y-bh/2,y1=Y+bh/2;let n=0;for(const[a,b,c,d]of lines){if(Math.max(a,c)<x0||Math.min(a,c)>x1||Math.max(b,d)<y0||Math.min(b,d)>y1)continue;let t0=0,t1=1,ok=true;for(const[p,q]of[[-(c-a),a-x0],[c-a,x1-a],[-(d-b),b-y0],[d-b,y1-b]]){if(p===0){if(q<0){ok=false;break}}else{const t=q/p;if(p<0)t0=Math.max(t0,t);else t1=Math.min(t1,t)}}if(ok&&t0<=t1&&++n>3)break}return n};
-  const z=Math.max(1,Math.min(1.9,1+(k-1.6)/3.5)),g=(z-1)*9;$('pins').style.setProperty('--z',z);
+  const z=Math.max(1,Math.min(1.9,1+(k-1.6)/3.5)),g=(z-1)*9;$('pins').style.setProperty('--z',z);$('world').style.setProperty('--iz',z/k);
   for(const[e,x,y,m]of order){const s=e.lastChild,l=m.n.length*7.1+6+(m.ph&&m.ph.length&&m.g!=="photo"?15:0),picked=sel&&sel.mark===m.id,faith=m.g==='faith';
     const want=m.g!=='photo'&&(picked||(faith?k>1.8:k>.33||m.c==='tech'));let best=null;
     if(want)for(const[side,X,Y]of[['r',x+14+g+l/2,y],['l',x-14-g-l/2,y],['u',x,y-17-g],['d',x,y+17+g]]){if(X-l/2<4||X+l/2>w-4||Y<10||Y>h-10||hitb(X,Y,l,15))continue;const n=covers(X,Y,l-6,13);if(!best||n<best[0])best=[n,side,X,Y];if(!n)break}
@@ -984,8 +1000,17 @@ $('play').onclick=()=>{if(timer)return stop();$('pi').setAttribute('d','M4 2h4.5
   const p=y.parentNode.getBoundingClientRect(),w=t.offsetWidth;t.style.left=Math.max(6,Math.min(p.width-w-6,b.left-p.left+14+n/17*(b.width-28)-w/2))+'px'});
   for(const ev of['pointerleave','pointerup','pointercancel'])y.addEventListener(ev,()=>t.hidden=true)}
 $('year').addEventListener('input',e=>{stop();go(+e.target.value)});
-function chips(){for(const l of['land','ways','names','marks','faith','photo','city','then','spots','hoods'])$('l-'+l).setAttribute('aria-pressed',on[l]);$('m-drawn').setAttribute('aria-pressed',mode==='drawn');$('m-survey').setAttribute('aria-pressed',mode==='survey')}
-for(const l of['land','ways','names','marks','faith','photo','city','then','spots','hoods'])$('l-'+l).onclick=()=>{on[l]=!on[l];chips();draw()};
+(()=>{const bar=document.querySelector('.r3'),p=document.createElement('div'),b=document.createElement('button');
+p.id='layers';p.hidden=true;p.setAttribute('role','group');p.setAttribute('aria-label','Map layers');
+b.className='laybtn';b.id='laybtn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','layers');
+b.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l7 4-7 4-7-4zM2 10l7 4 7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Layers';
+for(const[title,ids]of[['Map',['land','ways','elev','names']],['Places',['marks','spots','faith','photo']],['Boundaries',['then','city','hoods']]]){const h=document.createElement('h3');h.textContent=title;p.append(h,...ids.map(x=>document.getElementById('l-'+x)))}
+p.append(document.getElementById('op').closest('label'));bar.append(b);document.getElementById('dock').append(p);
+const set=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o)};b.onclick=()=>set(p.hidden);
+document.addEventListener('pointerdown',e=>{if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}})})();
+function chips(){for(const l of['land','ways','elev','names','marks','faith','photo','city','then','spots','hoods'])$('l-'+l).setAttribute('aria-pressed',on[l]);$('m-drawn').setAttribute('aria-pressed',mode==='drawn');$('m-survey').setAttribute('aria-pressed',mode==='survey')}
+for(const l of['land','ways','elev','names','marks','faith','photo','city','then','spots','hoods'])$('l-'+l).onclick=()=>{on[l]=!on[l];chips();draw()};
 for(const m of['drawn','survey'])$('m-'+m).onclick=()=>{mode=m;if(m==='survey'&&op>.5){op=.35;$('op').value=35}else if(m==='drawn'&&op<.6){op=.85;$('op').value=85}chips();draw()};
 $('op').addEventListener('input',e=>{op=e.target.value/100;draw()});
 $('survey').addEventListener('error',()=>{if(mode==='survey')oops('the '+STEPS[i].s+' survey map did not load. Check your connection and try again.')});
