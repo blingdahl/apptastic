@@ -11,7 +11,7 @@ Abel Avenue,1950s,yes
 Abelia Way,1960s,yes
 Aberdeen Drive,1960s,yes
 Acacia Avenue,1930s,yes
-Acalanes Drive,1950s,yes
+Acalanes Drive,1960s,yes
 Ada Avenue,1930s,yes
 Adams Court,1970s,yes
 Adele Avenue,1960s,yes
@@ -22,7 +22,7 @@ Aitken Avenue,1950s,yes
 Alamitos Drive,1970s,yes
 Alamo Court,1960s,yes
 Alannah Court,1950s,yes
-Alba Court,1950s,yes
+Alba Court,1960s,yes
 Albatross Drive,1970s,yes
 Alberta Avenue,1930s,yes
 Albertsworth Lane,1950s,yes
@@ -54,12 +54,12 @@ Almanor Avenue;West Ahwanee Avenue,1990s,no
 Almanor Lane,1990s,no
 Almond Avenue,1930s,yes
 Almond Court,1990s,no
-Alridge Drive,1950s,yes
+Alridge Drive,1970s,yes
 Alta Avenue,1930s,yes
 Alta Mesa Avenue,1950s,yes
 Alta Tierra Road,1990s,yes
 Alta Vista Avenue,1990s,yes
-Altadena Drive,1950s,yes
+Altadena Drive,1960s,yes
 Altair Way,1970s,yes
 Altamead Drive,1950s,yes
 Altamont Road,1990s,no
@@ -85,11 +85,11 @@ Anchor Bay Terrace,1990s,no
 Anderson Drive,1950s,yes
 Andover Drive,1960s,yes
 Andover Way,1970s,yes
-Andre Avenue,1960s,yes
+Andre Avenue,1970s,yes
 Andsbury Avenue,1990s,yes
 Angel Avenue,1950s,yes
 Angela Court,1960s,yes
-Angela Drive,1870s–1890s,yes
+Angela Drive,1950s,yes
 Anita Avenue,1960s,yes
 Anna Avenue,1960s,yes
 Annette Lane,1960s,yes
@@ -169,7 +169,7 @@ Balsam Avenue,1990s,no
 Barbara Avenue,1960s,yes
 Barbara Drive,1950s,yes
 Barcelona Court,1990s,yes
-Barclay Court,1960s,yes
+Barclay Court,1970s,yes
 Barley Hill Road,1990s,yes
 Barnsley Way,1990s,yes
 Barron Avenue,1930s,yes
@@ -193,7 +193,7 @@ Beaverton Court,1990s,yes
 Becker Lane,1930s,yes
 Becky Lane,1990s,yes
 Bedford Avenue,1960s,yes
-Bedford Court,1960s,yes
+Bedford Court,1970s,yes
 Beech Street,1930s,yes
 Beechnut Avenue,1950s,yes
 Beechwood Lane,1990s,no
@@ -219,7 +219,7 @@ Belshaw Drive,1990s,yes
 Belvoir Drive,1950s,yes
 Ben Lomond Drive,1960s,yes
 Ben Roe Drive,1960s,yes
-Bend Drive,1950s,yes
+Bend Drive,1970s,yes
 Bendigo Drive,1990s,yes
 Benicia Avenue,1990s,yes
 Benjamin Drive,1960s,yes
@@ -234,7 +234,7 @@ Berry Court East,1990s,no
 Berry Court West,1990s,no
 Berry Drive,1950s,yes
 Berryessa Street,1990s,yes
-Berwick Way,1960s,yes
+Berwick Way,1970s,yes
 Betlo Avenue,1960s,yes
 Bettio Road,1990s,yes
 Beverly Lane,1950s,yes
@@ -253,7 +253,7 @@ Blackfield Way,1950s,yes
 Blackhawk Court,1930s,yes
 Blackhawk Drive,1990s,yes
 Blackwood Terrace,1990s,no
-Blair Avenue,1950s,yes
+Blair Avenue,1960s,yes
 Blair Court,1960s,yes
 Blanchard Way,1960s,yes
 Blander Way,1960s,yes
@@ -264,12 +264,12 @@ Blue Lake Square,1990s,yes
 Blue Oak Lane,1990s,yes
 Bluebird Court,1970s,yes
 Bluejay Drive,1990s,yes
-Bobolink Circle,1960s,yes
+Bobolink Circle,1970s,yes
 Bobwhite Avenue,1970s,yes
 Bodega Drive,1960s,yes
 Bodega Loop,1990s,no
-Boise Court,1960s,yes
-Bonanza Court,1960s,yes
+Boise Court,1970s,yes
+Bonanza Court,1970s,yes
 Bond Way,1930s,yes
 Bonita Avenue,1950s,yes
 Bonneville Way,1960s,yes
@@ -301,9 +301,9 @@ Bright Oaks Court,1970s,yes
 Brighton Place,1960s,yes
 Bristol Terrace,1990s,yes
 Broderick Way,1990s,yes
-Brook Place,1960s,yes
+Brook Place,1970s,yes
 Brookdale Avenue,1950s,yes
-Brookfield Avenue,1950s,yes
+Brookfield Avenue,1960s,yes
 Brookings Lane,1990s,yes
 Brookline Drive,1970s,yes
 Brookmill Road,1960s,yes
@@ -316,7 +316,7 @@ Bryant Avenue,1930s,yes
 Bryant Street,1950s,yes
 Bryson Avenue,1950s,yes
 Buchanan Court,1960s,yes
-Buckingham Drive,1960s,yes
+Buckingham Drive,1970s,yes
 Burgoyne Street,1950s,yes
 Burke Lane,1930s,yes
 Burke Road,1930s,yes
@@ -333,7 +333,7 @@ C Street,1990s,yes
 Caballo Court,1990s,yes
 Calcaterra Place,1960s,yes
 Calderon Avenue,1930s,yes
-Caldwell Court,1960s,yes
+Caldwell Court,1970s,yes
 California Street,1960s,yes
 Calle del Sol,1990s,no
 Cambridge Avenue,1960s,yes
@@ -440,7 +440,7 @@ Chemowa Court,1970s,yes
 Cherry Avenue,1950s,yes
 Cherry Oaks Place,1990s,yes
 Cherrytree Lane,1960s,yes
-Cherrywood Drive,1950s,yes
+Cherrywood Drive,1960s,yes
 Cheshire Way,1960s,yes
 Chesley Avenue,1970s,yes
 Chesley Court,1970s,yes
@@ -448,7 +448,7 @@ Chester Circle,1930s,yes
 Chestnut Avenue,1950s,yes
 Cheyenne Drive,1930s,yes
 Chickadee Court,1980s,yes
-Chiloquin Court,1960s,yes
+Chiloquin Court,1970s,yes
 Chimalus Drive,1990s,no
 Chiquita Avenue,1930s,yes
 Christina Drive,1960s,yes
@@ -488,14 +488,14 @@ Cody Lane,1960s,yes
 Cody Road,1950s,yes
 Coeur D'Alene Way,1960s,yes
 Cole Court,1930s,yes
-Coleraine Court,1960s,yes
+Coleraine Court,1970s,yes
 Colina Drive,1960s,yes
 Colinton Way,1960s,yes
 Colleen Drive,1960s,yes
 College Court,1970s,yes
 College Loop Road,1990s,no
 College Street,1930s,yes
-Collins Court,1950s,yes
+Collins Court,1960s,yes
 Colonial Lane,1970s,yes
 Colonial Oaks Drive,1950s,yes
 Colony Street,1950s,yes
@@ -503,7 +503,7 @@ Colorado Avenue,1930s,yes
 Colorado Place,1990s,yes
 Colton Avenue,1970s,yes
 Columbia Drive,1960s,yes
-Commercial Street,1950s,yes
+Commercial Street,1960s,yes
 Compass Way,1990s,yes
 Concepcion Road,1990s,no
 Concord Avenue,1950s,yes
@@ -520,7 +520,7 @@ Cordilleras Avenue,1950s,yes
 Corina Court,1960s,yes
 Corina Way,1960s,yes
 Cork Oak Way,1960s,yes
-Cormorant Court,1950s,yes
+Cormorant Court,1960s,yes
 Cornelia Court,1960s,yes
 Cornell Drive,1950s,yes
 Coronach Avenue,1960s,yes
@@ -563,7 +563,7 @@ Cristo Rey Drive,1990s,no
 Crittenden Lane,1950s,yes
 Cromart Court,1970s,yes
 Crooked Creek Drive,1990s,yes
-Crosby Court,1950s,yes
+Crosby Court,1960s,yes
 Crow Court,1970s,yes
 Crown Point Terrace,1990s,no
 Croyden Court,1980s,yes
@@ -630,7 +630,7 @@ Derby Court,1990s,yes
 Deroche Court,1960s,yes
 Devona Terrace,1990s,no
 Devonshire Avenue,1930s,yes
-Devoto Street,1950s,yes
+Devoto Street,1960s,yes
 Devri Court,1960s,yes
 Diablo Avenue,1960s,yes
 Diablo Court,1960s,yes
@@ -651,7 +651,7 @@ Dolores Avenue,1930s,yes
 Dominion Avenue,1960s,yes
 Don Court,1960s,yes
 Don Kirk Street,1960s,yes
-Dona Avenue,1950s,yes
+Dona Avenue,1960s,yes
 Donald Drive,1930s,yes
 Donelson Place,1930s,yes
 Donner Court,1960s,yes
@@ -659,7 +659,7 @@ Donner Lane,1990s,no
 Donohoe Street,1960s,yes
 Dorchester Drive,1960s,yes
 Dori Lane,1990s,yes
-Dorset Way,1960s,yes
+Dorset Way,1970s,yes
 Doud Drive,1950s,yes
 Dove Lane,1970s,yes
 Doverton Square,1970s,yes
@@ -674,7 +674,7 @@ Driveway gate,1960s,yes
 Drop Off,1990s,no
 Drucilla Drive,1960s,yes
 Drysdale Drive,1980s,yes
-Dublin Way,1960s,yes
+Dublin Way,1970s,yes
 Dugan Road,1990s,no
 Duke Way,1950s,yes
 Duluth Circle,1960s,yes
@@ -707,7 +707,7 @@ East Hendy Avenue,1990s,yes
 East Iowa Avenue,1930s,yes
 East Maude Avenue,1930s,yes
 East McKinley Avenue,1990s,yes
-East Meadow Circle,1960s,yes
+East Meadow Circle,1970s,yes
 East Meadow Drive,1950s,yes
 East Middlefield Road,1970s,yes
 East Olive Avenue,1960s,yes
@@ -768,7 +768,7 @@ Elka Avenue,1960s,yes
 Ellis Street,1950s,yes
 Elmdale Place,1990s,yes
 Elmhurst Drive,1960s,yes
-Elmira Drive,1960s,yes
+Elmira Drive,1970s,yes
 Elmwood Street,1950s,yes
 Elnora Court,1960s,yes
 Eloise Circle,1990s,yes
@@ -855,7 +855,7 @@ Finn Lane,1990s,yes
 Flora Vista Avenue,1960s,yes
 Florales Drive,1950s,yes
 Florence Street,1930s,yes
-Flowers Lane,1950s,yes
+Flowers Lane,1960s,yes
 Floyd Avenue,1950s,yes
 Flynn Avenue,1990s,yes
 Fontainbleau Terrace,1970s,yes
@@ -864,7 +864,7 @@ Fordham Court,1990s,yes
 Fordham Street,1930s,yes
 Fordham Way,1950s,yes
 Formway Court,1990s,yes
-Fort Laramie Drive,1960s,yes
+Fort Laramie Drive,1970s,yes
 Fountain Park Lane,1990s,yes
 Fowler Lane,1990s,no
 Foxborough Drive,1970s,yes
@@ -884,7 +884,7 @@ Freestone Avenue,1960s,yes
 Fremont Avenue,1930s,yes
 Fremont Pines Lane,1960s,yes
 Fremont Terrace East,1990s,yes
-Fremont Terrace West,1930s,yes
+Fremont Terrace West,1960s,yes
 Frontenac Avenue,1960s,yes
 Frontero Avenue,1930s,yes
 Fuller Terrace,1990s,no
@@ -948,7 +948,7 @@ Gorsey Road,1950s,yes
 Goya Drive,1990s,yes
 Granada Drive,1970s,yes
 Granada Park Circle,1990s,no
-Grand Coulee Avenue,1960s,yes
+Grand Coulee Avenue,1970s,yes
 Granger Avenue,1950s,yes
 Grant Court,1990s,no
 Grant Park Lane,1990s,yes
@@ -970,9 +970,9 @@ Groton Court,1990s,yes
 Grove Avenue,1950s,yes
 Grove Court,1950s,yes
 Grove Lane,1960s,yes
-Guadalupe Drive,1960s,yes
+Guadalupe Drive,1970s,yes
 Guinda Street,1990s,no
-H Lane,1960s,yes
+H Lane,1970s,yes
 H Street,1980s,yes
 Hacienda Court,1970s,yes
 Hacienda Way,1970s,yes
@@ -983,7 +983,7 @@ Hamilton Avenue,1990s,no
 Hamilton Court,1960s,yes
 Hamlin Court,1950s,yes
 Hampton Court,1960s,yes
-Hanover Avenue,1960s,yes
+Hanover Avenue,1970s,yes
 Hans Avenue,1930s,yes
 Hansen Way,1930s,yes
 Harking Drive,1960s,yes
@@ -1004,7 +1004,7 @@ Hawkins Drive,1980s,yes
 Hawthorne Avenue,1930s,yes
 Hawthorne Court,1960s,yes
 Hayman Place,1990s,yes
-Hazelaar Way,1930s,yes
+Hazelaar Way,1950s,yes
 Hazelnut Court,1960s,yes
 Hazelton Avenue,1950s,yes
 Heather Court,1960s,yes
@@ -1061,9 +1061,9 @@ Honfleur Court,1960s,yes
 Honfleur Drive,1960s,yes
 Hooper Lane,1960s,yes
 Hope Street,1930s,yes
-Hopper Way,1950s,yes
+Hopper Way,1960s,yes
 Horizon Avenue,1930s,yes
-Hospital Drive,1960s,yes
+Hospital Drive,1970s,yes
 Houghton Street,1990s,no
 Hubbartt Drive,1950s,yes
 Huckleberry Court,1960s,yes
@@ -1076,7 +1076,7 @@ Hunter Street,1990s,no
 Huntington Lane,1970s,yes
 Hutton Court,1980s,yes
 Hyannis Drive,1990s,yes
-Hyde Park Drive,1960s,yes
+Hyde Park Drive,1970s,yes
 Ilima Court,1930s,yes
 Ilima Way,1960s,yes
 Illinois Street,1950s,yes
@@ -1090,7 +1090,7 @@ Inigo Way,1990s,no
 Inigo Way Extension,1990s,no
 Innovation Way,1960s,yes
 Interdale Way,1990s,no
-Inverness Way,1960s,yes
+Inverness Way,1970s,yes
 Iris Avenue,1990s,no
 Iris Way,1950s,yes
 Irven Court,1950s,yes
@@ -1121,7 +1121,7 @@ Jewell Place,1960s,yes
 Joandra Court,1950s,yes
 Joaquin Extension,1990s,no
 Joaquin Road,1950s,yes
-Joel Way,1960s,yes
+Joel Way,1970s,yes
 Jolly Court,1950s,yes
 Jones Lane,1960s,yes
 Jordan Avenue,1930s,yes
@@ -1145,9 +1145,9 @@ Kamsack Drive,1990s,yes
 Karen Way,1950s,yes
 Kate Drive,1990s,no
 Kathy Lane,1970s,yes
-Kathy Way,1950s,yes
+Kathy Way,1960s,yes
 Katie Court,1960s,yes
-Katrina Way,1960s,yes
+Katrina Way,1970s,yes
 Kay Drive,1960s,yes
 Kearny Terrace,1990s,no
 Keats Court,1940s,yes
@@ -1191,18 +1191,18 @@ Klee Court,1970s,yes
 Knoll Drive,1960s,yes
 Knollwood Lane,1970s,yes
 Knowlton Drive,1960s,yes
-Kodiak Court,1960s,yes
+Kodiak Court,1970s,yes
 Kriste Lane,1990s,no
 Kyle Court,1980s,yes
 La Avenida Street,1930s,yes
 La Bella Avenue,1950s,yes
 La Calle Court,1960s,yes
 La Conner Drive,1960s,yes
-La Crosse Court,1960s,yes
-La Crosse Drive,1960s,yes
+La Crosse Court,1970s,yes
+La Crosse Drive,1970s,yes
 La Cuesta Drive,1950s,yes
 La Donna Avenue,1930s,yes
-La Grande Drive,1960s,yes
+La Grande Drive,1970s,yes
 La Jennifer Way,1950s,yes
 La Lanne Court,1960s,yes
 La Loma Court,1990s,no
@@ -1274,12 +1274,12 @@ Lewiston Court,1960s,yes
 Lewiston Drive,1960s,yes
 Lexington Drive,1960s,yes
 Lida Drive,1960s,yes
-Liebre Court,1960s,yes
+Liebre Court,1970s,yes
 Lilac Lane,1980s,yes
 Lime Drive,1960s,yes
 Limetree Lane,1960s,yes
 Lincoln Avenue,1950s,yes
-Lincoln Drive,1960s,yes
+Lincoln Drive,1970s,yes
 Linda Vista Avenue,1970s,yes
 Linda Vista Way,1960s,yes
 Lindbergh Avenue,1990s,yes
@@ -1349,7 +1349,7 @@ Mackall Way,1960s,yes
 Mackay Drive,1960s,yes
 Maclane,1950s,yes
 Maclane Street,1950s,yes
-Macon Avenue,1950s,yes
+Macon Avenue,1970s,yes
 Macon Drive,1990s,no
 Macon Road,1980s,yes
 Maddux Drive,1950s,yes
@@ -1400,7 +1400,7 @@ Margaret Court,1960s,yes
 Margarita Avenue,1930s,yes
 Margarita Court,1970s,yes
 Margo Drive,1970s,yes
-Maria Lane,1960s,yes
+Maria Lane,1970s,yes
 Mariani Drive,1990s,yes
 Marianne Court,1990s,no
 Marich Way,1950s,yes
@@ -1456,10 +1456,10 @@ McKenzie Avenue,1950s,yes
 McNair Street,1990s,yes
 Meadow Lane,1960s,yes
 Medford Drive,1960s,yes
-Melba Court,1950s,yes
+Melba Court,1960s,yes
 Melon Court,1960s,yes
 Mercedes Avenue,1930s,yes
-Mercy Street,1870s–1890s,yes
+Mercy Street,1930s,yes
 Meridian Way,1950s,yes
 Merrimac Drive,1960s,yes
 Merritt Court,1950s,yes
@@ -1529,7 +1529,7 @@ Moreno Avenue,1930s,yes
 Morgan Court,1980s,yes
 Morgan Place,1960s,yes
 Morgan Street,1960s,yes
-Morningside Drive,1950s,yes
+Morningside Drive,1960s,yes
 Morris Drive,1950s,yes
 Morton Avenue,1960s,yes
 Morton Court,1960s,yes
@@ -1594,7 +1594,7 @@ Noble Street,1990s,no
 Nome Court,1970s,yes
 Norfolk Pine Avenue,1990s,yes
 Noriega Avenue,1970s,yes
-Norland Drive,1960s,yes
+Norland Drive,1970s,yes
 Normandy Court,1990s,yes
 Normandy Lane,1990s,yes
 North Akron Road,1990s,yes
@@ -1661,8 +1661,8 @@ Olive Tree Lane,1990s,yes
 Olson Way,1980s,yes
 Oneida Drive,1970s,yes
 Oneonta Drive,1990s,yes
-Ontario Court,1960s,yes
-Ontario Drive,1960s,yes
+Ontario Court,1970s,yes
+Ontario Drive,1970s,yes
 Orange Avenue,1990s,yes
 Orangetree Lane,1960s,yes
 Orchard Avenue,1950s,yes
@@ -1688,10 +1688,10 @@ Ottawa Court,1990s,yes
 Otterson Court,1990s,yes
 Our Lane,1990s,no
 Outlook Drive,1950s,yes
-Owen Sound Drive,1960s,yes
+Owen Sound Drive,1970s,yes
 Oxbow Court,1990s,yes
 Oxford Avenue,1960s,yes
-Oxford Drive,1960s,yes
+Oxford Drive,1970s,yes
 Pacchetti Way,1990s,no
 Pacific Drive,1990s,yes
 Paco Drive,1930s,yes
@@ -1787,13 +1787,13 @@ Plum Avenue,1960s,yes
 Plumtree Lane,1960s,yes
 Plymouth Drive,1960s,yes
 Plymouth Street,1930s,yes
-Pointe Claire Court,1960s,yes
+Pointe Claire Court,1970s,yes
 Pointe Claire Drive,1960s,yes
 Polaris Avenue,1960s,yes
 Polaris Terrace,1990s,no
 Polk Avenue,1960s,yes
-Polk Court,1960s,yes
-Pollack Road,1960s,yes
+Polk Court,1970s,yes
+Pollack Road,1970s,yes
 Pome Avenue,1960s,yes
 Pomegranate Court,1960s,yes
 Pomelo Court,1970s,yes
@@ -1817,13 +1817,13 @@ Princess Ellena Court,1990s,yes
 Princeton Drive,1990s,yes
 Priscilla Court,1950s,yes
 Priscilla Lane,1990s,yes
-Pritchett Court,1960s,yes
+Pritchett Court,1970s,yes
 Pritchett Way,1930s,yes
-Private driveway Cold Spring Lane,1960s,yes
+Private driveway Cold Spring Lane,1970s,yes
 Promethean Way,1990s,no
 Prospect Avenue,1990s,yes
 Prune Court,1990s,yes
-Prunelle Court,1950s,yes
+Prunelle Court,1970s,yes
 Puccini Drive,1990s,yes
 Pulgas Avenue,1930s,yes
 Pulora Court,1960s,yes
@@ -1840,7 +1840,7 @@ Quail Meadow Road,1990s,yes
 Quartz Court,1990s,no
 Quebec Court,1980s,yes
 Queen Anne Drive,1970s,yes
-Queen Charlotte Drive,1960s,yes
+Queen Charlotte Drive,1970s,yes
 Queensbury Avenue,1960s,yes
 Queenstown Court,1970s,yes
 Quetta Avenue,1970s,yes
@@ -1854,7 +1854,7 @@ Rainbow Drive,1970s,yes
 Raines Terrace,1990s,no
 Rambow Drive,1950s,yes
 Ramon Drive,1950s,yes
-Ramona Avenue,1950s,yes
+Ramona Avenue,1960s,yes
 Ramona Circle,1990s,yes
 Ramona Street,1950s,yes
 Ramos Court,1990s,yes
@@ -1867,14 +1867,14 @@ Randolph Parkway,1930s,yes
 Ranere Court,1990s,yes
 Rangpur Court,1990s,yes
 Raquel Court,1990s,no
-Raquel Lane,1960s,yes
+Raquel Lane,1970s,yes
 Ravendale Drive,1990s,yes
 Ravensbury Avenue,1950s,yes
 Ravenswood Drive,1960s,yes
 Ray Avenue,1950s,yes
 Raymundo Avenue,1950s,yes
 Rebecca Lane,1990s,yes
-Redcliff Court,1950s,yes
+Redcliff Court,1960s,yes
 Redondo Terrace,1990s,no
 Redwood Circle,1990s,yes
 Reflection Way,1990s,no
@@ -1891,17 +1891,17 @@ Rengstorff Avenue,1960s,yes
 Reseda Drive,1970s,yes
 Revelstoke Way,1970s,yes
 Revere Drive,1980s,yes
-Reynella Court,1960s,yes
+Reynella Court,1970s,yes
 Rhodes Drive,1950s,yes
 Rhus Ridge Road,1990s,no
 Ribier Court,1960s,yes
 Rich Avenue,1950s,yes
 Rich Place,1950s,yes
 Richard Court,1960s,yes
-Richardson Avenue,1870s–1890s,yes
+Richardson Avenue,1950s,yes
 Richardson Court,1960s,yes
 Richelieu Court,1970s,yes
-Richelieu Place,1960s,yes
+Richelieu Place,1970s,yes
 Rickey's Lane,1990s,no
 Rickey's Way,1990s,no
 Ridgemont Drive,1970s,yes
@@ -2029,7 +2029,7 @@ Santander Court,1990s,yes
 Sara Avenue,1970s,yes
 Sara Court,1970s,yes
 Sara Lane,1950s,yes
-Saranac Drive,1930s,yes
+Saranac Drive,1970s,yes
 Saskatchewan Drive,1960s,yes
 Satake Court,1990s,no
 Satsuma Terrace,1990s,no
@@ -2052,8 +2052,8 @@ Seminole Way,1960s,yes
 Sequoia Drive,1990s,yes
 Sequoia Way,1990s,yes
 Sesame Court,1980s,yes
-Sesame Drive,1950s,yes
-Sevely Drive,1950s,yes
+Sesame Drive,1960s,yes
+Sevely Drive,1960s,yes
 Seven Acres Lane,1930s,yes
 Severyns Avenue,1950s,yes
 Sevilla Drive,1960s,yes
@@ -2093,7 +2093,7 @@ Silvia Court,1960s,yes
 Silvia Drive,1930s,yes
 Simkins Court,1950s,yes
 Sioux Lane,1970s,yes
-Sladky Avenue,1870s–1890s,yes
+Sladky Avenue,1940s,yes
 Sleeper Avenue,1930s,yes
 Smyrna Court,1960s,yes
 Snell Lane,1990s,no
@@ -2106,7 +2106,7 @@ Solana Drive,1960s,yes
 Somerset Court,1970s,yes
 Somerset Drive,1960s,yes
 Sondgrath Way,1990s,yes
-Sonia Way,1940s,yes
+Sonia Way,1950s,yes
 Soquel Way,1990s,yes
 Sorrento Court,1990s,yes
 South Akron Road,1990s,yes
@@ -2119,12 +2119,12 @@ South Cashmere Terrace,1990s,yes
 South Castlerock Terrace,1990s,yes
 South Clark Avenue,1950s,yes
 South Court,1950s,yes
-South Drive,1960s,yes
+South Drive,1970s,yes
 South El Monte Avenue,1870s–1890s,yes
 South Fair Oaks Avenue,1960s,yes
 South Frances Street,1930s,yes
 South Gordon Way,1930s,yes
-South Knickerbocker Drive,1950s,yes
+South Knickerbocker Drive,1960s,yes
 South Mary Avenue,1950s,yes
 South Mathilda Avenue,1950s,yes
 South Murphy Avenue,1930s,yes
@@ -2149,10 +2149,10 @@ Springer Terrace,1950s,yes
 Springhill Drive,1990s,yes
 Spruce Lane,1990s,no
 Stacey Court,1990s,yes
-Stagi Court,1960s,yes
-Stagi Lane,1960s,yes
+Stagi Court,1970s,yes
+Stagi Lane,1970s,yes
 Stamm Avenue,1960s,yes
-Stanford Avenue,1870s–1890s,yes
+Stanford Avenue,1940s,yes
 Stanley Avenue,1950s,yes
 Stanley Way,1950s,yes
 Stanwirth Court,1990s,yes
@@ -2197,7 +2197,7 @@ Sunkist Lane,1950s,yes
 Sunnymount Avenue,1960s,yes
 Sunnyvale-Saratoga Road,1930s,yes
 Sunnyview Lane,1950s,yes
-Sunrise Court,1950s,yes
+Sunrise Court,1970s,yes
 Sunset Avenue,1950s,yes
 Sunshine Court,1950s,yes
 Sunshine Drive,1950s,yes
@@ -2219,10 +2219,10 @@ Syracuse Drive,1960s,yes
 Tahoe Lane,1990s,no
 Tahoe Terrace,1970s,yes
 Talisman Court,1990s,yes
-Talisman Drive,1950s,yes
+Talisman Drive,1960s,yes
 Tamalpais Street,1960s,yes
 Tami Way,1990s,yes
-Tanager Court,1950s,yes
+Tanager Court,1960s,yes
 Tangerine Way,1960s,yes
 Tanland Drive,1970s,yes
 Tara Street,1950s,yes
@@ -2283,7 +2283,7 @@ Toft Street,1960s,yes
 Tomi Lea Street,1950s,yes
 Topar Avenue,1950s,yes
 Torello Lane,1990s,yes
-Torland Court,1950s,yes
+Torland Court,1970s,yes
 Torreya Court,1990s,yes
 Torrington Drive,1950s,yes
 Torwood Court,1990s,yes
@@ -2303,7 +2303,7 @@ Tripiano Court,1990s,yes
 Trophy Drive,1970s,yes
 Troy Court,1960s,yes
 Truman Avenue,1930s,yes
-Trumbull Court,1960s,yes
+Trumbull Court,1970s,yes
 Tryna Drive,1990s,yes
 Tulane Avenue,1950s,yes
 Tulane Court,1950s,yes
@@ -2315,9 +2315,9 @@ Tyndall Street,1930s,yes
 Tyrella Avenue,1930s,yes
 University Avenue,1930s,yes
 University Terrace,1990s,no
-Utica Court,1960s,yes
-Utica Drive,1960s,yes
-Valcartier Drive,1950s,yes
+Utica Court,1970s,yes
+Utica Drive,1970s,yes
+Valcartier Drive,1970s,yes
 Valencia Avenue,1990s,yes
 Valencia Drive,1970s,yes
 Valencia Street,1960s,yes
@@ -2332,7 +2332,7 @@ Van Court,1990s,no
 Vance Lane,1960s,yes
 Vanderbilt Court East,1960s,yes
 Vanderbilt Court West,1970s,yes
-Vanderbilt Drive,1950s,yes
+Vanderbilt Drive,1960s,yes
 Vaquero Drive,1970s,yes
 Vaqueros Avenue,1990s,yes
 Vargas Terrace,1980s,yes
@@ -2347,7 +2347,7 @@ Vera Cruz Avenue,1930s,yes
 Verano Drive,1950s,yes
 Verbena Drive,1960s,yes
 Verdosa Drive,1930s,yes
-Vernal Court,1950s,yes
+Vernal Court,1960s,yes
 Vernon Avenue,1950s,yes
 Vernon Terrace,1950s,yes
 Veronica Court,1990s,yes
@@ -2359,7 +2359,7 @@ Via Huerta,1990s,yes
 Vicente Drive,1970s,yes
 Victor Way,1950s,yes
 Victoria Court,1960s,yes
-Victoria Place,1960s,yes
+Victoria Place,1970s,yes
 Victory Avenue,1960s,yes
 Victory Road,1990s,yes
 View Street,1930s,yes
@@ -2367,7 +2367,7 @@ Villa Drive,1930s,yes
 Villa Nueva Court,1970s,yes
 Villa Nueva Way,1970s,yes
 Villa Real,1990s,yes
-Villa Robleda Drive,1960s,yes
+Villa Robleda Drive,1970s,yes
 Villa Street,1930s,yes
 Villa Vera,1990s,yes
 Villa Vista,1990s,yes
@@ -2390,7 +2390,7 @@ Wake Forest Drive,1960s,yes
 Wakefield Terrace,1960s,yes
 Walker Drive,1960s,yes
 Wallcott Avenue,1990s,yes
-Wallis Court,1950s,yes
+Wallis Court,1970s,yes
 Walnut Avenue,1950s,yes
 Walnut Drive,1960s,yes
 Walter Hays Drive,1990s,no
@@ -2489,7 +2489,7 @@ Williams Way,1970s,yes
 Willmar Drive,1950s,yes
 Willowpond Lane,1990s,no
 Wilmington Terrace,1990s,no
-Wilson Court,1960s,yes
+Wilson Court,1970s,yes
 Wilton Avenue,1930s,yes
 Wimbleton Place,1970s,yes
 Windimer Drive,1960s,yes
@@ -2515,7 +2515,7 @@ Woodleaf Way,1990s,yes
 Woods Lane,1990s,no
 Woodstock Lane,1950s,yes
 Woodview,1970s,yes
-Woodview Terrace,1960s,yes
+Woodview Terrace,1970s,yes
 Wortham Court,1980s,yes
 Wright Avenue,1930s,yes
 Wright Court,1950s,yes
@@ -2531,11 +2531,11 @@ Yerba Santa Avenue,1930s,yes
 Ynigo Way,1990s,yes
 Yorkshire Drive,1970s,yes
 Yorkshire Way,1950s,yes
-Yorkton Drive,1960s,yes
+Yorkton Drive,1970s,yes
 Yorktown Drive,1960s,yes
-Yosemite Avenue,1870s–1890s,yes
+Yosemite Avenue,1950s,yes
 Young Court,1990s,yes
 Yuba Drive,1930s,yes
 Yukon Drive,1990s,yes
 Zinfandel Way,1990s,no
-Zook Road,1950s,yes
+Zook Road,1970s,yes

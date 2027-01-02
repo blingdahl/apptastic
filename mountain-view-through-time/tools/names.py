@@ -128,3 +128,17 @@ $('water').innerHTML=wa;""")
 sub("$('world').style.setProperty('--iz',z/k);","$('world').style.setProperty('--iz',z/k);$('world').style.setProperty('--inv',1/k);")
 sub('#layers h3{','#world .fanlbl{scale:var(--inv,1)}\n#layers h3{')
 sub("if(on.land||on.agri)h+=H('Land');","if(i<=7)h+=H('Creeks')+'<li><svg viewBox=\"0 0 26 14\"><path d=\"M2 12L9 9M9 9L22 2M9 9L24 7M9 9L18 12\" fill=\"none\" stroke=\"#2b7fb8\" stroke-width=\"1.5\" stroke-dasharray=\"4 2\"/></svg>Creek fans out and ends (1899 survey)</li><li><svg viewBox=\"0 0 26 14\"><path d=\"M1 7H25\" stroke=\"#2b7fb8\" stroke-width=\"2\" stroke-dasharray=\"1.5 4\" stroke-linecap=\"round\"/></svg>Seasonal creek, dotted on the survey</li>';if(on.land||on.agri)h+=H('Land');")
+
+# ---------- the 1899 sheet is drawn where its roads line up (see shift99.py) ----------
+sub("if(sv){const u=","im.setAttribute('x',st.s===1899?-274:-300);im.setAttribute('y',st.s===1899?-992:-960);\n  if(sv){const u=")
+sub('wa+=`<g pointer-events="none">`+fan(','wa+=`<g pointer-events="none" transform="translate(26 -32)">`+fan(')
+
+# ---------- schools the survey maps label that were missing ----------
+_sch=[('sv_whis','Whisman School',725,478,9,10,['u1943','u1953'],'The 1943 and 1953 survey maps label a Whisman school here, on Stierlin Road.'),
+('sv_dana','Dana Street School',657,1022,10,10,['u1953'],'Labelled on the 1953 survey map.'),
+('sv_high','Highway School',750,1260,10,10,['u1953'],'Labelled on the 1953 survey map, beside El Camino Real.'),
+('sv_carm','Carmel School',672,1725,11,12,['u1961'],'A Los Altos School District school, labelled on the 1961 and 1973 survey maps.'),
+('sv_ramon','San Ramon School',501,691,11,13,['u1961'],'Labelled on the 1961, 1973 and 1981 survey maps.'),
+('sv_holy','Holy Cross High School',537,1251,11,13,['u1961'],'Labelled on the 1961, 1973 and 1981 survey maps.')]
+_js=','.join(json.dumps(dict(id=i,n=n,at=[x,y],f=f,t=t,c='school',r=r,b='A',w=w+' The position is read from the map, and opening and closing dates were not checked.'),ensure_ascii=False) for i,n,x,y,f,t,r,w in _sch)
+sub("function chips(){","MARKS.push("+_js+");\nfunction chips(){")

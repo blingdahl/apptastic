@@ -47,7 +47,7 @@ Periods are numbered from 0. Every "from" and "to" below is a period number, bot
 | `text`, `how` | Wording that differs by city |
 | `icons`, `markColours`, `keyPlaces` | Extra icons, colours and key labels |
 
-Optional: `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
+Optional: `sheetBox` (where the old maps sit, if they cover only part of the frame), `sheetShift` (`{1899: [26, -32]}` moves one old map to line it up, in map units), `peopleExtra(api, cite)` (HTML under the population chart), `pop.other` with `pop2` on each step (a second place on the chart, dashed), `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
 
 For drawings of your own, `extras(api)`, `waysExtra(api)` and `waterExtra(api)` return SVG. `api` gives the current state (`i`, `on`, `sel`, `mode`, `k`, `G`) and a few helpers. Give a shape `data-mark="id"` to open a place, or `data-x="kind:3"` to open `cards.kind(3)`.
 

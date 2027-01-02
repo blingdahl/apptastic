@@ -12,7 +12,7 @@ pg=E[1086342630];xs,ys=pg[::2],pg[1::2];cx,cy=round(sum(xs)/len(xs)),round(sum(y
 P.append(['park','Schaefer Park',17,[cx,cy],[pg],'A small city park beside McKelvey, with a playground, walking path and warm-season water and sand play. It opened along with the rebuilt McKelvey Park in 2020. A reader’s comment in the Mountain View Voice says it honours Don Schaeffer, a longtime St. Francis Acres resident and former head of the city’s parks and recreation; no official source for that was found. The shading marks the play area only.','A',['schaefer','mvv2020']])
 mb=park('Mercy-Bush Park')
 mb[2]=15;mb[6]='D';mb[7]=['omvna','evendo']
-mb[5]='Neighbours helped design it: in April 2000 the Parks and Recreation Commission approved a plan developed from a drawing by 14-year-old Amy Davis, who lived nearby. The $400,000 budget came from fees paid by new housing, and completion was then expected in early 2001. The park’s plaque is reported to give a dedication date of 26 March 2007; why the dates differ was not found.'
+mb[5]='Neighbours helped design it: in April 2000 the Parks and Recreation Commission approved a plan developed from a drawing by 14-year-old Amy Davis, who lived nearby. The $400,000 budget came from fees paid by new housing, and completion was then expected in early 2001. The park’s plaque is reported to give a dedication date of March 26, 2007; why the dates differ was not found.'
 json.dump(P,open('site/places.json','w'),separators=(',',':'),ensure_ascii=False)
 s=open('site/index.html').read()
 def rep(a,b):
