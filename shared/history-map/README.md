@@ -1,0 +1,62 @@
+# history-map
+
+The engine behind the "through time" maps. A city page brings its own periods, shapes, places and sources. This folder draws them: timeline and play button, narration, panning and zooming, land, roads and pins, name placement, cards with sources, the story panel, the layer menu and the map key.
+
+Used by [Taipei through time](../../taipei-through-time/). It was taken out of [Mountain View through time](../../mountain-view-through-time/).
+
+- `history-map.js`: defines `HistoryMap.start(city)`, `HistoryMap.projector(west, north, unitsPerDegree)` and `HistoryMap.ICON`
+- `history-map.css`: the look
+
+There is no build step. A change here reaches every map that uses it, so check each of them before pushing.
+
+## Starting a new city
+
+Copy `taipei-through-time/index.html`, then write the two data files. The page body needs only the scripts, because the engine builds the rest.
+
+```js
+HistoryMap.start({
+  id: 'taipei', title: 'Taipei through time', place: 'Taipei',
+  STEPS, ROUTES, MARKS, SRC, GEO,
+  frame: [0, 0, 1509, 1760],        // the whole map, in map units: left, top, right, bottom
+  homeBox: [390, 640, 1180, 1400],  // first view
+  allBox: [0, 0, 1509, 1760],       // view after the "whole city" button
+  land, landWhy, layers, text, how, pop, sheet,
+});
+```
+
+Periods are numbered from 0. Every "from" and "to" below is a period number, both included.
+
+| Data | Shape |
+| --- | --- |
+| `STEPS` | `{d: '1890s', t: title, p: [paragraphs], n: note, s: sheet, pop: [year, people]}`. `[id]` in a paragraph becomes a numbered source link. `s: 1904` shows `survey-1904.webp` in the survey view |
+| `SRC` | `[id, title, url, note]`. Ids are letters and digits only |
+| `ROUTES` | `{id, n, zh, k, b, w, r, seg, short}`. `k` is `fwy`, `exp`, `art`, `loc`, `rail`, `lrt`, `metro` (needs `colour`), `water`, `wall`, `grant` or `city`. `seg` is a list of `[name in GEO.roads, from, to, style]`, where style is empty, `trail` or `under` |
+| `MARKS` | `{id, n, zh, c, ic, g, at: [x, y], f, t, w, b, r, ph}`. `c` sets the colour, `ic` the icon, `g` the layer (default `marks`), `ph` pictures |
+| `GEO` | `{roads: {name: points}, land: [{class: svg path}], landOf: [land index per period], share: [percent per class, per period], city: [rings]}` |
+
+`b` says how well something is known: `S` surveyed, `D` documented, `A` approximate. `w` is the text on the card and `r` its source ids.
+
+| Setting | What it does |
+| --- | --- |
+| `land`, `fill` | Classes in drawing order: `{farm: {n: period => name, c: colour}}`. `base` names the class that fills the background (default `farm`) |
+| `landWhy(c, i)` | `[text, basis, source ids]` for a tapped area |
+| `layers` | `[[heading, [[id, label, on at start], ...]], ...]` |
+| `sheet(i, survey)` | The line under the title |
+| `pop` | Population chart and labels |
+| `places` | Names written on the map: `[text, x, y, from, to, size, colour]` |
+| `text`, `how` | Wording that differs by city |
+| `icons`, `markColours`, `keyPlaces` | Extra icons, colours and key labels |
+
+Optional: `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
+
+For drawings of your own, `extras(api)`, `waysExtra(api)` and `waterExtra(api)` return SVG. `api` gives the current state (`i`, `on`, `sel`, `mode`, `k`, `G`) and a few helpers. Give a shape `data-mark="id"` to open a place, or `data-x="kind:3"` to open `cards.kind(3)`.
+
+## Narration
+
+The speaker button reads each period aloud during play, one paragraph at a time, with a British voice from the browser if there is one. It is the narration written for Mountain View, unchanged. Source numbers are left out of what is read, so write paragraphs that sound right without them. The button is hidden in browsers that cannot speak.
+
+## For whoever is working on Mountain View
+
+- Mountain View still has its own copy of this code in its `index.html`. Nothing in its folder depends on this one until the pull request that moves it over is merged.
+- After that, changes to the map itself belong here, and changes to Mountain View's content stay in its folder.
+- Until then, a fix made to the map code in one place needs making in the other.

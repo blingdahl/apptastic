@@ -1,0 +1,86 @@
+id,title,url,note
+u1904,"Taiwan topographic map, 1:20,000, 1904 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=tileserver&l=JM20K_1904,"The earliest detailed survey used here. Rivers, settlements, roads and railways of the 1900s are traced from it."
+u1921,"Topographic map, 1:25,000, 1921 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=tileserver&l=JM25K_1921,Built-up land and roads of the 1920s.
+u1945,"US Army city plan of Taihoku, 1945 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=AMCityPlan_1945,Covers the inner city only. Built-up land and streets of the 1930s to 1950s.
+u1966,"Taipei map, 1:10,000, 1966 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_10K_1966,Built-up land and roads of the 1960s. Parts of the hills are blank.
+a1974,"Aerial photo of Taipei, 1974 (Academia Sinica)",https://gis.sinica.edu.tw/showwmts/index.php?s=taipei&l=Taipei_aerialphoto_1974,"Used to check roads, rivers and the edge of the city in the 1970s."
+sinica,"Taipei historical maps, Center for GIS, RCHSS, Academia Sinica",https://gis.sinica.edu.tw/taipei/,The library that scanned and aligned the old maps. Its map layers are licensed CC BY-NC.
+osm,OpenStreetMap,https://www.openstreetmap.org/copyright,"Today’s rivers, roads, parks, metro lines and the positions of most places. © OpenStreetMap contributors, ODbL."
+hist,"History of Taipei, Wikipedia",https://en.wikipedia.org/wiki/History_of_Taipei,"Early settlement, the prefecture, Japanese rule and the city’s changing status."
+zhtp,"臺北市, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E5%B8%82,Population figures and city plans.
+walls,"Walls of Taipei, Wikipedia",https://en.wikipedia.org/wiki/Walls_of_Taipei,Dates of the city wall.
+zhwall,"臺北城, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E5%9F%8E,"Size, building and demolition of the wall."
+dada,"Dadaocheng, Wikipedia",https://en.wikipedia.org/wiki/Dadaocheng,The tea port north of the walled city.
+zhdada,"大稻埕, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%A8%BB%E5%9F%95,"First shops, tea firms and the Dihua Street campaign."
+wanhua,"Wanhua District, Wikipedia",https://en.wikipedia.org/wiki/Wanhua_District,"Bangka, the oldest quarter."
+lung,"Bangka Lungshan Temple, Wikipedia",https://en.wikipedia.org/wiki/Bangka_Lungshan_Temple,
+bopi,"Bopiliao Historic Block, Wikipedia",https://en.wikipedia.org/wiki/Bopiliao_Historic_Block,
+baoan,"Dalongdong Baoan Temple, Wikipedia",https://en.wikipedia.org/wiki/Dalongdong_Baoan_Temple,
+conf,"Taipei Confucius Temple, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Confucius_Temple,
+xiahai,"Taipei Xia-Hai City God Temple, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Xia-Hai_City_God_Temple,
+ciyou,"松山慈祐宮, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E6%9D%BE%E5%B1%B1%E6%85%88%E7%A5%90%E5%AE%AE,
+zhishan,"芝山岩, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E8%8A%9D%E5%B1%B1%E5%B2%A9,"The archaeological site, temple and 1896 killings."
+yuan,"圓山遺址, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E5%9C%93%E5%B1%B1%E9%81%BA%E5%9D%80,Shell mound and the cultures found there.
+liu,"瑠公圳, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E7%91%A0%E5%85%AC%E5%9C%B3,The irrigation canal.
+tms,"Taipei Main Station, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Main_Station,
+tam,"Tamsui line, Wikipedia",https://en.wikipedia.org/wiki/Tamsui_line,The railway that the metro replaced.
+xdl,"新店線 (台鐵), Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E6%96%B0%E5%BA%97%E7%B7%9A_(%E5%8F%B0%E9%90%B5),The railway to Xindian.
+wanst,"Wanhua railway station, Wikipedia",https://en.wikipedia.org/wiki/Wanhua_railway_station,
+songst,"Songshan railway station, Wikipedia",https://en.wikipedia.org/wiki/Songshan_railway_station,
+nanst,"Nangang railway station, Wikipedia",https://en.wikipedia.org/wiki/Nangang_railway_station,
+under,"Taipei Railway Underground Project, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Railway_Underground_Project,When each stretch of railway went underground.
+metro,"Taipei Metro, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Metro,Opening dates of the metro lines.
+mrtdates,"Taipei Metro yearbook table, Taipei City Government",https://www-ws.gov.taipei/001/Upload/389/relfile/19600/9327835/3a1d4d68-933e-4052-b03c-ebfe1bd41221.pdf,Opening date of each section.
+keel,"基隆河, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E5%9F%BA%E9%9A%86%E6%B2%B3,The two straightenings of the Keelung River.
+tbr,"臺北大橋, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E5%A4%A7%E6%A9%8B,
+meiji,"中山橋 (臺北市), Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E6%A9%8B_(%E8%87%BA%E5%8C%97%E5%B8%82),
+shrroad,"敕使街道, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E6%95%95%E4%BD%BF%E8%A1%97%E9%81%93,"The shrine road, now Zhongshan North Road."
+shrine,"Taiwan Grand Shrine, Wikipedia",https://en.wikipedia.org/wiki/Taiwan_Grand_Shrine,
+ghotel,"Grand Hotel (Taipei), Wikipedia",https://en.wikipedia.org/wiki/Grand_Hotel_(Taipei),
+air,"Songshan Airport, Wikipedia",https://en.wikipedia.org/wiki/Songshan_Airport,
+raid,"Raid on Taipei, Wikipedia",https://en.wikipedia.org/wiki/Raid_on_Taipei,
+pres,"Presidential Office Building, Wikipedia","https://en.wikipedia.org/wiki/Presidential_Office_Building,_Taipei",
+guest,"Taipei Guest House, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Guest_House,
+ntm,"National Taiwan Museum, Wikipedia",https://en.wikipedia.org/wiki/National_Taiwan_Museum,
+p228,"228 Peace Memorial Park, Wikipedia",https://en.wikipedia.org/wiki/228_Peace_Memorial_Park,
+i228,"February 28 incident, Wikipedia",https://en.wikipedia.org/wiki/February_28_incident,Estimates of the number killed vary widely between sources.
+mcd,"Machangding Memorial Park, Wikipedia",https://en.wikipedia.org/wiki/Machangding_Memorial_Park,
+zsh,"Zhongshan Hall, Wikipedia",https://en.wikipedia.org/wiki/Zhongshan_Hall,
+red,"Red House Theater, Wikipedia",https://en.wikipedia.org/wiki/Red_House_Theater,
+ntu,"National Taiwan University, Wikipedia",https://en.wikipedia.org/wiki/National_Taiwan_University,
+botan,"Taipei Botanical Garden, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Botanical_Garden,
+hua,"Huashan 1914 Creative Park, Wikipedia",https://en.wikipedia.org/wiki/Huashan_1914_Creative_Park,
+scp,"Songshan Cultural and Creative Park, Wikipedia",https://en.wikipedia.org/wiki/Songshan_Cultural_and_Creative_Park,
+rwork,"Taipei Railway Workshop, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Railway_Workshop,
+kiku,"Kikumoto Department Store, Wikipedia",https://en.wikipedia.org/wiki/Kikumoto_Department_Store,
+expo,"始政四十周年記念臺灣博覽會, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E5%A7%8B%E6%94%BF%E5%9B%9B%E5%8D%81%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%E8%87%BA%E7%81%A3%E5%8D%9A%E8%A6%BD%E6%9C%83,The 1935 exhibition.
+circ,"建成圓環, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E5%BB%BA%E6%88%90%E5%9C%93%E7%92%B0,
+beitou,"Beitou Hot Spring Museum, Wikipedia",https://en.wikipedia.org/wiki/Beitou_Hot_Spring_Museum,
+shilin,"Shilin Night Market, Wikipedia",https://en.wikipedia.org/wiki/Shilin_Night_Market,
+ntuh,"National Taiwan University Hospital, Wikipedia",https://en.wikipedia.org/wiki/National_Taiwan_University_Hospital,
+mackay,"Mackay Memorial Hospital, Wikipedia",https://en.wikipedia.org/wiki/Mackay_Memorial_Hospital,
+zoo,"Taipei Zoo, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Zoo,
+chung,"Chunghwa Market, Taipei Times",https://www.taipeitimes.com/News/feat/archives/2017/10/15/2003680361,The eight market buildings along the railway.
+mosque,"Taipei Grand Mosque, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Grand_Mosque,
+htk,"Hsing Tian Kong, Wikipedia",https://en.wikipedia.org/wiki/Hsing_Tian_Kong,
+as,"Academia Sinica, Wikipedia",https://en.wikipedia.org/wiki/Academia_Sinica,
+npm,"National Palace Museum, Wikipedia",https://en.wikipedia.org/wiki/National_Palace_Museum,
+sys,"Sun Yat-sen Memorial Hall, Wikipedia",https://en.wikipedia.org/wiki/Sun_Yat-sen_Memorial_Hall_(Taipei),
+cks,"Chiang Kai-shek Memorial Hall, Wikipedia",https://en.wikipedia.org/wiki/Chiang_Kai-shek_Memorial_Hall,
+t101,"Taipei 101, Wikipedia",https://en.wikipedia.org/wiki/Taipei_101,
+xinyi,"Xinyi Planning District, Wikipedia",https://en.wikipedia.org/wiki/Xinyi_Planning_District,
+daan,"Daan Forest Park, Wikipedia",https://en.wikipedia.org/wiki/Daan_Forest_Park,
+arena,"Taipei Arena, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Arena,
+dome,"Taipei Dome, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Dome,
+tpac,"Taipei Performing Arts Center, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Performing_Arts_Center,
+treas,"Treasure Hill, Wikipedia",https://en.wikipedia.org/wiki/Treasure_Hill,
+v44,"四四南村, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E5%9B%9B%E5%9B%9B%E5%8D%97%E6%9D%91,
+mins,"民生社區, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E6%B0%91%E7%94%9F%E7%A4%BE%E5%8D%80,The planned neighbourhood south of the airport.
+neihu,"Neihu Technology Park, Wikipedia",https://en.wikipedia.org/wiki/Neihu_Technology_Park,
+gond,"Maokong Gondola, Wikipedia",https://en.wikipedia.org/wiki/Maokong_Gondola,
+flora,"Taipei Expo Park, Wikipedia",https://en.wikipedia.org/wiki/Taipei_Expo_Park,
+mlaw,"Martial law in Taiwan, Wikipedia",https://en.wikipedia.org/wiki/Martial_law_in_Taiwan,
+sunf,"Sunflower Student Movement, Wikipedia",https://en.wikipedia.org/wiki/Sunflower_Student_Movement,
+fwy,"National Freeway 1, Wikipedia",https://en.wikipedia.org/wiki/National_Freeway_1,
+kao,"高玉樹, Chinese Wikipedia",https://zh.wikipedia.org/wiki/%E9%AB%98%E7%8E%89%E6%A8%B9,The mayor behind many of the wide roads.
+elev,"Taipei elevated roads, Taipei City Government",https://www-ws.gov.taipei/001/Upload/public/Attachment/17414333478.pdf,Opening dates of the elevated expressways.
