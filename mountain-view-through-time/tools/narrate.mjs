@@ -3,10 +3,10 @@
 import {KokoroTTS} from 'kokoro-js';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
-const dir=process.argv[2],VOICES=['bf_emma','bm_george','af_heart','am_michael']; // the same list as KOKORO in the page
-const html=fs.readFileSync(dir+'/index.html','utf8'),cut=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
-// spoken() and clip() come from the page, so file names always match what it asks for.
-const {STEPS,spoken,clip}=new Function(cut('const STEPS=[','const E=17')+cut('const spoken=','// end of clip names')+';return{STEPS,spoken,clip}')();
+const dir=process.argv[2],VOICES=['bf_emma','bm_george','af_heart','am_michael']; // the same list as `recordings` in the page
+const html=fs.readFileSync(dir+'/index.html','utf8'),engine=fs.readFileSync(dir+'/../shared/history-map/history-map.js','utf8'),cut=(t,a,b)=>t.slice(t.indexOf(a),t.indexOf(b,t.indexOf(a)));
+// spoken() and clip() come from the shared map engine, so file names always match what it asks for.
+const {STEPS,spoken,clip}=new Function(cut(html,'const STEPS=[','const E=17')+cut(engine,'const spoken=','// end of clip names')+';return{STEPS,spoken,clip}')();
 const tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'cpu'});
 for(const VOICE of VOICES){
 const out=dir+'/narration/'+VOICE;fs.mkdirSync(out,{recursive:true});
