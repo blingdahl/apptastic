@@ -1,0 +1,289 @@
+line,code,name,zh,lat,lon,h
+br,BR24,Taipei Nangang Exhibition Center,南港展覽館,25.055378,121.6179,14
+br,BR23,Nangang Software Park,南港軟體園區,25.059946,121.615897,14
+br,BR22,Donghu,東湖,25.06742,121.61161,14
+br,BR21,Huzhou,葫洲,25.072639,121.607363,14
+br,BR20,Dahu Park,大湖公園,25.083761,121.602341,14
+br,BR19,Neihu,內湖,25.083497,121.594189,14
+br,BR18,Wende,文德,25.078556,121.584942,14
+br,BR17,Gangqian,港墘,25.080073,121.575203,14
+br,BR16,Xihu,西湖,25.082192,121.567316,14
+br,BR15,Jiannan Road,劍南路,25.084849,121.555653,14
+br,BR14,Dazhi,大直,25.079865,121.54744,-18
+br,BR13,Songshan Airport,松山機場,25.063086,121.551614,-36
+br,BR12,Zhongshan Junior High School,中山國中,25.060687,121.544202,14
+br,BR11,Nanjing Fuxing,南京復興,25.051836,121.543965,14
+br,,Zhongxiao Fuxing,忠孝復興,25.040981,121.54375,42
+br,BR09,Daan,大安,25.033329,121.543555,14
+br,BR08,Technology Building,科技大樓,25.026101,121.54346,14
+br,BR07,Liuzhangli,六張犁,25.023818,121.553121,14
+br,BR06,Linguang,麟光,25.018439,121.558905,14
+br,BR05,Xinhai,辛亥,25.005481,121.55706,14
+br,BR04,Wanfang Hospital,萬芳醫院,24.999431,121.558138,14
+br,BR03,Wanfang Community,萬芳社區,24.998609,121.568123,14
+br,BR02,Muzha,木柵,24.998246,121.573183,13
+br,BR01,Taipei Zoo,動物園,24.998317,121.579448,26
+r,R28,Tamsui,淡水,25.167713,121.445526,14
+r,R27,Hongshulin,紅樹林,25.154409,121.458832,14
+r,R26,Zhuwei,竹圍,25.136973,121.45951,14
+r,R25,Guandu,關渡,25.125701,121.467142,0
+r,R24,Zhongyi,忠義,25.130951,121.473374,0
+r,R23,Fuxinggang,復興崗,25.13749,121.485498,0
+r,R22,Beitou,北投,25.131931,121.498593,28
+r,R21,Qiyan,奇岩,25.125603,121.501137,28
+r,R20,Qilian,唭哩岸,25.120905,121.50613,28
+r,R19,Shipai,石牌,25.114607,121.515523,28
+r,R18,Mingde,明德,25.109859,121.518769,28
+r,R17,Zhishan,芝山,25.103003,121.52252,28
+r,R16,Shilin,士林,25.093495,121.526247,28
+r,R15,Jiantan,劍潭,25.084291,121.524981,28
+r,,Yuanshan,圓山,25.071426,121.520069,28
+r,R13,Minquan W. Rd.,民權西路,25.062851,121.519403,-23
+r,R12,Shuanglian,雙連,25.057632,121.520699,-36
+r,R11,Zhongshan,中山,25.052626,121.520391,-54
+r,R10,Taipei Main Station,台北車站,25.046243,121.517475,-54
+r,R09,NTU Hospital,台大醫院,25.041646,121.516181,-36
+r,R08,Chiang Kai-Shek Memorial Hall,中正紀念堂,25.033696,121.517545,-54
+r,R07,Dongmen,東門,25.033842,121.529258,-36
+r,R06,Daan Park,大安森林公園,25.033562,121.535279,-36
+r,R05,Daan,大安,25.033329,121.543555,-36
+r,,Xinyi Anhe,信義安和,25.033074,121.552667,-36
+r,,Taipei 101/World Trade Center,台北101/世貿,25.032862,121.562443,-36
+r,R03,Xiangshan,象山,25.032761,121.569749,-36
+r,,Guangci/Fengtian Temple,廣慈/奉天宮,25.037352,121.582215,-36
+r,R22A,Xinbeitou,新北投,25.136964,121.503169,28
+g,G01,Xindian,新店,24.958067,121.537631,-36
+g,G02,Xindian District Office,新店區公所,24.967386,121.541351,-25
+g,G03,Qizhang,七張,24.975022,121.54292,-18
+g,,Dapinglin,大坪林,24.982991,121.541373,-20
+g,G05,Jingmei,景美,24.992712,121.540706,-23
+g,G06,Wanlong,萬隆,25.001903,121.539023,-29
+g,,Gongguan,公館,25.014775,121.534393,-27
+g,G08,Taipower Building,台電大樓,25.020669,121.528208,-23
+g,G09,Guting,古亭,25.026715,121.522722,-34
+g,G10,Chiang Kai-Shek Memorial Hall,中正紀念堂,25.033696,121.517545,-54
+g,G11,Xiaonanmen,小南門,25.035901,121.510806,-36
+g,G12,Ximen,西門,25.042713,121.508608,-36
+g,G13,Beimen,北門,25.049399,121.510329,-54
+g,G14,Zhongshan,中山,25.052626,121.520391,-54
+g,G15,Songjiang Nanjing,松江南京,25.052014,121.533036,-23
+g,G16,Nanjing Fuxing,南京復興,25.051836,121.543965,-18
+g,G17,Taipei Arena,台北小巨蛋,25.051686,121.551499,-18
+g,G18,Nanjing Sanmin,南京三民,25.051428,121.564306,-18
+g,G19,Songshan,松山,25.050071,121.577474,-18
+g,G03A,Xiaobitan,小碧潭,24.971759,121.530598,42
+o,O01,Nanshijiao,南勢角,24.990026,121.508852,-72
+o,,Jingan,景安,24.993798,121.505021,-72
+o,O03,Yongan Market,永安市場,25.00241,121.5109,-41
+o,O04,Dingxi,頂溪,25.013601,121.515472,-36
+o,O05,Guting,古亭,25.026715,121.522722,-37
+o,O06,Dongmen,東門,25.033842,121.529258,-36
+o,O07,Zhongxiao Xinsheng,忠孝新生,25.04229,121.532838,-51
+o,O08,Songjiang Nanjing,松江南京,25.052014,121.533036,-54
+o,O09,Xingtian Temple,行天宮,25.059413,121.533162,-54
+o,O10,Zhongshan Elementary School,中山國小,25.062674,121.526598,-36
+o,O11,Minquan W. Rd.,民權西路,25.062851,121.519403,-36
+o,O12,Daqiaotou,大橋頭,25.063198,121.512694,-36
+o,O50,Sanchong Elementary School,三重國小,25.070003,121.4973,-36
+o,O51,Sanhe Junior High School,三和國中,25.076814,121.486378,-36
+o,O52,St. Ignatius High School,徐匯中學,25.080336,121.480227,-36
+o,O53,Sanmin Senior High School,三民高中,25.085505,121.473299,-36
+o,O54,Luzhou,蘆洲,25.091278,121.465104,-36
+o,O13,Taipei Bridge,台北橋,25.063178,121.500551,-36
+o,O14,Cailiao,菜寮,25.060268,121.492105,-36
+o,O15,Sanchong,三重,25.055978,121.485377,-36
+o,O16,Xianse Temple,先嗇宮,25.046428,121.471681,-36
+o,O17,Touqianzhuang,頭前庄,25.039501,121.461387,-36
+o,O18,Xinzhuang,新莊,25.036333,121.453359,-36
+o,O19,Fu Jen University,輔大,25.032722,121.435275,-36
+o,O20,Danfeng,丹鳳,25.028926,121.422657,-36
+o,O21,Huilong,迴龍,25.022079,121.411902,-31
+bl,,Dingpu,頂埔,24.9597,121.419477,-18
+bl,BL02,Yongning,永寧,24.966872,121.43627,-33
+bl,BL03,Tucheng,土城,24.973182,121.444391,-36
+bl,BL04,Haishan,海山,24.985318,121.448786,-36
+bl,BL05,Far Eastern Hospital,亞東醫院,24.997522,121.452363,-36
+bl,BL06,Fuzhong,府中,25.00877,121.45928,-54
+bl,,Banqiao,板橋,25.014457,121.463064,-54
+bl,BL08,Xinpu,新埔,25.02346,121.468306,-32
+bl,BL09,Jiangzicui,江子翠,25.030424,121.472778,-18
+bl,BL10,Longshan Temple,龍山寺,25.035284,121.499581,-36
+bl,BL11,Ximen,西門,25.042713,121.508608,-36
+bl,BL12,Taipei Main Station,台北車站,25.046243,121.517475,-36
+bl,BL13,Shandao Temple,善導寺,25.044762,121.523423,-49
+bl,BL14,Zhongxiao Xinsheng,忠孝新生,25.04229,121.532838,-36
+bl,,Zhongxiao Fuxing,忠孝復興,25.041572,121.543748,-36
+bl,BL16,Zhongxiao Dunhua,忠孝敦化,25.041509,121.549479,-36
+bl,BL17,Sun Yat-Sen Memorial Hall,國父紀念館,25.041342,121.557392,-41
+bl,BL18,Taipei City Hall,市政府,25.041128,121.5661,-53
+bl,BL19,Yongchun,永春,25.040876,121.575705,-36
+bl,BL20,Houshanpi,後山埤,25.044741,121.582322,-36
+bl,BL21,Kunyang,昆陽,25.05049,121.593316,-36
+bl,BL22,Nangang,南港,25.05209,121.607192,-36
+bl,BL23,Taipei Nangang Exhibition Center,南港展覽館,25.054519,121.617312,-36
+y,,Dapinglin,大坪林,24.982923,121.541643,-54
+y,,Shisizhang,十四張,24.984483,121.5276,56
+y,,Xiulang Bridge,秀朗橋,24.990336,121.525028,42
+y,,Jingping,景平,24.992144,121.516278,42
+y,,Jingan,景安,24.993416,121.505708,42
+y,,Zhonghe,中和,25.002358,121.496212,14
+y,Y13,Qiaohe,橋和,25.004607,121.49025,28
+y,Y14,Zhongyuan,中原,25.008174,121.484277,14
+y,Y15,Banxin,板新,25.014536,121.472432,14
+y,,Banqiao,板橋,25.015235,121.464546,28
+y,,Xinpu Minsheng,新埔民生,25.026177,121.466666,18
+y,,Touqianzhuang,頭前庄,25.039901,121.460336,14
+y,,Xingfu,幸福,25.05003,121.459993,28
+y,,New Taipei Industrial Park,新北產業園區,25.061266,121.459831,56
+lb,,Yingtao Fude,鶯桃福德,24.966758,121.329879,28
+lb,,Yongji Park,永吉公園,24.960756,121.334468,28
+lb,LB10,Guohua,國華,24.954664,121.342446,28
+lb,,Ceramics Old Street,陶瓷老街,24.952497,121.349495,28
+lb,,Yingge,鶯歌車站,24.953169,121.356492,28
+lb,,National Taipei University,臺北大學,24.938966,121.367121,28
+lb,,Sanxia,三峽,24.938875,121.376424,28
+lb,,Longpu,龍埔,24.939844,121.384679,28
+lb,,Hengxi,橫溪,24.937446,121.39125,28
+lb,,Changshoushan,長壽山,24.944161,121.402614,28
+lb,,Mazutian,媽祖田,24.953421,121.412132,28
+lb,,Dingpu,頂埔,24.95956,121.419394,28
+v,V28,Taipei University of Marine Technology,臺北海洋大學,25.191161,121.426285,-18
+v,V01,Hongshulin,紅樹林,25.155448,121.458965,28
+v,V02,Ganzhenlin,竿蓁林,25.162185,121.456259,28
+v,V03,Danjin Denggong,淡金鄧公,25.169304,121.460826,28
+v,V04,Tamkang University,淡江大學,25.177076,121.455977,28
+v,V05,Danjin Beixin,淡金北新,25.181214,121.452165,28
+v,V06,Xinshi 1st Rd.,新市一路,25.183898,121.448123,28
+v,V07,Tamsui District Office,淡水行政中心,25.188953,121.444504,28
+v,V08,Binhai Yishan,濱海義山,25.189718,121.437372,14
+v,V09,Binhai Shalun,濱海沙崙,25.190465,121.431635,10
+v,V10,Danhai New Town,淡海新市鎮,25.195655,121.432475,0
+v,V11,Kanding,崁頂,25.200935,121.43466,0
+v,V26,Tamsui Fisherman's Wharf,淡水漁人碼頭,25.182005,121.418612,14
+v,V27,Shalun,沙崙,25.18745,121.41719,0
+k,,Shuangcheng,雙城,24.946319,121.489682,0
+k,,Rose China Town,玫瑰中國城,24.950583,121.493738,9
+k,,Taipei Xiaocheng,台北小城,24.953683,121.499373,0
+k,,Cardinal Tien Hospital An Kang Branch,耕莘安康院區,24.954476,121.505117,0
+k,,Jinwen University of Science and Technology,景文科大,24.955546,121.510425,0
+k,,Ankang,安康,24.965144,121.51736,14
+k,,Sunshine Sports Park,陽光運動公園,24.972304,121.519538,14
+k,,Xinhe Elementary School,新和國小,24.983421,121.518591,16
+k,,Shisizhang,十四張,24.984341,121.527282,28
+a,,Taipei Main Station,台北車站,25.048735,121.514355,-18
+a,,Sanchong,三重,25.054699,121.482905,18
+a,,New Taipei Industrial Park,新北產業園區,25.06172,121.458936,14
+a,,Xinzhuang Fuduxin,新莊副都心,25.059227,121.445777,35
+a,,Taishan,泰山,25.053275,121.439538,49
+a,,Taishan Guihe,泰山貴和,25.033359,121.422956,14
+a,,National Taiwan Sport University,體育大學,25.041324,121.385439,-18
+a,,Chang Gung Memorial Hospital,長庚醫院,25.060509,121.370822,14
+a,,Linkou,林口,25.065789,121.361243,14
+a,,Shanbi,山鼻,25.080821,121.285191,14
+a,,Kengkou,坑口,25.086455,121.266478,14
+a,,Airport Terminal 1,機場第一航廈,25.080555,121.238341,-18
+a,,Airport Terminal 2,機場第二航廈,25.077284,121.2322,-27
+a,,Airport Hotel,機場旅館,25.069184,121.220512,-36
+a,,Dayuan,大園,25.055805,121.210611,14
+a,,Hengshan,橫山,25.036469,121.215761,14
+a,,Linghang,領航,25.024085,121.221078,14
+a,,Taoyuan HSR,高鐵桃園,25.01372,121.21409,14
+a,,Taoyuan Sports Park,桃園體育園區,25.001776,121.203292,14
+a,,Xingnan,興南,24.98,121.216399,14
+a,,Huanbei,環北,24.967175,121.220668,-18
+a,,Laojie River,老街溪,24.95859,121.219326,-18
+tc,,Beitun Main Station,北屯總,24.188875,120.708756,0
+tc,,Jiushe,舊社,24.182327,120.707308,28
+tc,,Songzhu,松竹,24.180727,120.701364,42
+tc,,Sihwei Elementary School,四維國小,24.171279,120.693252,42
+tc,,Wenxin Chongde,文心崇德,24.172212,120.685002,42
+tc,,Wenxin Zhongqing (Tianjin Shopping District),文心中清,24.173727,120.670586,42
+tc,,Wenhua Senior High School,文華高中,24.17153,120.660648,42
+tc,,Wenxin Yinghua,文心櫻花,24.167796,120.653874,42
+tc,,Taichung City Hall,市政府,24.162119,120.649192,42
+tc,,Shui-an Temple,水安宮,24.153243,120.64675,42
+tc,,Wenxin Forest Park,文心森林公園,24.145446,120.646687,42
+tc,,Nantun (Wuquan West Wenxin),南屯,24.140549,120.646653,42
+tc,,Feng-le Park,豐樂公園,24.132339,120.646412,42
+tc,,Daqing (Chungshan Medical University),大慶,24.119069,120.647507,42
+tc,,Jiuzhangli,九張犁,24.114413,120.639941,42
+tc,,Jiude,九德,24.110957,120.634331,42
+tc,,Wuri,烏日,24.108896,120.624866,42
+tc,,HSR Taichung,高鐵臺中,24.110118,120.614112,0
+kr,R3,Siaogang,小港,22.564514,120.353876,-54
+kr,R4,Kaohsiung International Airport,高雄國際機場,22.570116,120.341627,-54
+kr,R4A,Caoya,草衙,22.580548,120.328769,-54
+kr,R5,Cianjhen Senior High School,前鎮高中,22.588412,120.321741,-54
+kr,R6,Kaisyuan,凱旋,22.597018,120.315113,-54
+kr,R7,Shihjia,獅甲,22.60618,120.307878,-54
+kr,R8,Sanduo Shopping District,三多商圈,22.614153,120.304422,-54
+kr,R9,Central Park,中央公園,22.624849,120.301201,-54
+kr,,Formosa Boulevard,美麗島,22.631231,120.301905,-54
+kr,R11,Kaohsiung Main Station,高雄車站,22.639335,120.302652,-41
+kr,R12,Houyi,後驛,22.647739,120.303221,-54
+kr,R13,Aozihdi,凹子底,22.657123,120.303079,-36
+kr,,Kaohsiung Arena,巨蛋,22.665862,120.303412,-54
+kr,,Ecological District,生態園區,22.677253,120.306993,-36
+kr,R16,Zuoying,左營,22.688166,120.309019,-36
+kr,R17,World Games,世運,22.701754,120.30251,28
+kr,R18,Oil Refinery Elementary School,油廠國小,22.708754,120.302306,28
+kr,R19,Nanzih Technology Industrial Park,楠梓科技園區,22.718712,120.307168,28
+kr,R20,Houjing,後勁,22.72235,120.316255,28
+kr,R21,Metropolitan Park,都會公園,22.72961,120.320927,28
+kr,R22,Cingpu,青埔,22.744407,120.317724,28
+kr,R22A,Ciaotou Sugar Refinery,橋頭糖廠,22.753556,120.314555,28
+kr,R23,Ciaotou,橋頭火車站,22.760932,120.310693,28
+kr,,Kaohsiung Medical University Gangshan Hospital,岡山高醫,22.780809,120.301793,14
+kr,,Gangshan,岡山,22.792594,120.299067,14
+ko,O1,Hamasen,哈瑪星,22.621369,120.274805,-36
+ko,O2,Yanchengpu,鹽埕埔,22.624155,120.284077,-36
+ko,O4,Cianjin,前金,22.628968,120.294628,-36
+ko,,Formosa Boulevard,美麗島,22.631328,120.302669,-36
+ko,O6,Sinyi Elementary School,信義國小,22.630727,120.311452,-36
+ko,O7,Cultural Center,文化中心,22.63027,120.317623,-36
+ko,O8,Wukuaicuo,五塊厝,22.629475,120.327648,-36
+ko,O9,Lingya Sports Park,苓雅運動園區,22.627251,120.33464,-36
+ko,O10,Weiwuying,衛武營,22.625189,120.340799,-36
+ko,O11,Fongshan West,鳳山西,22.625363,120.348049,-36
+ko,O12,Fongshan,鳳山,22.625992,120.355209,-36
+ko,O13,Dadong,大東,22.625192,120.36336,-36
+ko,O14,Fongshan Junior High School,鳳山國中,22.624629,120.371827,-36
+ko,OT1,Daliao,大寮,22.622117,120.390589,0
+kc,,Kaisyuan Park,凱旋公園,22.62942,120.322815,0
+kc,,Department of Health,衛生局,22.625166,120.323639,0
+kc,,Wucyuan Elementary School,五權國小,22.621168,120.325169,0
+kc,,Kaisyuan Wuchang,凱旋武昌,22.616887,120.326817,0
+kc,,Kaisyuan Ersheng,凱旋二聖,22.612511,120.327137,0
+kc,,LRT Depot,輕軌機廠,22.608476,120.326042,0
+kc,,Lizihnei,籬仔內,22.604578,120.324602,0
+kc,,Kaisyuan Rueitian,凱旋瑞田,22.599503,120.319729,0
+kc,,Cianjhen Star,前鎮之星,22.595495,120.315368,0
+kc,,Kaisyuan Jhonghua,凱旋中華,22.593625,120.310532,0
+kc,,Dream Mall,夢時代,22.595011,120.304927,0
+kc,,Commerce and Trade Park,經貿園區,22.600907,120.302653,0
+kc,,Software Technology Park,軟體園區,22.605689,120.300817,0
+kc,,Kaohsiung Exhibition Center,高雄展覽館,22.610112,120.298003,0
+kc,,Cruise Terminal,旅運中心,22.611602,120.293404,0
+kc,,Glory Pier,光榮碼頭,22.616726,120.293191,0
+kc,,Love Pier,真愛碼頭,22.619325,120.289441,14
+kc,,Dayi Pier-2,駁二大義,22.618531,120.284181,0
+kc,,Penglai Pier-2,駁二蓬萊,22.620469,120.279906,0
+kc,,Hamasen,哈瑪星,22.621584,120.275841,0
+kc,,Shoushan Park,壽山公園,22.626491,120.278678,0
+kc,,Wenwu Temple,文武聖殿,22.629552,120.280694,0
+kc,,Gushan District Office,鼓山區公所,22.635948,120.282607,0
+kc,,Gushan,鼓山,22.642012,120.281089,0
+kc,,Makatao,馬卡道,22.647056,120.281457,0
+kc,,TRA Museum of Fine Arts,臺鐵美術館,22.652111,120.281763,0
+kc,,Neiwei Arts Center,內惟藝術中心,22.65494,120.282842,0
+kc,,Museum of Fine Arts,美術館,22.654959,120.28725,0
+kc,,Kaohsiung Municipal United Hospital,聯合醫院,22.654786,120.291086,0
+kc,,Longhua Elementary School,龍華國小,22.654451,120.295057,0
+kc,,Heart of Love River,愛河之心,22.656014,120.302733,0
+kc,,Sinshang Elementary School,新上國小,22.656696,120.308238,0
+kc,C26,Dashun Minzu,大順民族,22.655591,120.314861,0
+kc,C27,Wanzihnei,灣仔內,22.653752,120.318534,0
+kc,C28,Kaohsiung Industrial High School,高雄高工,22.650017,120.323802,0
+kc,C29,Shu-Te Home-Economics & Commercial High School,樹德家商,22.644142,120.326187,0
+kc,C30,Science and Technology Museum,科工館,22.637367,120.327292,0
+kc,C31,Saint Joseph Hospital,聖功醫院,22.633183,120.325769,0

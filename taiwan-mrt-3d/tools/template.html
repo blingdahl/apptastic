@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taiwan MRT in 3D</title>
+<link rel="icon" href="/*ICON*/">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0f17;color:#e8edf5;font:13px/1.45 system-ui,sans-serif}
+canvas{display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 6px #000;font-size:11px}
+.lb.city{font-size:14px;font-weight:700;letter-spacing:.04em}
+.lb.sel{font-size:13px;font-weight:700;color:#fff}
+.panel{position:fixed;background:#121a26e8;border:1px solid #27354a;border-radius:12px}
+#side{top:10px;left:10px;width:272px;max-height:calc(100% - 20px);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px}
+h1{font-size:15px;margin:0;flex:1}
+h1 small{display:block;font-weight:400;font-size:11px;opacity:.65}
+#body{overflow:auto;padding:0 12px 12px}
+#side.closed #body{display:none}
+button,input{font:inherit;color:inherit}
+button{background:#1d2939;border:1px solid #31425b;border-radius:8px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:#6ea8ff}
+button[aria-pressed=true]{background:#2c4a74;border-color:#6ea8ff}
+.row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+#search{width:100%;background:#0c121c;border:1px solid #31425b;border-radius:8px;padding:6px 9px;margin-bottom:10px}
+h2{font-size:10px;text-transform:uppercase;letter-spacing:.09em;opacity:.6;margin:10px 0 4px;display:flex;justify-content:space-between}
+.line{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer}
+.line input{accent-color:var(--c);margin:0}
+.swatch{width:16px;height:4px;border-radius:2px;background:var(--c)}
+.line span:nth-of-type(2){flex:1}
+.line small{opacity:.55}
+label.slider{display:block;margin-top:10px}
+label.slider input{width:100%}
+footer{margin-top:10px;font-size:11px;opacity:.6}
+a{color:#8cbcff}
+#info{right:10px;bottom:10px;width:260px;padding:12px;display:none}
+#info h3{margin:0;font-size:16px}
+#info p{margin:4px 0 0}
+#info button{float:right;padding:0 7px}
+#hint{position:fixed;right:12px;top:10px;font-size:11px;opacity:.6;text-align:right;pointer-events:none}
+#error{position:fixed;inset:0;display:none;place-content:center;padding:30px;text-align:center;font-size:15px}
+@media (max-width:640px){#side{width:auto;right:10px;max-height:55%}#hint{display:none}#info{left:10px;width:auto}}
+</style>
+</head>
+<body>
+<div id="labels"></div>
+<aside id="side" class="panel">
+<header><h1>Taiwan MRT in 3D<small>台灣捷運 · <span id="totals"></span></small></h1><button id="fold" aria-label="Show or hide controls">☰</button></header>
+<div id="body">
+<div class="row" id="regions"></div>
+<input id="search" list="names" placeholder="Find a station (English or 中文)" aria-label="Find a station">
+<datalist id="names"></datalist>
+<div class="row">
+<button id="tTrains" aria-pressed="true">Trains</button>
+<button id="tLabels" aria-pressed="true">Names</button>
+<button id="tGround" aria-pressed="true">Ground</button>
+<button id="tTop" aria-pressed="false">Top view</button>
+</div>
+<div id="legend"></div>
+<label class="slider">Height exaggeration <b id="exVal"></b><input id="ex" type="range" min="1" max="40" value="14"></label>
+<footer>Route and station data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), <span id="built"></span>.
+Depths and heights are schematic: taken from tunnel and viaduct tags, not surveyed. Trains are illustrative, not a timetable.
+<a href="https://github.com/blingdahl/apptastic/tree/main/taiwan-mrt-3d/data">Data files</a></footer>
+</div>
+</aside>
+<div id="info" class="panel"></div>
+<div id="hint">Drag to rotate · right-drag or two fingers to pan · scroll to zoom</div>
+<div id="error"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script id="net" type="application/json">/*DATA*/null</script>
+<script>
+addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'||/three|WebGL/i.test(e.message||'')){const d=document.getElementById('error');d.style.display='grid';d.textContent='The 3D view could not start. It needs WebGL and an internet connection to load the three.js library.'}},true);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Line2} from 'three/addons/lines/Line2.js';
+import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+
+const D=JSON.parse(document.getElementById('net').textContent);
+const $=id=>document.getElementById(id);
+const lineById=Object.fromEntries(D.lines.map(l=>[l.id,l]));
+let ex=14, showLabels=true, showTrains=true, selected=null;
+const yOf=h=>h*ex/1000;                       // metres -> scene km
+const V=(x,y,h=0)=>new THREE.Vector3(x,yOf(h),-y);
+
+const renderer=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0a0f17);
+const camera=new THREE.PerspectiveCamera(42,1,.05,3000);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.maxPolarAngle=Math.PI*.62;           // allow a look from just below ground
+controls.minDistance=.6;controls.maxDistance=900;
+controls.zoomToCursor=true;
+
+/* ground */
+const ground=new THREE.Group();scene.add(ground);
+for(const ring of D.coast){
+  const shape=new THREE.Shape(ring.map(p=>new THREE.Vector2(p[0],p[1])));
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({color:0x2d4a4a,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide}));
+  m.rotation.x=-Math.PI/2;m.renderOrder=-2;ground.add(m);
+  ground.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ring.map(p=>new THREE.Vector3(p[0],0,-p[1]))),new THREE.LineBasicMaterial({color:0x5c8f8a})));
+}
+for(const r of D.rivers)
+  ground.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(r.map(p=>new THREE.Vector3(p[0],0,-p[1]))),new THREE.LineBasicMaterial({color:0x2f6fa8,transparent:true,opacity:.75})));
+const grid=new THREE.GridHelper(600,120,0x1b2738,0x151f2d);grid.position.y=-2.9;scene.add(grid);
+
+/* lines, stations, trains */
+const dot=new THREE.SphereGeometry(1,14,10), car=new THREE.SphereGeometry(1,10,8);
+const groups={}, trains=[];
+for(const l of D.lines){
+  const g=new THREE.Group();scene.add(g);
+  const color=new THREE.Color(l.color);
+  const mat=new LineMaterial({color,linewidth:3});
+  const tracks=l.tracks.map(t=>{const o=new Line2(new LineGeometry(),mat);g.add(o);return{o,t}});
+  const st=D.stations.filter(s=>s.line===l.id);
+  const dots=new THREE.InstancedMesh(dot,new THREE.MeshBasicMaterial({color:color.clone().lerp(new THREE.Color(0xffffff),.45)}),st.length);
+  dots.userData.stations=st;dots.frustumCulled=false;g.add(dots);
+  const stems=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color,transparent:true,opacity:.45}));
+  g.add(stems);
+  groups[l.id]={g,mat,tracks,dots,stems,st,on:true};
+  for(const path of l.paths){
+    const len=[0];
+    for(let i=1;i<path.length;i++)len.push(len[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+    const total=len.at(-1), n=Math.max(1,Math.round(total/5));
+    for(let i=0;i<n;i++){
+      const m=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color:0xffffff}));
+      const halo=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,depthWrite:false}));
+      halo.scale.setScalar(1.9);m.add(halo);g.add(m);
+      trains.push({m,path,len,total,at:2*total*i/n});
+    }
+  }
+}
+
+/* interchanges: same station name on different lines close together */
+const links=[];
+for(let i=0;i<D.stations.length;i++)for(let j=i+1;j<D.stations.length;j++){
+  const a=D.stations[i],b=D.stations[j];
+  if(a.line!==b.line&&(a.zh===b.zh||a.name===b.name)&&Math.hypot(a.x-b.x,a.y-b.y)<.6)links.push([a,b]);
+}
+const linkLines=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffffff}));
+scene.add(linkLines);
+
+const marker=new THREE.Mesh(new THREE.TorusGeometry(1,.12,8,40),new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false}));
+marker.visible=false;scene.add(marker);
+
+let dotSize=0;
+const tmp=new THREE.Object3D();
+function sizeDots(force){
+  const d=camera.position.distanceTo(controls.target);
+  const s=THREE.MathUtils.clamp(d*.0045,.035,.7);
+  if(!force&&Math.abs(s-dotSize)<dotSize*.06)return;
+  dotSize=s;
+  for(const {dots,st} of Object.values(groups)){
+    st.forEach((q,i)=>{tmp.position.copy(V(q.x,q.y,q.h));tmp.scale.setScalar(s);tmp.updateMatrix();dots.setMatrixAt(i,tmp.matrix)});
+    dots.instanceMatrix.needsUpdate=true;dots.boundingSphere=null;
+  }
+}
+function layout(){
+  for(const {tracks,stems,st} of Object.values(groups)){
+    for(const {o,t} of tracks){
+      o.geometry.dispose();o.geometry=new LineGeometry();
+      o.geometry.setPositions(t.flatMap(p=>[p[0],yOf(p[2]),-p[1]]));
+    }
+    stems.geometry.dispose();
+    stems.geometry=new THREE.BufferGeometry().setFromPoints(st.flatMap(q=>[V(q.x,q.y,q.h),V(q.x,q.y,0)]));
+  }
+  linkLines.geometry.dispose();
+  linkLines.geometry=new THREE.BufferGeometry().setFromPoints(links.filter(([a,b])=>groups[a.line].on&&groups[b.line].on).flatMap(([a,b])=>[V(a.x,a.y,a.h),V(b.x,b.y,b.h)]));
+  sizeDots(true);
+  if(selected)marker.position.copy(V(selected.x,selected.y,selected.h));
+}
+
+/* labels */
+const CITIES=[['taipei','Taipei 雙北'],['taoyuan','Taoyuan 桃園'],['taichung','Taichung 台中'],['kaohsiung','Kaohsiung 高雄']];
+const regionStations=r=>D.stations.filter(s=>r==='all'||lineById[s.line].region===r);
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const pool=[];
+function label(i){
+  if(!pool[i]){const e=document.createElement('div');$('labels').append(e);pool[i]=e}
+  return pool[i];
+}
+const proj=new THREE.Vector3();
+const priority=[...D.stations];
+{const hubs=new Set(links.flat());const ends=new Set();
+ for(const l of D.lines){const st=groups[l.id].st;if(st.length){let far=[st[0],st[0]],best=0;for(const a of st)for(const b of st){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d>best){best=d;far=[a,b]}}far.forEach(s=>ends.add(s))}}
+ const rank=s=>(hubs.has(s)?0:ends.has(s)?1:2);
+ priority.sort((a,b)=>rank(a)-rank(b));}
+function drawLabels(){
+  let n=0;const boxes=[],shown=new Set();const W=innerWidth,H=innerHeight;
+  const put=(pos,text,cls,force)=>{
+    proj.copy(pos).project(camera);
+    if(proj.z>1)return;
+    const x=(proj.x+1)/2*W+7,y=(1-proj.y)/2*H-8;
+    if(x<-20||x>W||y<0||y>H)return;
+    const w=text.length*(cls.includes('city')?8.5:6.4)+6,h=cls.includes('city')?20:15;
+    if(!force&&boxes.some(b=>x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]))return;
+    boxes.push([x,y,w,h]);
+    const e=label(n++);e.className='lb '+cls;e.textContent=text;e.style.display='';
+    e.style.transform=`translate(${x|0}px,${y|0}px)`;
+  };
+  const d=camera.position.distanceTo(controls.target);
+  if(selected)put(V(selected.x,selected.y,selected.h),`${selected.name} ${selected.zh}`,'sel',true);
+  if(showLabels){
+    if(d>70){
+      for(const [r,name] of CITIES){const st=regionStations(r).filter(s=>groups[s.line].on);if(st.length)put(V(mean(st.map(s=>s.x)),mean(st.map(s=>s.y))),name,'city')}
+    }else for(const s of priority){
+      if(n>110)break;
+      if(s!==selected&&s.name!==selected?.name&&groups[s.line].on&&!shown.has(s.name)){shown.add(s.name);put(V(s.x,s.y,s.h),d<9?`${s.name} ${s.zh}`:s.name,'')}
+    }
+  }
+  for(;n<pool.length;n++)pool[n].style.display='none';
+}
+
+/* camera */
+let flight=null, top=false;
+function fly(target,dist,instant){
+  const dir=top?new THREE.Vector3(0,1,.001):new THREE.Vector3(.12,.72,.7);
+  const to=target.clone().addScaledVector(dir.normalize(),dist);
+  if(instant){camera.position.copy(to);controls.target.copy(target);flight=null}
+  else flight={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:to,t1:target};
+}
+controls.addEventListener('start',()=>flight=null);
+let region='all';
+function goRegion(r,instant){
+  region=r;
+  for(const b of $('regions').children)b.setAttribute('aria-pressed',b.dataset.r===r);
+  const st=regionStations(r);
+  const xs=st.map(s=>s.x),ys=st.map(s=>s.y);
+  let [x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
+  if(r==='all'){const c=D.coast.flat();x0=Math.min(...c.map(p=>p[0]));x1=Math.max(...c.map(p=>p[0]));y0=Math.min(...c.map(p=>p[1]));y1=Math.max(...c.map(p=>p[1]))}
+  const half=Math.tan(camera.fov*Math.PI/360);
+  const panel=innerWidth>900?290:0;
+  const aspect=(innerWidth-panel)/innerHeight;
+  const dist=Math.max((x1-x0)/(2*half*aspect),(y1-y0)/(2*half)*.85)*1.08;
+  const shift=panel/innerHeight*half*dist;     // keep the network clear of the side panel
+  fly(new THREE.Vector3((x0+x1)/2-shift,0,-(y0+y1)/2),dist,instant);
+}
+for(const [r,name] of [['all','All Taiwan'],['taipei','Taipei'],['taoyuan','Airport'],['taichung','Taichung'],['kaohsiung','Kaohsiung']]){
+  const b=document.createElement('button');b.textContent=name;b.dataset.r=r;b.onclick=()=>{select(null);goRegion(r)};$('regions').append(b);
+}
+
+/* selection */
+const levelText=h=>h<-5?'Underground':h>5?'Elevated':'At ground level';
+function select(s,move){
+  selected=s;marker.visible=!!s;
+  const box=$('info');box.style.display=s?'block':'none';
+  if(!s)return;
+  const same=[s,...links.filter(l=>l.includes(s)).map(l=>l[0]===s?l[1]:l[0])];
+  box.replaceChildren();
+  const add=(tag,text,parent=box)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+  add('button','×').onclick=()=>select(null);
+  add('h3',s.zh);add('p',s.name);
+  for(const q of same){
+    const l=lineById[q.line],p=add('p','');
+    add('b','● ',p).style.color=l.color;
+    p.append(`${q.code?q.code+' · ':''}${l.name} · ${levelText(q.h)}`);
+  }
+  marker.position.copy(V(s.x,s.y,s.h));
+  if(move){for(const b of $('regions').children)b.setAttribute('aria-pressed',false);if(!groups[s.line].on)toggle(s.line,true);fly(V(s.x,s.y,s.h),4.5)}
+}
+const ray=new THREE.Raycaster();let down=null;
+const pick=e=>{
+  let best=null,bd=14;
+  for(const id in groups){const g=groups[id];if(!g.on)continue;
+    for(const s of g.st){proj.copy(V(s.x,s.y,s.h)).project(camera);if(proj.z>1)continue;
+      const d=Math.hypot((proj.x+1)/2*innerWidth-e.clientX,(1-proj.y)/2*innerHeight-e.clientY);
+      if(d<bd){bd=d;best=s}}}
+  return best;
+};
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6&&e.button===0)select(pick(e))});
+renderer.domElement.addEventListener('pointermove',e=>{if(!e.buttons)renderer.domElement.style.cursor=pick(e)?'pointer':'grab'});
+
+/* controls */
+function toggle(id,on){
+  groups[id].on=on;groups[id].g.visible=on;$('c-'+id).checked=on;
+  if(!on&&selected?.line===id)select(null);
+  layout();
+}
+const systems=[...new Set(D.lines.map(l=>l.system))];
+for(const sys of systems){
+  const ls=D.lines.filter(l=>l.system===sys);
+  const h=document.createElement('h2');h.textContent=sys;$('legend').append(h);
+  for(const l of ls){
+    const row=document.createElement('label');row.className='line';row.style.setProperty('--c',l.color);
+    row.innerHTML=`<input type="checkbox" checked id="c-${l.id}"><span class="swatch"></span><span></span><small></small>`;
+    row.children[2].textContent=l.name;row.children[3].textContent=l.stations;
+    row.title=`${l.zh} · ${l.stations} stations · about ${l.km} km`;
+    row.firstChild.onchange=e=>toggle(l.id,e.target.checked);
+    $('legend').append(row);
+  }
+}
+const names=new Map();
+for(const s of D.stations){const k=`${s.name} ${s.zh}`;if(!names.has(k))names.set(k,s)}
+for(const k of [...names.keys()].sort()){const o=document.createElement('option');o.value=k;$('names').append(o)}
+const find=exact=>{
+  const norm=v=>v.toLowerCase().replaceAll('臺','台');
+  const q=norm($('search').value.trim());if(!q)return;
+  let hit=[...names].find(([k])=>norm(k)===q);
+  if(!hit&&!exact)hit=[...names].find(([k,s])=>norm(k).includes(q)||s.code.toLowerCase()===q);
+  if(hit){select(hit[1],true);$('search').blur()}
+};
+$('search').oninput=()=>find(true);
+$('search').onkeydown=e=>{if(e.key==='Enter')find(false)};
+const flip=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',on);fn(on)};
+flip('tTrains',on=>{showTrains=on;for(const t of trains)t.m.visible=on});
+flip('tLabels',on=>showLabels=on);
+flip('tGround',on=>{ground.visible=on;grid.visible=on});
+flip('tTop',on=>{top=on;fly(controls.target.clone(),camera.position.distanceTo(controls.target))});
+const setEx=v=>{ex=+v;$('exVal').textContent=ex+'×';layout()};
+$('ex').oninput=e=>setEx(e.target.value);
+$('fold').onclick=()=>$('side').classList.toggle('closed');
+$('totals').textContent=`${D.lines.length} lines · ${D.stations.length} line stops`;
+$('built').textContent=D.built;
+
+function resize(){
+  renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  for(const g of Object.values(groups))g.mat.resolution.set(innerWidth,innerHeight);
+}
+addEventListener('resize',resize);
+resize();setEx($('ex').value);goRegion('all',true);
+if(innerWidth<=640)$('side').classList.add('closed');
+
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+  const dt=Math.min(clock.getDelta(),.05);
+  if(flight){
+    flight.t=Math.min(1,flight.t+dt/1.3);
+    const k=flight.t*flight.t*(3-2*flight.t);
+    controls.target.lerpVectors(flight.t0,flight.t1,k);
+    camera.position.lerpVectors(flight.p0,flight.p1,k);
+    if(flight.t===1)flight=null;
+  }
+  controls.update();
+  sizeDots();
+  if(showTrains)for(const t of trains){
+    t.at=(t.at+dt*.35)%(2*t.total);                  // out and back
+    const d=t.at<t.total?t.at:2*t.total-t.at;
+    let lo=0,hi=t.len.length-1;
+    while(hi-lo>1){const mid=(lo+hi)>>1;t.len[mid]<=d?lo=mid:hi=mid}
+    const a=t.path[lo],b=t.path[hi],k=(d-t.len[lo])/((t.len[hi]-t.len[lo])||1);
+    t.m.position.set(a[0]+(b[0]-a[0])*k,yOf(a[2]+(b[2]-a[2])*k),-(a[1]+(b[1]-a[1])*k));
+    t.m.scale.setScalar(dotSize*.8);
+  }
+  if(selected){marker.scale.setScalar(dotSize*2.4);marker.quaternion.copy(camera.quaternion)}
+  renderer.render(scene,camera);
+  drawLabels();
+});
+window.app={D,groups,goRegion,select,camera,controls};
+</script>
+</body>
+</html>

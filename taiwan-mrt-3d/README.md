@@ -1,0 +1,15 @@
+# Taiwan MRT in 3D
+
+3D model of Taiwan's metro and light rail: Taipei, New Taipei, Taoyuan Airport, Taichung and Kaohsiung (14 lines). Rotate and zoom, search stations in English or Chinese, and change the height exaggeration to see tunnels and viaducts.
+
+Live: https://blingdahl.github.io/apptastic/taiwan-mrt-3d/
+
+- `index.html`: the app, with the data embedded (three.js loads from jsDelivr, so it needs internet)
+- `data/lines.csv`: lines, colours, station counts and length
+- `data/stations.csv`: every station per line, with code, names, coordinates and schematic height
+- `data/network.json`: everything the app draws (tracks, stations, coastline, rivers)
+- `tools/template.html`, `tools/build.py`: edit these, then run `python3 tools/build.py` to regenerate `index.html` and `data/`
+
+Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL, retrieved 2027-01-02.
+
+Heights are schematic: 18 m per level underground and 14 m per level elevated, read from OpenStreetMap `tunnel`, `bridge` and `layer` tags. They are not surveyed depths. The Maokong Gondola and lines still under construction are not included. Moving trains are illustrative.

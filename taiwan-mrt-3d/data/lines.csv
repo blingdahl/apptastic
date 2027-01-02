@@ -1,0 +1,15 @@
+id,code,name,zh,system,color,stations,km
+br,BR,Wenhu (Brown) Line,文湖線,Taipei Metro,#b5651d,24,25.8
+r,R,Tamsui–Xinyi (Red) Line,淡水信義線,Taipei Metro,#e3002c,29,31.0
+g,G,Songshan–Xindian (Green) Line,松山新店線,Taipei Metro,#009e60,20,21.5
+o,O,Zhonghe–Xinlu (Orange) Line,中和新蘆線,Taipei Metro,#f8a81c,26,24.7
+bl,BL,Bannan (Blue) Line,板南線,Taipei Metro,#1a7fd4,23,26.9
+y,Y,Circular (Yellow) Line,環狀線,New Taipei Metro,#ffd900,14,15.3
+lb,LB,Sanying Line,三鶯線,New Taipei Metro,#6db7d0,12,13.8
+v,V,Danhai Light Rail,淡海輕軌,New Taipei Metro,#f59a9a,14,8.5
+k,K,Ankeng Light Rail,安坑輕軌,New Taipei Metro,#c3b091,9,8.2
+a,A,Taoyuan Airport MRT,桃園機場捷運,Taoyuan Metro,#8e5bb5,22,52.1
+tc,TG,Taichung Green Line,臺中捷運綠線,Taichung Metro,#8cc63f,18,17.1
+kr,KR,Kaohsiung Red Line,高雄紅線,Kaohsiung Metro,#ff4d5a,25,30.1
+ko,KO,Kaohsiung Orange Line,高雄橘線,Kaohsiung Metro,#ff8c1a,14,13.2
+kc,C,Kaohsiung Circular Light Rail,高雄環狀輕軌,Kaohsiung Metro,#3ecf8e,38,21.9
