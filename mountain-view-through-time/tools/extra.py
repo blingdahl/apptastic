@@ -50,6 +50,7 @@ def mark(id,n,at,f,t,c,w,r,b='D',g=None,ic=None,ph=None):
     if ic: d['ic']=ic
     marks.append(d)
 def src(i,t,u,n=''): SRC.append([i,t,u,n])
+src('cdehv','Hillview Elementary (California School Directory)','https://www.cde.ca.gov/schooldirectory/details?cdscode=43695186047443','Closing date as shown in a search listing; the page itself did not load.')
 src('mvlib','History of the Library (Mountain View Public Library)','https://library.mountainview.gov/learn/mountain-view-history/history-of-the-library')
 src('talon','20 years at the market (The Talon, Los Altos High School, 2014)','https://lahstalon.org/20-years-at-the-market')
 src('colonia','The Mountain View Colonia, WWII–1960 (SJSU digital exhibit)','https://exhibits.sjsu.edu/s/b4sv/item/3392')
@@ -107,6 +108,15 @@ for nm in ['Mountain View Chinese Christian Church','Valley Bible Fellowship Chu
     if nm in osmw: W(nm,17)
     else: print('worship missing',nm)
 
+
+# ---------- non-Christian places: their own symbols ----------
+for nm,why in [('Zen Meditation Center',None),('ISKCON of Silicon Valley',None),('Amitasha Buddhist Society of USA',None),('Congregation Etz Chayim',None)]:
+    k=next((n for n in osmw if n.split(';')[0]==nm),None)
+    la,lo=osmw[k][0][:2] if k else (0,0)
+    if k and -300<XY(la,lo)[0]<1640 and -960<XY(la,lo)[1]<2200: W(k,17,label=nm)
+s_ic={'dharma':'M8 0a8 8 0 100 16a8 8 0 000-16zm0 2a6 6 0 110 12a6 6 0 010-12zM7.200 2h1.600v12H7.200zM2 7.200h12v1.600H2zM3.200 4.300l1.1-1.100l8.5 8.500l-1.100 1.100zM11.700 3.200l1.100 1.100l-8.500 8.500l-1.100-1.100zM8 5.800a2.200 2.200 0 100 4.400a2.200 2.200 0 000-4.400z',
+ 'crescent':'M9.500 1.200a7 7 0 100 13.600a5.800 5.800 0 110-13.600zM12 5l.8 1.900l2 .2l-1.500 1.300l.5 2L12 9.300l-1.800 1.100l.5-2L9.200 7.100l2-.2z',
+ 'magen':'M8 0l6.900 12H1.1zM8 16L1.1 4h13.8z','om':'M8 1c2 3 4 4 4 7a4 4 0 01-8 0c0-3 2-4 4-7zM2 12c3 4 9 4 12 0v2c-3 3-9 3-12 0z'}
 # ---------- street photos ----------
 roads={}
 for f in ('wide/osm_big.json','wide/osm.json','wide/osm_south.json'):
@@ -200,27 +210,36 @@ for extra in (libpic for libpic in ['0332','0330']):
         for d in marks:
             if d['id']=='lib585': d['ph'].append(lib(extra))
 
+for d in marks:
+    if d.get('g')=='faith':
+        for pat,ic in (('Buddh|Zen|Kannon','dharma'),('Muslim','crescent'),('Etz Chayim','magen'),('ISKCON','om')):
+            if re.search(pat,d['n']): d['ic']=ic
+# schools get a cap, not the town-landmark house
+def _cap(m): return m.group(0)
 sub('const PICDIM={','const PICDIM={'+''.join('"%s":%s,'%(k,J(v)) for k,v in DIM.items()))
 sub('const SRC=[\n','const SRC=[\n'+''.join(J(x)+',\n' for x in SRC))
 sub('const MARKS=[\n','const MARKS=[\n'+''.join(J(d)+',\n' for d in marks))
 # the photo path rule assumed .jpg only for library pictures, .webp otherwise: still true for these
 
 # ---------- icons, layers, key ----------
-sub("const MC={","const MC={faith:'#3d4f9e',photo:'#33383a',")
+sub("const MC={","const MC={school:'#6a3fb5',faith:'#3d4f9e',photo:'#33383a',")
 ICON={'faith':'M8 1l5 5v9H3V6zM7 6h2v2h2v2H9v4H7v-4H5V8h2z','library':'M2 3c2-1 4-1 6 1c2-2 4-2 6-1v10c-2-1-4-1-6 1c-2-2-4-2-6-1z','market':'M2 6h12l-1.5 8h-9zM5 6l3-5l3 5H9.5L8 3.500L6.5 6z','photo':'M2 5h3l1.5-2h3L11 5h3v8H2zM8 6.5a2.5 2.5 0 100 5a2.5 2.5 0 000-5z','people':'M5.5 3a2.2 2.2 0 11-.1 0zM11 4a1.8 1.8 0 11-.1 0zM1.500 14c0-6 8-6 8 0zM9.500 14c.5-3-.3-4-1-5c3-2 6 0 6 5z','tech':'M4 4h8v8H4zM5 1h2v3H5zM9 1h2v3H9zM5 12h2v3H5zM9 12h2v3H9zM1 5h3v2H1zM1 9h3v2H1zM12 5h3v2h-3zM12 9h3v2h-3z','town':'M2 15V7l6-5l6 5v8H9.500v-4h-3v4z','air':'M7 1h2v5l6 4v2l-6-2v3l2 1.500V16l-3-1l-3 1v-1.500L7 13v-3l-6 2v-2l6-4z','water':'M8 1c3 5 5 7 5 9.500a5 5 0 01-10 0C3 8 5 6 8 1z','rail':'M4 2h8v9l2 4h-2l-1-2H5l-1 2H2l2-4zM5 4v3h6V4z','green':'M8 1l5 7h-2l3 4H9v3H7v-3H2l3-4H3z','farm':'M14 2C5 2 2 7 3 12l-2 3h2l2-2c6 2 10-3 9-11z','work':'M1 15V7l4 2V7l4 2V7l2 1V2h3v13z','fun':'M8 1l2 5h5l-4 3.500l1.500 5.500L8 11.800L3.500 15L5 9.500L1 6h5z'}
 ICON['people']='M5 2a2.4 2.4 0 100 4.8a2.4 2.4 0 000-4.8zM11.500 3.500a2 2 0 100 4a2 2 0 000-4zM1 14c0-7.500 8.500-7.500 8.500 0zM10 14c0-2-.4-3.500-1.300-4.700c3-2.200 6.300 0 6.300 4.700z'
+ICON['faith']='M7 0h2v2h2.2v2H9v2l3.500 3.300v1.2l3 2V16H9.800v-3a1.800 1.800 0 00-3.600 0v3H.5v-5.500l3-2V9.300L7 6V4H4.800V2H7z'
+s_ic['school']='M8 2l8 3.800l-8 3.800l-8-3.800zM3.500 8.500l4.500 2.100l4.500-2.100v3.500c-2 2.500-7 2.500-9 0zM13.800 7l1.200-.5v5.500h-1.200z'
+ICON.update(s_ic)
 sub("// ---------- landmarks ----------","// ---------- landmarks ----------\nconst ICON="+J(ICON)+";\nconst icon=m=>ICON[m.ic||m.c]||ICON.town;")
 sub("$('pins').innerHTML=on.marks?MARKS.filter(m=>i>=m.f&&i<=m.t).map(m=>`<button class=\"pin${sel&&sel.mark===m.id?' sel':''}\" data-mark=\"${m.id}\" style=\"--c:${MC[m.c]}\" aria-label=\"${esc(m.n)}\"><i></i>",
     "$('pins').innerHTML=MARKS.filter(m=>on[m.g||'marks']&&i>=m.f&&i<=m.t).map(m=>`<button class=\"pin ${m.g||''}${sel&&sel.mark===m.id?' sel':''}\" data-mark=\"${m.id}\" style=\"--c:${MC[m.c]}\" aria-label=\"${esc(m.n)}\" title=\"${esc(m.n)}\"><i><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"${icon(m)}\" fill=\"#fff\" fill-rule=\"evenodd\"/></svg></i>")
 sub("<span aria-hidden=\"true\">${esc(m.n)}</span></button>`).join(''):'';","<span aria-hidden=\"true\">${esc(m.n)}</span></button>`).join('');")
-sub(".pin.sel i{width:22px;height:22px}",".pin.sel i{width:22px;height:22px}\n.pin i{display:grid;place-items:center;border-width:1.5px;box-sizing:content-box;width:13px;height:13px}\n#pins .pin i svg{position:static;display:block;width:10px;height:10px;overflow:visible}\n#pins .pin.sel i svg{width:15px;height:15px}\n.pin.photo i{border-radius:3px}\n.pin.u span{left:50%;right:auto;top:6px;translate:-50% -50%}\n.pin.d span{left:50%;right:auto;top:38px;translate:-50% -50%}\n#keylist li.kh{font-weight:700;margin-top:9px;border-top:1px solid #0002;padding-top:6px;display:block}\n#keylist li.kh:first-child{margin-top:0;border-top:0}\n#pop circle.hit{cursor:pointer;fill:transparent}\n#pop circle.hit:hover,#pop circle.hit:focus{stroke:var(--red);stroke-width:2;outline:none}")
+sub(".pin.sel i{width:22px;height:22px}",".pin.sel i{width:22px;height:22px}\n.pin i{display:grid;place-items:center;border-width:1.5px;box-sizing:content-box;width:13px;height:13px}\n#pins .pin i svg{position:static;display:block;width:10px;height:10px;overflow:visible}\n#pins .pin.sel i svg{width:15px;height:15px}\n.pin.photo i{border-radius:3px}\n#pins .pin i:has(path[d^=\'M7 0\']){width:16px;height:16px}\n#pins .pin i:has(path[d^=\'M7 0\']) svg{width:13px;height:13px}\n.pin.u span{left:50%;right:auto;top:6px;translate:-50% -50%}\n.pin.d span{left:50%;right:auto;top:38px;translate:-50% -50%}\n#keylist li.kh{font-weight:700;margin-top:9px;border-top:1px solid #0002;padding-top:6px;display:block}\n#keylist li.kh:first-child{margin-top:0;border-top:0}\n#pop circle.hit{cursor:pointer;fill:transparent}\n#pop circle.hit:hover,#pop circle.hit:focus{stroke:var(--red);stroke-width:2;outline:none}")
 sub('<button class="chip" id="l-hoods"','<button class="chip" id="l-faith" aria-pressed="true">Places of worship</button><button class="chip" id="l-photo" aria-pressed="true">Photos</button><button class="chip" id="l-hoods"')
 sub("['land','ways','marks','city','then','spots','hoods']","['land','ways','marks','faith','photo','city','then','spots','hoods']",2)
 s,n=re.subn(r"(const on=\{)",r"\1faith:true,photo:true,",s);assert n==1
 # key in sections
 a=s.index('function keyRows(L){');b=s.index('\n// ---------- names on the map',a)
 k=s[a:b]
-k=k.replace("function keyRows(L){let h='';","function keyRows(L){const H=t=>`<li class=\"kh\">${t}</li>`;let h=H('Places');const seen=new Map();for(const m of MARKS)if(on[m.g||'marks']&&i>=m.f&&i<=m.t&&!seen.has(m.ic||m.c))seen.set(m.ic||m.c,MC[m.c]);const PN={faith:'Place of worship',library:'Library',market:'Market',photo:'Photos',people:'People and community',tech:'Technology company',town:'Town landmark',air:'Aviation and research',water:'Water and landings',rail:'Railway',green:'Park or open space',farm:'Farming',work:'Industry',fun:'Entertainment'};for(const[c,col]of seen)h+=`<li><svg viewBox=\"0 0 26 14\"><circle cx=\"13\" cy=\"7\" r=\"7\" fill=\"${col}\"/><path d=\"${ICON[c]}\" transform=\"translate(8.2 2.2) scale(.6)\" fill=\"#fff\"/></svg>${PN[c]}</li>`;if(on.spots&&SPOTS.some(p=>i>=p[2]))h+='<li><svg viewBox=\"0 0 26 14\"><rect x=\"6\" y=\"1\" width=\"14\" height=\"12\" fill=\"#5fa845\"/></svg>Park grounds</li><li><svg viewBox=\"0 0 26 14\"><path d=\"M13 1l6 6l-6 6l-6-6Z\" fill=\"#6a3fb5\"/></svg>School</li>';if(on.land||on.agri)h+=H('Land');",1)
+k=k.replace("function keyRows(L){let h='';","function keyRows(L){const H=t=>`<li class=\"kh\">${t}</li>`;let h=H('Places');const seen=new Map();for(const m of MARKS)if(on[m.g||'marks']&&i>=m.f&&i<=m.t&&!seen.has(m.ic||m.c))seen.set(m.ic||m.c,MC[m.c]);const PN={school:'High school or landmark school',faith:'Church',dharma:'Buddhist temple or Zen centre',crescent:'Muslim place of worship',magen:'Synagogue',om:'Hindu temple',library:'Library',market:'Market',photo:'Photos',people:'People and community',tech:'Technology company',town:'Town landmark',air:'Aviation and research',water:'Water and landings',rail:'Railway',green:'Park or open space',farm:'Farming',work:'Industry',fun:'Entertainment'};for(const[c,col]of seen)h+=`<li><svg viewBox=\"0 0 26 14\"><circle cx=\"13\" cy=\"7\" r=\"7\" fill=\"${col}\"/><path d=\"${ICON[c]}\" transform=\"translate(8.2 2.2) scale(.6)\" fill=\"#fff\"/></svg>${PN[c]}</li>`;if(on.spots&&SPOTS.some(p=>i>=p[2]))h+='<li><svg viewBox=\"0 0 26 14\"><rect x=\"6\" y=\"1\" width=\"14\" height=\"12\" fill=\"#5fa845\"/></svg>Park grounds</li><li><svg viewBox=\"0 0 26 14\"><path d=\"M13 1l6 6l-6 6l-6-6Z\" fill=\"#6a3fb5\"/></svg>School</li>';if(on.land||on.agri)h+=H('Land');",1)
 old="(on.spots&&SPOTS.some(p=>i>=p[2])?'<li><svg viewBox=\"0 0 26 14\"><rect x=\"6\" y=\"1\" width=\"14\" height=\"12\" fill=\"#5fa845\"/></svg>Park</li><li><svg viewBox=\"0 0 26 14\"><path d=\"M13 1l6 6l-6 6l-6-6Z\" fill=\"#6a3fb5\"/></svg>School</li>':'')+"
 assert old in k;k=k.replace(old,'')
 assert "if(on.ways)h+=ln('fwy'" in k;k=k.replace("if(on.ways)h+=ln('fwy'","if(on.ways)h+=H('Roads and rail')+ln('fwy'")
@@ -288,5 +307,15 @@ s=s.replace('font:italic 700 12px/1 Georgia,serif','font:700 12px/1 "Public Sans
 # sources now live behind the button, so drop the second list under each card
 sub("</ul><h3>Sources</h3>':''}${refList(r)}","</ul>':''}")
 if "'</ul><h3>Sources</h3>'}" in s: sub("'</ul><h3>Sources</h3>'}","'</ul>'}")
+_n=0;_out=[]
+for line in s.split('\n'):
+    if line.startswith(('{"id"',"{id:")):
+        nm=re.search(r"""(?:"n"|\bn):\s*(['"])(.*?)(?<!\\)\1""",line)
+        if nm and re.search(r'School\b',nm.group(2)) and not re.search(r"""["']?g["']?:\s*["'](faith|photo)""",line):
+            line,c=re.subn(r"""((?:"c"|\bc):\s*)(['"])town\2""",r"\1\2school\2",line);_n+=c
+    _out.append(line)
+s='\n'.join(_out);print('school pins',_n)
+exec(open('wide/more.py').read())
+exec(open('wide/icons2.py').read())
 open('site/index.html','w').write(s)
 print('filled extra: %d pins, %d pictures, creeks %s'%(len(marks),len(DIM),{k:len(v) for k,v in segs.items()}))
