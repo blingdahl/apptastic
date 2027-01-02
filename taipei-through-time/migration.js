@@ -16,6 +16,18 @@ const W=[
  [10,13,[24.70,121.30],[24.998,121.502],.2,'From Myanmar','Chinese from Myanmar','1950s and 1960s onwards','Upheaval in Burma pushed many ethnic Chinese to Taiwan. Around Huaxin Street in Zhonghe they built what is now called Burma Street; the district counted about 40,000 Chinese from Burma in 2008.',['burma']],
  [11,13,[24.70,121.34],[25.062,121.486],-.15,'From central and southern Taiwan','North to find work','1960s to 1980s','Farm families and young workers from central and southern Taiwan came north for factory and city jobs. Many settled just across the rivers, in Sanchong, Zhonghe and Yonghe, and brought their home temples with them.',['sanchong','zhg','yh']],
  [12,17,[25.040,121.525],[25.010,121.455],.35,'Out to New Taipei','Out to the ring of towns','1970s to today','As homes in the city grew scarce and dear, the towns around it filled. By 1980 Taipei County, today’s New Taipei, had more people than Taipei City, and the gap has widened since.',['ntc','ntpop']],
+ [12,17,[24.73,121.74],[24.945,121.365],-.22,'From the east coast','Amis from Hualien and Taitung','1970s onwards','Amis people came north for work, some of them to the coal mines, and built their own villages on riverbanks: Xizhou on the Xindian, and Sanying on the Dahan after a mine disaster in 1984. Officials ordered both cleared as flood land, and residents fought to stay.',['sanying','xizhou']],
+];
+// Movements before the map's first period. [when, title, story, how it is known, sources]
+const EARLY=[
+ ['At least 10,000 years ago','The first people','Old Stone Age hunters and gatherers lived on the slopes around the basin, when it was a plain and then, as the sea rose, a great lake. Who they were and where they went is not known.','Archaeology',['liu']],
+ ['About 6,000 years ago','The first farmers','People of the Dapenkeng culture, named for a site at Bali on the Tamsui mouth, settled the edges of the lake. Most scholars think their ancestors crossed the strait from mainland Asia and spoke early Austronesian languages.','Archaeology',['dpk','liu']],
+ ['About 4,500 to 2,500 years ago','Down onto the new land','As the lake filled with silt, people of the Xuntangpu, Zhishanyan and Yuanshan cultures spread into the basin. Archaeologists still debate how much of each change was newcomers and how much was older communities changing.','Archaeology',['liu']],
+ ['About 1,800 years ago to the 1600s','Iron makers and traders','The Shisanhang culture smelted iron near the river mouth. Its people are thought to be among the ancestors of the Basay and their neighbours, who were trading along the rivers and coast when Europeans arrived.','Archaeology',['liu','basay']],
+ ['1626 to 1642','Spaniards at Keelung and Tamsui','Spain brought soldiers and friars, many of them from the Philippines and Mexico, and settled Chinese and some Japanese traders beside its forts. In 1632 it sent soldiers up into the basin.','Documented',['spain','liu']],
+ ['1642 to the 1660s','The Dutch take over','The Dutch drove out the Spanish. Their registers and a map of 1654 show dozens of Indigenous villages around the basin and the north coast.','Documented',['spain','liu']],
+ ['1694 to 1697','Leaving flooded land','A traveller in 1697 was told that an earthquake in 1694 had flooded part of the basin and driven villagers away. Historians dispute whether the lake he described was made that way.','Disputed',['lake']],
+ ['1709 onwards','The Chen Lai-zhang grant','A partnership of settlers from Quanzhou was licensed to open the basin to farming. Han settlement grew from here, and the Indigenous peoples of the plain lost land, moved away or were absorbed.','Documented',['chen']],
 ];
 const fmt=n=>n.toLocaleString('en-US');
 // Line widths on this map are screen pixels, so arrowheads are sized in pixels too (--iz undoes the zoom).
@@ -54,6 +66,7 @@ function panel(api,cite){
   const rows=Object.entries(D.flows[city]).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]),max=rows[0][1][0]+rows[0][1][1];
   const btn=(on,attr,text)=>`<button class="chip" ${attr} aria-pressed="${on}">${text}</button>`;
   return`<h3>Moving in and out</h3>${waves.length?'<ul class="story">'+waves.map(w=>`<li><b>${w[7]}.</b> ${w[8]} ${w[9].map(cite).join('')}</li>`).join('')+'</ul>':''}
+  <details${longOpen?' open':''} data-long><summary><b>Every movement, from the Stone Age on</b></summary><ul class="story">${EARLY.map(([wn,t,why,how,r])=>`<li><b>${wn}: ${t}.</b> ${why} <i>${how}.</i> ${r.map(cite).join('')}</li>`).join('')}${W.map(w=>`<li><b>${w[7]}: ${w[6]}.</b> ${w[8]} ${w[9].map(cite).join('')}</li>`).join('')}</ul></details>
   <p class="note"><b style="color:var(--ink)">— Arrived</b> &nbsp; <b style="color:#c2480f">- - Left</b><br>People per year moving between Taipei City and the rest of Taiwan${near?`. In ${near[0]}, ${fmt(near[1])} arrived${near[2]?' and '+fmt(near[2])+' left':''}`:''}.</p>
   ${chart(year)}
   <p class="note">Arrivals from 1968, departures from 2011: the yearbook table used here has no usable departures before then. Points are about five years apart until 2015. Moves within the city and to or from other countries are left out. ${cite('yb')}</p>
@@ -62,7 +75,8 @@ function panel(api,cite){
   <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:6px"><thead><tr><th style="text-align:left">Place</th><th style="text-align:right">Came from</th><th style="text-align:right">Went to</th><th style="text-align:right">Net</th></tr></thead><tbody>${rows.slice(0,all?99:7).map(([n,[a,b]])=>`<tr style="border-top:1px solid var(--line)"><td style="padding:3px 0">${n}<div style="height:4px;width:${(a+b)/max*100}%;background:#c2480f"></div></td><td style="text-align:right">${fmt(a)}</td><td style="text-align:right">${fmt(b)}</td><td style="text-align:right">${a>=b?'+':'−'}${fmt(Math.abs(a-b))}</td></tr>`).join('')}</tbody></table>
   <p>${btn(all,'data-mall="1"',all?'Show fewer':'Show all places')}</p>`;
 }
-let last;
+let last,longOpen=false;
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('[data-long]'))longOpen=e.target.open},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-mc]'),b=e.target.closest('[data-mall]');if(!a&&!b)return;if(a)city=a.dataset.mc;else all=!all;document.getElementById('pext').innerHTML=panel(...last)});
-return{D,W,draw,cards,panel:(api,cite)=>(last=[api,cite],panel(api,cite))};
+return{D,EARLY,W,draw,cards,panel:(api,cite)=>(last=[api,cite],panel(api,cite))};
 })();

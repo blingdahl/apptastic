@@ -8,7 +8,7 @@ const {STEPS,MARKS,ROUTES,SRC}=app,q=v=>{v=String(v??'');return/[",\n]/.test(v)?
 const basis={S:'surveyed',D:'documented',A:'approximate'},d=n=>STEPS[n].d,ids=new Set(SRC.map(s=>s[0])),used=new Set(),bad=[];
 const need=(r,w)=>r.forEach(x=>{used.add(x);if(!ids.has(x))bad.push(w+': '+x)});
 for(const s of STEPS)for(const t of s.p)need([...t.matchAll(/\[(\w+)\]/g)].map(m=>m[1]),s.d);
-for(const m of MARKS)need(m.r,m.n);for(const r of ROUTES){need(r.r,r.n);for(const g of r.seg)if(!app.GEO.roads[g[0]])bad.push(r.n+': no shape '+g[0])}need(app.pop.refs(),'population');for(let n=0;n<9;n++)need(app.cards.wave(n).r,'movement '+n);need(app.cards.now(0).r,'flows');need(['yb','ris'],'panel');
+for(const m of MARKS)need(m.r,m.n);for(const r of ROUTES){need(r.r,r.n);for(const g of r.seg)if(!app.GEO.roads[g[0]])bad.push(r.n+': no shape '+g[0])}need(app.pop.refs(),'population');for(let n=0;n<10;n++)need(app.cards.wave(n).r,'movement '+n);need(vm.runInThisContext('MIG').EARLY.flatMap(e=>e[4]),'early movements');need(app.cards.now(0).r,'flows');need(['yb','ris'],'panel');
 for(const c of Object.keys(app.land))for(let i=0;i<STEPS.length;i++)need(app.landWhy(c,i)[2],c);
 if(new Set(MARKS.map(m=>m.id)).size!==MARKS.length)bad.push('two places share an id');
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}
@@ -18,6 +18,6 @@ csv('population.csv',['period','year','people'],STEPS.filter(s=>s.pop).map(s=>[s
 const M=vm.runInThisContext('MIG');
 csv('migration_by_year.csv',['year','arrived_from_elsewhere_in_taiwan','left_for_elsewhere_in_taiwan'],M.D.years);
 csv('migration_by_place.csv',['city','place','came_from','went_to'],Object.entries(M.D.flows).flatMap(([c,o])=>Object.entries(o).map(([n,v])=>[c==='tp'?'Taipei':'New Taipei',n,...v])));
-csv('migration_movements.csv',['when','what','story','sources'],M.W.map(w=>[w[7],w[6],w[8],w[9].join(' ')]));
+csv('migration_movements.csv',['when','what','story','sources'],[...M.EARLY.map(e=>[e[0],e[1],e[2],e[4].join(' ')]),...M.W.map(w=>[w[7],w[6],w[8],w[9].join(' ')])]);
 csv('sources.csv',['id','title','url','note'],SRC);
 console.log(MARKS.length+' places, '+ROUTES.length+' lines, '+SRC.length+' sources; not cited anywhere: '+([...ids].filter(x=>!used.has(x)).join(' ')||'none'));
