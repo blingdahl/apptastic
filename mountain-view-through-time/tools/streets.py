@@ -2,7 +2,7 @@ import json,math,sys,statistics as st
 from PIL import Image,ImageChops,ImageFilter
 D=sys.argv[1]
 K,T,M=map(float,sys.argv[2:5])
-html=open(D+'/index.html').read()
+html=open(D+'/shapes.js').read()
 geo=html[html.index('const GEO='):]
 geo=json.JSONDecoder().raw_decode(geo[len('const GEO='):])[0]
 def ll(la,lo):

@@ -1,0 +1,54 @@
+id,name,local_name,kind,from,to,basis,notes,sources
+city,Outer edge of New Taipei today,新北市界,city,1700s,2020s,A,"Today’s outer boundary of Taipei and New Taipei together, drawn in every period for comparison. Land outside it is faded.",osm ntc
+tpcity,Taipei city limits today,臺北市界,city,1700s,2020s,A,"Today’s boundary of Taipei City, which took this shape in 1968, when six towns joined. Everything around it is New Taipei.",osm hist
+wall,Taipei city wall,臺北城牆,wall,1880s,1890s,D,"Built between 1882 and 1884, with five gates. Demolition began in 1900 and was almost finished by the end of 1904, so it is drawn for the 1880s and 1890s. Today’s Zhonghua, Zhongxiao West, Zhongshan South and Aiguo West roads follow its line.",walls zhwall u1904
+zsn,Zhongshan North Road,中山北路,art,1900s,2020s,D,"The road to the Taiwan Grand Shrine, which opened in 1901. Officials and imperial envoys used it, and Crown Prince Hirohito drove along it in 1923.",shrroad shrine u1904
+ring,Ring boulevards,三線路,art,1900s,2020s,D,"Laid out where the city wall had stood and finished in 1909, with three lanes divided by trees. Now Zhonghua, Zhongxiao West, Zhongshan South and Aiguo West roads.",zhwall u1904
+roos,Roosevelt Road,羅斯福路,art,1900s,2020s,S,"The road south to Jingmei, already on the 1904 survey. Mayor Henry Kao widened it in the 1950s.",u1904 kao
+bade,Bade Road,八德路,art,1900s,2020s,S,"The old road to Xikou, today’s Songshan. It is on the 1904 survey and is likely much older.",u1904
+heping,Heping East Road,和平東路,art,1900s,2020s,S,"A straight road on the 1904 survey, on nearly the same line.",u1904
+dadu,Dadu Road,大度路,art,1900s,2020s,S,The 1904 survey already shows a straight road across the Guandu plain on nearly this line.,u1904
+dihua,Dihua Street,迪化街,loc,1900s,2020s,S,"The main street of Dadaocheng. The quarter goes back to the 1850s, but streets are only drawn from the 1904 survey. A plan to widen it in 1977 was dropped after a campaign in 1988.",u1904 zhdada
+xinyird,Xinyi Road,信義路,art,1900s,2020s,S,The far eastern stretch is on the 1904 survey. The link to the city first shows on the 1921 one.,u1904 u1921
+keelrd,Keelung Road,基隆路,art,1920s,2020s,S,"A long diagonal across the eastern fields, first seen on the 1921 survey.",u1921
+chongqing,Chongqing North Road,重慶北路,art,1930s,2020s,S,On the 1945 city plan. Mayor Henry Kao widened it in the 1950s.,u1945 kao
+nanjing,Nanjing Road,南京東西路,art,1930s,2020s,D,"The western part is on the 1945 plan, which also shows dotted lines for streets still to come in the east. Nanjing East Road was opened under Mayor Henry Kao, between 1954 and 1957.",u1945 kao
+renai,Ren’ai Road,仁愛路,art,1930s,2020s,S,"The western part is on the 1945 plan. The rest is on the 1966 map, and its big circle dates from Mayor Henry Kao’s second term, from 1967 to 1972.",u1945 u1966 kao
+xinshengs,Xinsheng South Road,新生南路,art,1930s,2020s,S,Shown beside the canal on the 1945 plan. The canal has since been covered.,u1945
+songjiang,Songjiang Road,松江路,art,1950s,2020s,D,Widened under Mayor Henry Kao between 1954 and 1957. It is clear on the 1966 map.,kao u1966
+zhongxiao,Zhongxiao East Road,忠孝東路,art,1960s,2020s,S,"The first stretch is on the 1966 map, and the line past the Sun Yat-sen Memorial Hall is on the 1974 photo. The far eastern part follows today’s map, and its date is an estimate.",u1966 a1974 osm
+minquan,Minquan Road,民權東西路,art,1960s,2020s,S,Clear on the 1966 map. Some parts may be older.,u1966
+dunhua,Dunhua Road,敦化南北路,art,1960s,2020s,D,"The northern part is on the 1966 map. The southern boulevard dates from Mayor Henry Kao’s second term, from 1967 to 1972.",u1966 kao
+guangfu,Guangfu Road,光復南北路,art,1960s,2020s,A,"Partly visible on the 1966 map, so its date is an estimate.",u1966
+fuxing,Fuxing Road,復興南北路,art,1970s,2020s,S,Clear along its full length on the 1974 photo. Parts of it are on the 1966 map.,a1974 u1966
+minsheng,Minsheng East Road,民生東路,art,1970s,2020s,D,"The spine of the Minsheng Community, which was built between 1968 and 1971.",mins a1974
+chengde,Chengde Road,承德路,art,1960s,2020s,A,"The southern end is on the 1966 map. No date was found for the road north to Shilin and Beitou, which follows today’s map.",u1966 osm
+fwy1,Sun Yat-sen Freeway,國道一號,fwy,1970s,2020s,D,"Work began in 1971. The first section opened in 1974, and the whole freeway was finished in 1978.",fwy a1974
+jianguo,Jianguo elevated road,建國高架道路,exp,1980s,2020s,D,"Begun in 1978 and opened on 29 July 1982, between Minquan and Heping roads.",elev
+xinshengel,Xinsheng elevated road,新生高架道路,exp,1980s,2020s,A,"Dated here to the early 1980s, soon after the Jianguo elevated road. An exact opening date was not confirmed. It runs above the covered canal.",elev osm
+civic,Civic Boulevard,市民大道,exp,1990s,2020s,D,"An elevated road above the buried railway, opened in June 1998.",elev under
+mainrail,Main railway,縱貫線,rail,1890s,2020s,D,"The railway from Keelung opened in 1891 and crossed the Tamsui River by a wooden bridge. In 1901 it was moved south, through Wanhua. It went underground in stages: the centre in 1989, the stretch east towards Songshan in 1994, Wanhua to Banqiao in 1999, and Songshan and Nangang stations in 2008.",tms tbr u1904 under
+tamrail,Tamsui railway,淡水線,rail,1900s,1980s,D,"Opened in August 1901, with a branch to the Beitou hot springs from 1916. The last train ran on 15 July 1988, and the metro’s Red line took over most of the route.",tam u1904
+xdrail,Xindian railway,新店線,rail,1920s,1960s,D,Opened in January 1921 and closed in March 1965. Tingzhou Road follows much of its route. The line is traced roughly.,xdl u1921
+br,Wenhu line,文湖線,metro,1990s,2020s,D,"The first metro line. Zoo to Zhongshan Junior High School opened on 28 March 1996, and the Neihu part on 4 July 2009.",metro osm
+r,Tamsui–Xinyi line,淡水信義線,metro,1990s,2020s,D,"Tamsui to Zhongshan opened on 28 March 1997, and the line reached Chiang Kai-Shek Memorial Hall by the end of 1998. Xinyi followed in November 2013, and Guangci/Fengtian Temple on 30 August 2026.",mrtdates metro osm
+g,Songshan–Xindian line,松山新店線,metro,1990s,2020s,D,"The Xindian part was complete on 11 November 1999, the stretch through Xiaonanmen opened on 31 August 2000, and Songshan on 15 November 2014.",mrtdates metro osm
+o,Zhonghe–Xinlu line,中和新蘆線,metro,1990s,2020s,D,"Zhonghe opened on 24 December 1998. Luzhou followed in November 2010, and the lines to Xinzhuang between 2012 and 2013.",mrtdates metro osm
+bl,Bannan line,板南線,metro,1990s,2020s,D,"Longshan Temple to City Hall opened on 24 December 1999. Both ends were extended in 2000, and Nangang opened in December 2008.",mrtdates metro osm
+y,Circular line,環狀線,metro,2020s,2020s,D,Opened on 31 January 2020. Most of it is in New Taipei.,metro osm
+canal,Xinsheng canal,堀川,water,1930s,1960s,A,"A long drainage canal, drawn in blue on the 1945 plan. Xinsheng Road runs over it today. When each part was covered is not certain.",u1945 a1974
+west,West Coast railway,縱貫線,rail,1890s,2020s,A,"The main line south-west through Banqiao, Shulin and Yingge, and east through Xizhi to Keelung. Drawn on today’s route, which differs in places from the line of the 1890s.",hist tms osm
+yilanl,Yilan line,宜蘭線,rail,1920s,2020s,D,"Built from 1917 and finished in 1924, up the Keelung River and round the northeast coast.",yilan osm
+pingxil,Pingxi line,平溪線,rail,1920s,2020s,D,Opened in 1921 to carry coal out of the valley. When the mines closed in the 1980s residents fought to keep it.,pingxi osm
+shenaol,Shen’ao line,深澳線,rail,1970s,2020s,A,"A short coast branch from Ruifang. No opening date was checked, so the first period shown is an estimate.",osm
+hsr,High-speed rail,高速鐵路,rail,2000s,2020s,D,High-speed trains reached Taipei main station in March 2007.,tms osm
+fwy3,Freeway 3,國道三號,fwy,1990s,2020s,A,The second north–south freeway. It is shown from the 1990s; exact opening dates of each part were not checked.,osm xdian
+fwy5,Freeway 5,國道五號,fwy,2000s,2020s,A,Through the mountains towards Yilan. The first period shown is an estimate.,osm
+p1,Provincial Highway 1,台1線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+p2,Provincial Highway 2,台2線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+p3,Provincial Highway 3,台3線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+p9,Provincial Highway 9,台9線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+airport,Taoyuan Airport line,機場捷運,metro,2010s,2020s,D,Opened in March 2017.,xzhuang osm
+danhail,Danhai light rail,淡海輕軌,metro,2010s,2020s,D,The first part opened in December 2018 and a second in November 2020.,danhai osm
+ankengl,Ankeng light rail,安坑輕軌,metro,2020s,2020s,D,Opened in February 2023.,ankeng osm
+sanyingl,Sanying line,三鶯線,metro,2020s,2020s,D,"Opened on 30 June 2026, to Sanxia and Yingge.",sanying osm

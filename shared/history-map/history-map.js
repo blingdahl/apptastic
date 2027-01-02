@@ -5,8 +5,12 @@ window.HistoryMap=(()=>{
 const ICON={"faith": "M7 0h2v2h2.2v2H9v2l3.500 3.300v1.2l3 2V16H9.800v-3a1.800 1.800 0 00-3.600 0v3H.5v-5.500l3-2V9.300L7 6V4H4.800V2H7z", "library": "M2 3c2-1 4-1 6 1c2-2 4-2 6-1v10c-2-1-4-1-6 1c-2-2-4-2-6-1z", "market": "M2 6h12l-1.5 8h-9zM5 6l3-5l3 5H9.5L8 3.500L6.5 6z", "photo": "M2 5h3l1.5-2h3L11 5h3v8H2zM8 6.5a2.5 2.5 0 100 5a2.5 2.5 0 000-5z", "people": "M5 2a2.4 2.4 0 100 4.8a2.4 2.4 0 000-4.8zM11.500 3.500a2 2 0 100 4a2 2 0 000-4zM1 14c0-7.500 8.500-7.500 8.500 0zM10 14c0-2-.4-3.500-1.300-4.700c3-2.200 6.300 0 6.300 4.700z", "tech": "M4 4h8v8H4zM5 1h2v3H5zM9 1h2v3H9zM5 12h2v3H5zM9 12h2v3H9zM1 5h3v2H1zM1 9h3v2H1zM12 5h3v2h-3zM12 9h3v2h-3z", "town": "M2 15V7l6-5l6 5v8H9.500v-4h-3v4z", "air": "M7 1h2v5l6 4v2l-6-2v3l2 1.500V16l-3-1l-3 1v-1.500L7 13v-3l-6 2v-2l6-4z", "water": "M8 1c3 5 5 7 5 9.500a5 5 0 01-10 0C3 8 5 6 8 1z", "rail": "M4 2h8v9l2 4h-2l-1-2H5l-1 2H2l2-4zM5 4v3h6V4z", "green": "M8 1l5 7h-2l3 4H9v3H7v-3H2l3-4H3z", "farm": "M14 2C5 2 2 7 3 12l-2 3h2l2-2c6 2 10-3 9-11z", "work": "M1 15V7l4 2V7l4 2V7l2 1V2h3v13z", "fun": "M8 1l2 5h5l-4 3.500l1.500 5.500L8 11.800L3.500 15L5 9.500L1 6h5z", "dharma": "M8 0a8 8 0 100 16a8 8 0 000-16zm0 2a6 6 0 110 12a6 6 0 010-12zM7.200 2h1.600v12H7.200zM2 7.200h12v1.600H2zM3.200 4.300l1.1-1.100l8.5 8.500l-1.100 1.100zM11.700 3.200l1.100 1.100l-8.500 8.500l-1.100-1.100zM8 5.800a2.200 2.200 0 100 4.400a2.200 2.200 0 000-4.400z", "crescent": "M9.500 1.200a7 7 0 100 13.600a5.800 5.800 0 110-13.600zM12 5l.8 1.900l2 .2l-1.500 1.300l.5 2L12 9.300l-1.800 1.100l.5-2L9.200 7.100l2-.2z", "magen": "M8 0l6.900 12H1.1zM8 16L1.1 4h13.8z", "om": "M8 1c2 3 4 4 4 7a4 4 0 01-8 0c0-3 2-4 4-7zM2 12c3 4 9 4 12 0v2c-3 3-9 3-12 0z", "school": "M8 2l8 3.800l-8 3.800l-8-3.800zM3.500 8.500l4.500 2.100l4.500-2.100v3.500c-2 2.500-7 2.500-9 0zM13.800 7l1.200-.5v5.500h-1.200z"};
 Object.assign(ICON,{"gov": "M8 0l8 4v1.500H0V4zM2 6.500h2v6H2zM7 6.500h2v6H7zM12 6.500h2v6h-2zM0 13.500h16V16H0z", "medical": "M5.500 1h5v4.500H15v5h-4.500V15h-5v-4.500H1v-5h4.500z", "shop": "M3.500 5h9l1 11h-11zM5.500 5V3.500a2.500 2.500 0 015 0V5H9V3.700a1 1 0 00-2 0V5z", "food": "M2 0h1.200v4.500h.8V0h1.200v4.500H6V0h1v6c0 1-.5 1.6-1.400 1.900V16H3.800V7.900C2.800 7.600 2 7 2 6zM10 5c0-6 4-6 4-4v15h-1.800v-6H10z", "stage": "M8 0a8 8 0 100 16a8 8 0 000-16zm0 2a6 6 0 110 12a6 6 0 010-12zM7.200 2h1.600v12H7.200zM2 7.200h12v1.600H2z", "farm": "M8 0a5.500 5.500 0 015 7.800A4 4 0 0111 13H9v3H7v-3H5a4 4 0 01-2-5.200A5.500 5.500 0 018 0zM6 3.500a1.400 1.400 0 100 2.800a1.400 1.400 0 000-2.800zM10 7a1.400 1.400 0 100 2.800a1.400 1.400 0 000-2.800zM5.200 8.500a1.200 1.200 0 100 2.400a1.200 1.200 0 000-2.400z"});
 const PLACENAMES={gov:'City and government building',medical:'Hospital',shop:'Shops',food:'Food and lodging',stage:'Stage stop',school:'School',faith:'Church',dharma:'Buddhist temple or Zen centre',crescent:'Muslim place of worship',magen:'Synagogue',om:'Hindu temple',library:'Library',market:'Market',photo:'Photos',people:'People and community',tech:'Technology company',town:'Town landmark',air:'Aviation and research',water:'Water and landings',rail:'Railway',green:'Park or open space',farm:'Farming',work:'Industry',fun:'Entertainment'};
-// Longitude and latitude to map units, for a frame given as the west edge, the north edge and units per degree of longitude.
-const projector=(west,north,perDegree)=>{const R=180/Math.PI,m=p=>R*Math.log(Math.tan(Math.PI/4+p/R/2)),N=m(north);return(la,lo)=>[(lo-west)*perDegree,(N-m(la))*perDegree]};
+// What narration reads for a paragraph, and the name of a period's recording. The name carries a hash of its words, so an edited story never plays an out-of-date one.
+const spoken=t=>t.replace(/\[\w+\]/g,'').replace(/–/g,' to ').replace(/—/g,', ');
+const clip=(i,s)=>{let h=0;for(const c of [s.d,s.t,...s.p].map(spoken).join('\n'))h=(h*31+c.charCodeAt(0))>>>0;return i+'-'+h.toString(36)+'.m4a'};
+// Latitude and longitude to map units, for a frame given as the west edge, the north edge and units per degree of longitude. project.back goes the other way.
+const projector=(west,north,perDegree)=>{const R=180/Math.PI,m=p=>R*Math.log(Math.tan(Math.PI/4+p/R/2)),N=m(north),to=(la,lo)=>[(lo-west)*perDegree,(N-m(la))*perDegree];
+ to.back=([x,y])=>[(2*Math.atan(Math.exp((N-y/perDegree)/R))-Math.PI/2)*R,west+x/perDegree];return to};
 function start(C){
 const {STEPS,ROUTES,MARKS,SRC,GEO}=C,G=GEO.roads,T=C.text,N=STEPS.length,E=N-1,BASE=C.base||'farm',LOUD=C.alwaysNamed,[X0,Y0,X1,Y1]=C.frame,LAYERS=C.layers,LAYIDS=LAYERS.flatMap(g=>g[1].map(l=>l[0]));
 Object.assign(ICON,C.icons);const icon=m=>ICON[m.ic||m.c]||ICON.town;
@@ -91,8 +95,15 @@ const withCites=t=>esc(t).replace(/\[(\w+)\]/g,(m,r)=>SN[r]?cite(r):m);
 const BAS={S:'Surveyed',D:'Documented',A:'Approximate'};
 // What the page's own drawing functions get: the current state, read live.
 const api={$,esc,G,GEO,ICON,STEPS,get i(){return i},get on(){return on},get sel(){return sel},get mode(){return mode},get k(){return k},get tx(){return tx},get ty(){return ty},pl,at};
+// Building outlines: each belongs to a landmark and has shapes, a dashed box and notes that come and go by period.
+const inTime=q=>i>=q.f&&i<=q.t;
+function outlines(under){return(C.outlines||[]).filter(o=>!!o.under===under&&on[(MARKS.find(m=>m.id===o.mark)||{}).g||'marks']).map(o=>{const ps=o.shapes.filter(inTime);if(!ps.length)return'';
+  const note=(o.notes||[]).find(inTime),box=(o.boxes||[]).find(inTime),text=(t,y,z)=>`<text x="${(box.p[0]+box.p[2])/2}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="${z>8?700:400}" fill="${o.edge}" stroke="#fff" stroke-width="${z>8?3:2.5}" paint-order="stroke">${esc(t)}</text>`;
+  return`<g data-mark="${o.mark}" style="cursor:pointer">`+(box?`<rect x="${box.p[0]}" y="${box.p[1]}" width="${box.p[2]-box.p[0]}" height="${box.p[3]-box.p[1]}" rx="4" fill="${o.colour}" fill-opacity=".12" stroke="${o.edge}" stroke-width="1.1" stroke-dasharray="5 3"/>`:'')
+   +ps.map(q=>`<polygon points="${q.p}" fill="${o.colour}" fill-opacity="${q.opacity??o.opacity??.75}" stroke="${o.edge}" stroke-width="${o.line??.8}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linejoin="round"/>`).join('')
+   +(box&&o.label?text(o.label,box.p[1]-(note?12:4),note?10:11)+(note?text(note.text,box.p[1]-2,8):''):'')+'</g>'}).join('')}
 // Extra drawings a page adds above the land and below the pins. data-mark="id" opens a landmark, data-x="kind:n" opens C.cards[kind].
-function extrasDraw(){let g=$('extras');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='extras';$('city').after(g)}g.innerHTML=C.extras?C.extras(api):''}
+function extrasDraw(){let g=$('extras');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='extras';$('city').after(g)}g.innerHTML=(C.extras?C.extras(api):'')+outlines(false)}
 // ---------- land classes ----------
 const LAND=C.land,FILL=C.fill||{};
 const landWhy=c=>C.landWhy(c,i);
@@ -140,7 +151,7 @@ function draw(fade){
     lo+=a;hi+=b;ht+=t}
   if(C.waysExtra)hi=C.waysExtra(api)+hi;
   let sl='';if(sel&&sel.way&&sel.way!=='city'){const r=ROUTES.find(r=>r.id===sel.way);sl=live(r).map(s=>`<polyline points="${pl(G[s[0]])}" fill="none" stroke="#ffd400" stroke-width="15" stroke-opacity=".85" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
-  if(C.waterExtra)wa+=C.waterExtra(api);
+  wa+=outlines(true);if(C.waterExtra)wa+=C.waterExtra(api);
 $('water').innerHTML=wa;$('ways').innerHTML=sideSvg()+sl+lo+hi+ht;
   // pins
   $('pins').innerHTML=MARKS.filter(m=>on[m.g||'marks']&&i>=m.f&&i<=m.t).map(m=>`<button class="pin ${m.g||''}${sel&&(sel.mark===m.id||m.sp!==undefined&&sel.spot===m.sp)?' sel':''}${keyHi?((m.ic||m.c)===keyHi?' lit':' dim'):''}" data-mark="${m.id}" style="--c:${MC[m.c]}" aria-label="${esc(m.n)}" title="${esc(m.n)}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icon(m)}" fill="#fff" fill-rule="evenodd"/></svg></i><span aria-hidden="true">${esc(m.n)}${m.ph&&m.ph.length&&m.g!=="photo"?`<svg class="cam" viewBox="0 0 16 16"><path d="${ICON.photo}" fill-rule="evenodd"/></svg>`:""}</span></button>`).join('');
@@ -263,10 +274,6 @@ let narrate=false,run=0,utt=null;
 function hush(){run++;clearTimeout(timer);player.pause();if(tts&&utt){utt=null;tts.cancel()}}
 const showVoice=o=>{$('vpanel').hidden=!o;$('vbtn').setAttribute('aria-expanded',o)};
 function stop(){if(playing)showVoice(false);hush();timer=0;playing=false;$('pi').setAttribute('d','M5 2l13 8-13 8z');$('play').setAttribute('aria-label','Play through time')}
-const spoken=t=>t.replace(/\[\w+\]/g,'').replace(/–/g,' to ').replace(/—/g,', ');
-// A recording's name carries a hash of its words, so an edited story never plays an out-of-date one.
-const clip=(i,s)=>{let h=0;for(const c of [s.d,s.t,...s.p].map(spoken).join('\n'))h=(h*31+c.charCodeAt(0))>>>0;return i+'-'+h.toString(36)+'.m4a'};
-// end of clip names
 let voice='builtin';try{if(localStorage.getItem(C.id+'-voice')==='kokoro'&&C.recordings)voice='kokoro'}catch(e){}
 const SPEEDS=[0.8,1,1.25,1.5];let speed=1;try{const v=+localStorage.getItem(C.id+'-speed');if(SPEEDS.includes(v))speed=v}catch(e){}
 // Kokoro voices that have recordings (the page lists them in C.recordings).
@@ -331,5 +338,5 @@ if(C.placesUrl)fetch(C.placesUrl).then(r=>{if(!r.ok)throw 0;return r.json()}).th
 if(C.streetsUrl)fetch(C.streetsUrl).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{STREETS=d;draw()}).catch(()=>oops('the side streets did not load'));
 return window.__map=Object.assign(api,{STEPS,ROUTES,MARKS,SN,go,pick,focus,size});
 }
-return{start,ICON,projector};
+return{start,ICON,projector,spoken,clip};
 })();

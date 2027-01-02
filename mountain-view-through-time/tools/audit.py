@@ -1,7 +1,7 @@
 # Audit street ends: join gaps that OpenStreetMap shows as real junctions. Run after connect.py (needs wide/osm.json).
 import json,math,re,collections
 S=json.load(open('site/streets.json'))
-h=open('site/index.html').read();G=json.JSONDecoder().raw_decode(h[h.index('const GEO=')+10:])[0]['roads']
+h=open('site/shapes.js').read();G=json.JSONDecoder().raw_decode(h[h.index('const GEO=')+10:])[0]['roads']
 def m(la): return math.log(math.tan(math.pi/4+math.radians(la)/2))
 def ll(la,lo): return ((lo+122.125)/.09*1521-76,(m(37.445)-m(la))/(m(37.445)-m(37.352))*1979-63)
 def norm(n):

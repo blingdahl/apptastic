@@ -354,7 +354,7 @@ M('mcd','Machangding','馬場町紀念公園','people',[25.01909,121.50440],9,E,
 M('as','Academia Sinica','中央研究院','school',[25.04206,121.61365],10,E,'The national research academy settled in Nangang in 1954.',['as']),
 M('mosque','Taipei Grand Mosque','臺北清真大寺','faith',[25.02792,121.53402],11,E,'Finished in 1960.',['mosque'],'D',{g:'faith',ic:'crescent'}),
 M('htk','Hsing Tian Kong','行天宮','faith',[25.06308,121.53391],11,E,'This temple to Guan Yu was finished in 1967.',['htk'],'D',F),
-M('chung','Chunghwa Market','中華商場','shop',[25.0437,121.5089],11,14,'Eight three-storey buildings, more than a kilometre from end to end, stood beside the railway from 1961. They were demolished in October 1992.',['chung']),
+M('chung','Chunghwa Market','中華商場','shop',[25.0437,121.5089],11,14,'Eight three-storey buildings, more than a kilometre from end to end, stood beside the railway from 1961. They were demolished in October 1992. The outlines follow the strip on the 1966 map, and the gaps between buildings are an estimate.',['chung','u1966']),
 M('npm','National Palace Museum','國立故宮博物院','library',[25.10158,121.54879],11,E,'Opened here on 12 November 1965. It reopened in February 2007 after a long renovation.',['npm']),
 M('oldbend','The river that moved','基隆河舊河道','water',[25.0893,121.5190],11,E,'The Keelung River ran in a bend here until 1964 and 1965, when a new channel was cut and the old one filled. Jihe Road follows the old bank.',['keel'],'A'),
 M('mins','Minsheng Community','民生社區','town',[25.0585,121.5600],12,E,'A planned neighbourhood with parks and wide streets, started by a committee in 1964 and built from 1968 to 1971.',['mins']),
@@ -388,6 +388,20 @@ M('wulaim','Wulai','烏來','town',[24.8636,121.5507],0,E,'An Atayal district in
 ];
 // Metro stations: one pin each, from the period the first line through it opened.
 for(const[name,zh,x,y,f,lines]of GEO.stations)MARKS.push({id:'st'+MARKS.length,n:name,zh,c:'rail',ic:'metro',g:'stations',at:[x,y],f,t:E,b:'D',w:'Metro station on the '+lines+'. Shown from the decade this stretch of line opened.',r:['metro','mrtdates','osm']});
+// Building outlines: f and t are the first and last period, p the points.
+const OUTLINES=[
+ // The strip is traced from the 1966 map. Where one building ends and the next begins is an estimate.
+ {mark:'chung',colour:'#8a4b9c',edge:'#4d2359',shapes:[
+  {f:11,t:14,p:'499.1,981.1 498.3,990.2 496.5,990.0 497.3,980.9'},
+  {f:11,t:14,p:'498.3,991.0 497.5,1000.1 495.7,999.9 496.5,990.8'},
+  {f:11,t:14,p:'495.1,1008.2 492.8,1017.8 491.0,1017.4 493.3,1007.8'},
+  {f:11,t:14,p:'492.6,1018.6 490.3,1028.2 488.5,1027.8 490.8,1018.2'},
+  {f:11,t:14,p:'487.7,1036.2 485.0,1047.8 483.2,1047.4 485.9,1035.8'},
+  {f:11,t:14,p:'484.8,1048.6 482.1,1060.2 480.3,1059.8 483.0,1048.2'},
+  {f:11,t:14,p:'480.8,1063.2 479.6,1069.8 477.8,1069.4 479.0,1062.8'},
+  {f:11,t:14,p:'479.4,1070.6 478.2,1077.2 476.4,1076.8 477.6,1070.2'},
+ ]},
+];
 // ---------- land ----------
 const SHEET={1904:['the 1904 survey','Topographic survey, 1904'],1921:['the 1921 survey','Topographic map, 1921'],1945:['the 1945 city plan','US Army city plan, 1945'],1966:['the 1966 map','City map, 1966'],1974:['the 1974 photo','Aerial photo, 1974']};
 const LAND={
@@ -414,9 +428,9 @@ river:[i<11?'The Tamsui, Xindian and Keelung rivers as surveyed in 1904. For ear
 // ---------- start ----------
 const B='#14609c',GRN='#2d5b28';
 for(const m of MARKS)if(PHOTOS[m.id])m.ph=PHOTOS[m.id];
-HistoryMap.start({id:'taipei',title:'Taipei through time',place:'Taipei',startAt:8,STEPS,ROUTES,MARKS,SRC,GEO,
+HistoryMap.start({id:'taipei',title:'Taipei through time',place:'Taipei',startAt:8,STEPS,ROUTES,MARKS,SRC,GEO,outlines:OUTLINES,toLatLon:P.back,
 frame:NT.frame,sheetBox:[0,0,1509,1760],homeBox:[-420,-100,1620,2050],allBox:NT.frame,
-hoods:NT.districts.map(([n,zh,p,at])=>[n,p,'新北市'+zh+'. One of New Taipei’s 29 districts since 2010; before that a town or township of Taipei County.','D',[]]),
+hoods:NT.districts.map(([n,zh,p,at])=>[n,p,'新北市'+zh+'. One of New Taipei’s 29 districts since 2010; before that a town or township of Taipei County.',['osm'],[]]),
 extras:api=>MIG.draw(api,P),cards:MIG.cards,peopleExtra:MIG.panel,
 land:LAND,landWhy,markColours:{library:'#6b5a3a',market:'#8a4b9c'},pinNamesFrom:.5,mainRoad:'zsn',
 icons:{temple:'M8 0l1 2.200c2.600.300 5 1.300 7 .800c-.600 2-2.200 3-4 3.200V8h2l-.500 1.500H13V14h2v2H1v-2h2V9.500H2.500L2 8h2V6.200C2.200 6 .600 5 0 3c2 .500 4.400-.500 7-.800zM6.500 10v4h3v-4z',
