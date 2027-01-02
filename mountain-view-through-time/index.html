@@ -103,6 +103,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 .pane h2{font:700 27px/1.12 var(--map);text-wrap:balance}.pane .dec{font-weight:600;color:var(--red);margin-bottom:3px}
 .pane h3{font:700 18px/1.25 var(--map);margin:26px 0 8px}
 .story li{padding:10px 0;border-bottom:1px solid var(--line);max-width:64ch}
+#sp li{border:0;padding:0 0 12px;line-height:1.55}
 .note{font-size:14px;color:var(--mut);margin-top:10px;max-width:64ch}
 .cite{font-size:12px;font-weight:700;color:var(--blue);padding:3px 3px;vertical-align:3px;line-height:1}
 .big{font:700 38px/1 var(--map)}.big small{font:400 15px/1.3 "Public Sans",system-ui,sans-serif;color:var(--mut);display:block;margin-top:5px}
@@ -407,103 +408,66 @@ const SRC=[
 // s: survey map shown; pop:[year,count]
 const STEPS=[
 {d:'1770s',t:'Ohlone villages beside the bay',s:1899,p:[
- 'Ohlone people lived in villages here.[mvha2] One, Auloquis, was probably on lower Stevens Creek, though researchers disagree about which group lived there.[ram]',
- 'The big mound beside today’s San Antonio Road marks a much older village. Objects found in it date to about 1100 to 800 BC.[monta]',
- 'Juan Bautista de Anza’s party camped upstream on Stevens Creek, in what is now Cupertino, on 25 March 1776.[ohp]',
- 'South Bay land came under Mission Santa Clara in 1777.[mvha]'],n:'No map this early is used here. The marsh edge and creeks are borrowed from the 1899 survey, before the big levees.'},
+ 'Before there was any town, Ohlone people lived in villages here.[mvha2] One village, Auloquis, was probably on lower Stevens Creek, though researchers disagree about which group lived there.[ram] People had lived here long before, too: the big mound beside today’s San Antonio Road marks a much older village, where objects date to about 1100 to 800 BC.[monta]',
+ 'Then newcomers arrived. On 25 March 1776, Juan Bautista de Anza’s party camped upstream on Stevens Creek, in what is now Cupertino.[ohp] A year later, South Bay land came under Mission Santa Clara.[mvha]'],n:'No map this early is used here. The marsh edge and creeks are borrowed from the 1899 survey, before the big levees.'},
 {d:'1800s–1840s',t:'Two ranchos',s:1899,p:[
- 'Rancho Pastoria de las Borregas, 8,800 acres, was granted to Francisco Estrada and Inez Castro in 1842.[mvha]',
- 'Rancho Posolmi, 1,700 acres, went to Lupe Ynigo in 1844. He was one of few Native Americans to receive a grant, and the land later became Moffett Field.[mvha2]',
- 'Californio landowners raised cattle for hides and tallow.[sjsu]'],n:'Grant lines are the ones printed on the 1899 survey.'},
+ 'By the 1840s the land was being divided into great ranchos. In 1842 Francisco Estrada and Inez Castro were granted Rancho Pastoria de las Borregas, all 8,800 acres of it.[mvha] Californio landowners raised cattle on ranchos like these, for hides and tallow.[sjsu]',
+ 'Two years later, in 1844, Lupe Ynigo received the 1,700-acre Rancho Posolmi. He was one of few Native Americans to receive a grant, and his land would one day become Moffett Field.[mvha2]'],n:'Grant lines are the ones printed on the 1899 survey.'},
 {d:'1850s',t:'A stage stop on El Camino Real',s:1899,p:[
- 'Stage service began in 1850, with a stop near Grant Road that grew into the first town.[mvha]',
- 'Storekeeper Jacob Shumway is credited with naming Mountain View in 1854.[mvha]',
- 'New American farmers turned mostly to dry-farmed wheat.[sjsu]']},
+ 'A new decade brought the stagecoach. Service began in 1850, and a stop near Grant Road grew into the first town.[mvha] By 1854 the place had a name, which storekeeper Jacob Shumway is credited with giving it: Mountain View.[mvha]',
+ 'Around the little settlement, new American farmers turned mostly to wheat, grown without irrigation.[sjsu]']},
 {d:'1860s',t:'The railroad moves the town',s:1899,p:[
- 'The San Francisco–San Jose railroad opened in 1864, and the centre of town shifted to Castro Street.[lib]',
- 'From 1860, Henry Rengstorff and others built docks and warehouses on the sloughs.[mvha]',
- 'Rengstorff’s own house dates from about 1867.[rengw]']},
+ 'Along the sloughs, Henry Rengstorff and others began building docks and warehouses from 1860.[mvha] Then, in 1864, the San Francisco–San Jose railroad opened, and the centre of town shifted to Castro Street.[lib]',
+ 'Rengstorff’s own house, which dates from about 1867, belongs to these busy years.[rengw]']},
 {d:'1870s–1890s',t:'Two Mountain Views on one map',s:1899,pop:[1880,250],p:[
- 'The 1899 survey names both “Mountain View” at the depot and “Old Mountain View” on El Camino Real.[u1899]',
- 'Yuen Lung opened a store at Villa and View streets, the start of a small Chinatown. Sources give 1879 or 1884.[mvha][city]',
- 'Fruit replaced wheat as the county’s main crop over these decades.[sjsu]']},
+ 'The move left behind a town with two hearts. The 1899 survey names both “Mountain View” at the depot and “Old Mountain View” on El Camino Real.[u1899]',
+ 'Near the new centre, Yuen Lung opened a store at Villa and View streets, the start of a small Chinatown; sources give 1879 or 1884.[mvha][city] Out in the fields, the county was changing too, as fruit replaced wheat as its main crop.[sjsu]']},
 {d:'1900s',t:'A city of 610 people',s:1899,pop:[1902,610],p:[
- 'Residents voted to incorporate, and the city began on 7 November 1902.[mvha2]',
- 'Pacific Press, a large publisher, moved in during 1904.[mvha]',
- 'The 1906 earthquake damaged local buildings.[mvha]',
- 'The Bank of Mountain View, the town’s first, opened in 1900.[mvtimeline]',
- 'A public library was established in 1905.[mvtimeline]'],n:'The town area is the 1902 city limits as described in words, so its edge is approximate.'},
+ 'The new century opened with the town’s first bank, the Bank of Mountain View, in 1900.[mvtimeline] Two years later residents voted to incorporate, and on 7 November 1902 the city of Mountain View began.[mvha2]',
+ 'The young city grew quickly in spirit. Pacific Press, a large publisher, moved in during 1904,[mvha] and a public library followed in 1905.[mvtimeline] Then came the earthquake of 1906, which damaged local buildings.[mvha]'],n:'The town area is the 1902 city limits as described in words, so its edge is approximate.'},
 {d:'1910s',t:'The Valley of Heart’s Delight',s:1899,pop:[1910,1161],p:[
- 'By 1915 boosters were calling the county the Valley of the Heart’s Delight.[sjsu]',
- 'A pickle plant opened in 1915, the same year the Prune and Apricot Exposition began.[mvha]',
- 'A 1913 state law barred many Japanese and Chinese farmers from owning land.[city]',
- 'The Dana Street School opened in June 1917, a year after Edith Landels began a kindergarten in a Castro Street storefront.[dana]'],n:'No new survey of this decade is used. Roads are as of 1899.'},
+ 'This was the age of blossom and fruit. By 1915 boosters were calling the county the Valley of the Heart’s Delight,[sjsu] and that same year a pickle plant opened and the Prune and Apricot Exposition began.[mvha]',
+ 'Not everyone could share in the promise. A 1913 state law barred many Japanese and Chinese farmers from owning land.[city]',
+ 'In town, Edith Landels started a kindergarten in a Castro Street storefront in 1916, and the Dana Street School opened the following June.[dana]'],n:'No new survey of this decade is used. Roads are as of 1899.'},
 {d:'1920s',t:'Fruit, and a failed port',s:1899,pop:[1920,1888],p:[
- 'The South Shore Port Company dredged at Jagels Landing in 1920. It was bankrupt by 1927.[mvha]',
- 'The high school moved to a larger campus on Castro Street in 1924.[mvha]',
- 'Neighbourhood covenants excluding non-white residents were in use from this decade.[city]',
- 'The Portuguese community held its first Holy Ghost festival here in 1926, on a dairy farm on Charleston Road.[mvtimeline]'],n:'No new survey of this decade is used. Roads are as of 1899.'},
+ 'Mountain View still dreamed of being a port. The South Shore Port Company dredged at Jagels Landing in 1920, but by 1927 it was bankrupt.[mvha]',
+ 'Elsewhere the town carried on growing: the high school moved to a larger campus on Castro Street in 1924,[mvha] and in 1926 the Portuguese community held its first Holy Ghost festival here, on a dairy farm on Charleston Road.[mvtimeline]',
+ 'It was also the decade when neighbourhood covenants excluding non-white residents came into use.[city]'],n:'No new survey of this decade is used. Roads are as of 1899.'},
 {d:'1930s',t:'An airship base and a highway',s:1943,pop:[1930,3308],p:[
- 'The Navy commissioned its airship station and Hangar One on 12 April 1933. The USS Macon arrived that October.[h3]',
- 'The Bayshore Highway opened through town in 1937.[mvha]',
- 'Flight research began at Ames in 1939.[mvha]',
- 'The Adobe Building went up on Moffett Boulevard as a community centre, dedicated in December 1934.[adobew]',
- 'A Japanese Buddhist place of worship opened on Castro Street in 1934. It closed in 1942 with the forced removal.[mvtimeline]'],n:'Land use is from the 1943 survey, the nearest one.'},
+ 'Then the sky changed. On 12 April 1933 the Navy commissioned its airship station and the enormous Hangar One, and that October the airship USS Macon arrived.[h3] Before the decade was out, flight research had begun at Ames.[mvha]',
+ 'On the ground, a Japanese Buddhist place of worship opened on Castro Street in 1934, though it would close in 1942 with the forced removal.[mvtimeline] The Adobe Building, a community centre on Moffett Boulevard, was dedicated that December,[adobew] and in 1937 the Bayshore Highway opened through town.[mvha]'],n:'Land use is from the 1943 survey, the nearest one.'},
 {d:'1940s',t:'War, and the first modern survey',s:1943,pop:[1940,3946],p:[
- 'Japanese American residents were forcibly removed in 1942, and some lost their property for good.[city]',
- 'The Navy took Moffett Field back from the Army the same year.[nasa]',
- 'The 1943 survey shows levees already enclosing much of the old marsh.[u1943]',
- 'Escuela Avenue School, now the Castro and Mistral campus, opened in 1948.[cpark]',
- 'Mexican American women formed Club Estrella, a mutual aid society, in 1948.[mvtimeline]']},
+ 'War reached deep into the town. In 1942 Japanese American residents were forcibly removed, and some lost their property for good.[city] The same year, the Navy took Moffett Field back from the Army.[nasa]',
+ 'By 1943, a new survey shows, levees already enclosed much of the old marsh.[u1943] In 1948, Escuela Avenue School, now the Castro and Mistral campus, opened,[cpark] and Mexican American women formed Club Estrella, a mutual aid society.[mvtimeline]']},
 {d:'1950s',t:'Orchards meet silicon',s:1953,pop:[1950,6563],p:[
- 'Shockley’s semiconductor laboratory opened in 1956 in a former apricot shed at 391 San Antonio Road.[chm][ieee]',
- 'The city adopted a charter in 1952 and began annexing nearby land.[city]',
- 'The 1953 survey still prints orchards right up to the edge of town.[u1953]',
- 'New schools went up across the new neighbourhoods, among them Theuerkauf, Bubb, Monta Loma, Graham and Huff.[sfip]',
- 'Escuela Avenue School was renamed for Mariano Castro in 1959.[cpark]',
- 'The Recreation Center park, now Rengstorff Park, opened in 1959.[mvtimeline]',
- 'Shopping centres arrived with the new houses: San Antonio and Blossom Valley, both in 1957.[tsq][bvp]']},
+ 'In 1953, orchards still ran right up to the edge of town.[u1953] But change was coming fast. The city had adopted a charter in 1952 and begun annexing nearby land,[city] and in 1956 Shockley’s semiconductor laboratory opened in a former apricot shed at 391 San Antonio Road.[chm][ieee]',
+ 'Families filled the new neighbourhoods, and schools went up to meet them, among them Theuerkauf, Bubb, Monta Loma, Graham and Huff.[sfip] Shoppers got San Antonio and Blossom Valley centres, both in 1957.[tsq][bvp]',
+ 'The decade closed with Escuela Avenue School renamed for Mariano Castro,[cpark] and the Recreation Center park, now Rengstorff Park, open to all those new neighbours.[mvtimeline]']},
 {d:'1960s',t:'Nearly five times bigger in ten years',s:1961,pop:[1960,30889],p:[
- 'The census count went from 6,563 in 1950 to 30,889 in 1960.[census]',
- 'The Stevens Creek Freeway, Highway 85, opened in December 1965.[w85][ca85]',
- 'In 1969 Bailey Avenue was widened into a six-lane road, now Shoreline Boulevard. 115 families were displaced.[city]',
- 'Awalt High School opened on Truman Avenue.[mvtl]',
- 'The old cemetery became Pioneer Memorial Park in 1966.[mvtimeline]',
- 'Mayfield Mall, fully enclosed and carpeted, opened in 1966.[tsq]',
- 'Intel was founded in 1968.[mvtimeline]']},
+ 'The numbers tell an astonishing story: 6,563 people in 1950, and 30,889 by 1960.[census] The town was changing fast to match. The Stevens Creek Freeway, Highway 85, opened in December 1965.[w85][ca85]',
+ 'There were new places to go: Awalt High School on Truman Avenue,[mvtl] Pioneer Memorial Park on the old cemetery,[mvtimeline] and Mayfield Mall, fully enclosed and carpeted.[tsq] In 1968 a company called Intel was founded.[mvtimeline]',
+ 'Growth had a cost. In 1969 Bailey Avenue was widened into a six-lane road, now Shoreline Boulevard, and 115 families were displaced.[city]']},
 {d:'1970s',t:'Garbage builds a park',s:1973,pop:[1970,54132],p:[
- 'The city raised low bayfront land with San Francisco’s garbage, which also helped pay for the future park.[mvv]',
- 'The 1973 revision is the first sheet here to show Central Expressway and the Middlefield Road link.[u1973]',
- 'Clusters of large buildings now fill the old orchards around Ellis Street.[u1973]',
- 'The Old Mill, with an indoor waterfall and water wheel, opened in the mid-1970s.[omillw]']},
+ 'What do you do with a soggy bayfront? The city’s answer was to raise the low land with San Francisco’s garbage, which also helped pay for a future park.[mvv]',
+ 'Inland, the orchards were giving way. The 1973 survey revision shows clusters of large buildings filling the old fields around Ellis Street, and is the first sheet here to show Central Expressway and the Middlefield Road link.[u1973]',
+ 'There was even the Old Mill, with an indoor waterfall and water wheel, which opened in the middle of the decade.[omillw]']},
 {d:'1980s',t:'Shoreline opens',s:1981,pop:[1980,58655],p:[
- 'Shoreline park opened in 1983, mostly over the closed landfill.[shore]',
- 'Shoreline Amphitheatre followed in 1986.[amph]',
- 'The Rengstorff House moved to its present spot in the park in 1986.[reng]',
- 'The old Mountain View High School on Castro Street closed in 1981, and Awalt took its name.[mvtl][midpen]',
- 'Castro Street was rebuilt from 1988 to 1990, cut from four lanes to two with wide sidewalks and trees.[mvtimeline]']},
+ 'The garbage had done its work. In 1983 Shoreline park opened, mostly over the closed landfill.[shore] Three years later came Shoreline Amphitheatre,[amph] and the Rengstorff House moved to a new spot in the park.[reng]',
+ 'Downtown was changing as well. The old Mountain View High School on Castro Street closed in 1981, and Awalt took its name.[mvtl][midpen] From 1988 to 1990, Castro Street itself was rebuilt, cut from four lanes to two, with wide sidewalks and trees.[mvtimeline]']},
 {d:'1990s',t:'The Navy leaves, Google arrives',s:1991,pop:[1990,67460],p:[
- 'The Navy handed Moffett Field to NASA in 1994.[nasa]',
- 'Google moved to Mountain View in 1999.[mvha]',
- 'Light rail reached downtown in December 1999.[fhwa]',
- 'The new Civic Center and performing arts center opened in 1991.[mvtimeline]',
- 'Netscape was founded in 1994.[mvtimeline]']},
+ 'The decade began with a new Civic Center and performing arts center in 1991.[mvtimeline] Three years later the Navy handed Moffett Field to NASA,[nasa] ending a long chapter.',
+ 'A new one was opening. Netscape was founded in 1994,[mvtimeline] Google moved to Mountain View in 1999,[mvha] and that December, light rail rolled into downtown.[fhwa]']},
 {d:'2000s',t:'The Googleplex years',s:1991,pop:[2000,70708],p:[
- 'The Computer History Museum opened in 2002.[mvha]',
- 'Google leased 1600 Amphitheatre Parkway from Silicon Graphics in 2003 and bought it three years later.[goog]',
- 'The Schmitz family lost the lease on its 15-acre Grant Road farm in 2007.[mvha]'],n:'Built-up land is from the 1991 survey, the last one used. The North Bayshore office area is approximate.'},
+ 'Silicon Valley now had enough past to put in a museum, and in 2002 the Computer History Museum opened here.[mvha] The next year Google leased 1600 Amphitheatre Parkway from Silicon Graphics, and three years after that it bought the place.[goog]',
+ 'Meanwhile an older Mountain View was slipping away. In 2007 the Schmitz family lost the lease on its 15-acre farm on Grant Road.[mvha]'],n:'Built-up land is from the 1991 survey, the last one used. The North Bayshore office area is approximate.'},
 {d:'2010s',t:'Housing takes centre stage',s:1991,pop:[2010,74066],p:[
- 'Voters passed rent control in 2016.[city]',
- 'A 2017 plan for North Bayshore aimed for 9,850 new homes.[city]',
- 'NASA leased the airfield and Hangar One to Planetary Ventures in 2014.[nasa]',
- 'Gabriela Mistral Elementary opened in 2015 and Jose Antonio Vargas Elementary in 2019.[mistral][vargas]',
- 'Heritage Park opened in 2016 around an old farm workers’ cottage.[heritage]'],n:'Built-up land is from the 1991 survey, the last one used. The North Bayshore office area is approximate.'},
+ 'With so many jobs came a pressing question: where would everyone live? Voters passed rent control in 2016,[city] and a 2017 plan for North Bayshore aimed for 9,850 new homes.[city]',
+ 'The city made room for other things too. Gabriela Mistral Elementary opened in 2015 and Jose Antonio Vargas Elementary in 2019,[mistral][vargas] while Heritage Park opened in 2016 around an old farm workers’ cottage.[heritage]',
+ 'Out at the airfield, NASA leased it, along with Hangar One, to Planetary Ventures in 2014.[nasa]'],n:'Built-up land is from the 1991 survey, the last one used. The North Bayshore office area is approximate.'},
 {d:'2020s',t:'Electric trains, restored hangar',s:1991,pop:[2020,82376],p:[
- 'Google’s Bay View campus opened on 17 May 2022.[bayv]',
- 'Castro Street closed to cars in 2020 and became a permanent pedestrian mall in 2022.[mvha]',
- 'Caltrain went fully electric in September 2024, and Hangar One’s restoration finished in December 2025.[cal][nasa]',
- 'In 2021 Huff School was renamed for Amy Imai, who was born in Mountain View and held at Heart Mountain during the Second World War, after a pupil turned up Frank Huff’s views on immigration.[imai2][oracle]',
- 'McKelvey Park reopened in 2020 with its ballfields sunk into a flood basin.[mvv2020][vwpc]'],n:'Built-up land is from the 1991 survey, the last one used. Office areas are approximate.'},
+ 'The latest chapter began with Castro Street closing to cars in 2020; two years later it became a permanent pedestrian mall.[mvha] McKelvey Park reopened that same first year, its ballfields sunk into a flood basin.[mvv2020][vwpc]',
+ 'In 2021, after a pupil turned up Frank Huff’s views on immigration, Huff School was renamed for Amy Imai, who was born in Mountain View and held at Heart Mountain during the Second World War.[imai2][oracle]',
+ 'Google’s Bay View campus opened on 17 May 2022.[bayv] Then Caltrain went fully electric in September 2024, and in December 2025 the restoration of Hangar One, that great landmark of the 1930s, was finished.[cal][nasa]'],n:'Built-up land is from the 1991 survey, the last one used. Office areas are approximate.'},
 ];
 // ---------- roads, rail, water ----------
 // seg:[geometry key, from step, to step]; basis S surveyed, D documented date, A approximate
@@ -1019,9 +983,12 @@ let narrate=false,run=0,utt=null;
 function hush(){run++;clearTimeout(timer);if(tts&&utt){utt=null;tts.cancel()}}
 function stop(){hush();timer=0;playing=false;$('pi').setAttribute('d','M5 2l13 8-13 8z');$('play').setAttribute('aria-label','Play through time')}
 const spoken=t=>t.replace(/\[\w+\]/g,'').replace(/–/g,' to ').replace(/—/g,', ');
+// Prefer the natural British voices; some devices also list novelty ones under en-GB.
+const british=()=>{const v=tts.getVoices().filter(x=>/^en[-_]GB/i.test(x.lang));for(const n of['Serena','Kate','Google UK English Female','Microsoft Sonia','Microsoft Libby','Daniel','Arthur','Martha']){const m=v.find(x=>x.name.includes(n));if(m)return m}return v[0]};
+if(tts)tts.getVoices(); // the list loads late in some browsers, so ask early
 function say(done){const n=run,s=STEPS[i],q=[s.d,s.t,...s.p].map(spoken);
   // One utterance per line: some browsers cut off long ones. The timeout covers a voice that never reports the end.
-  const next=()=>{if(n!==run)return;if(!q.length)return done();const u=utt=new SpeechSynthesisUtterance(q.shift());u.lang='en-US';
+  const next=()=>{if(n!==run)return;if(!q.length)return done();const u=utt=new SpeechSynthesisUtterance(q.shift());u.lang='en-GB';const v=british();if(v)u.voice=v;
     const end=()=>{if(n!==run||utt!==u)return;clearTimeout(timer);next()};
     u.onend=end;u.onerror=()=>{if(n!==run||utt!==u)return;hush();narrate=false;chips();oops('narration is not available in this browser');beat()};
     timer=setTimeout(()=>{tts.cancel();end()},4000+u.text.length*140);tts.speak(u)};
