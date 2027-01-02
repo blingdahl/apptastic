@@ -112,6 +112,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {Line2} from 'three/addons/lines/Line2.js';
 import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const D=JSON.parse(document.getElementById('net').textContent);
 const $=id=>document.getElementById(id);
@@ -146,7 +147,23 @@ for(const r of D.rivers)
 const grid=new THREE.GridHelper(600,120,0x1b2738,0x151f2d);grid.position.y=-2.9;scene.add(grid);
 
 /* lines, stations, trains */
-const dot=new THREE.SphereGeometry(1,14,10), car=new THREE.SphereGeometry(1,10,8);
+const dot=new THREE.SphereGeometry(1,14,10);
+
+/* a car, 1.8 long, pointing along +x. Vertex shades are multiplied by the line colour. */
+function box(w,h,d,x,y,shade){
+  const g=new THREE.BoxGeometry(w,h,d).translate(x,y,0),n=g.attributes.normal,c=[];
+  for(let i=0;i<n.count;i++){                   // top lighter than the sides, ends darker
+    const k=shade*(n.getY(i)>.5?1:n.getY(i)<-.5?.35:Math.abs(n.getX(i))>.5?.6:.8);c.push(k,k,k);
+  }
+  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+  return g;
+}
+const body=[box(1.8,.85,.9,0,0,1),box(1.5,.14,.6,0,.49,.7),box(.4,.2,.7,-.5,-.5,.12),box(.4,.2,.7,.5,-.5,.12)];
+const windows=[-.52,0,.52].map(x=>box(.36,.3,.93,x,.1,.1));
+const midCar=mergeGeometries([...body,...windows]);
+const endCar=mergeGeometries([...body,...windows,box(.06,.36,.72,.9,.13,.06),box(.05,.1,.16,.92,-.24,3),box(.05,.1,.16,.92,-.24,3).translate(0,0,.5).translate(0,0,-.75)]);
+const carMat=new THREE.MeshBasicMaterial({vertexColors:true});
+const CARS=3, CAPACITY=160;                    // cars per train; trains per line
 const groups={}, trains=[];
 for(const l of D.lines){
   const g=new THREE.Group();scene.add(g);
@@ -158,17 +175,41 @@ for(const l of D.lines){
   dots.userData.stations=st;dots.frustumCulled=false;g.add(dots);
   const stems=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color,transparent:true,opacity:.45}));
   g.add(stems);
-  groups[l.id]={g,mat,tracks,dots,stems,st,on:true};
+  const fleet=[[endCar,2],[midCar,CARS-2]].map(([geo,per])=>{
+    const m=new THREE.InstancedMesh(geo,carMat,CAPACITY*per);
+    for(let i=0;i<CAPACITY*per;i++)m.setColorAt(i,color);
+    m.count=0;m.frustumCulled=false;g.add(m);return m;
+  });
+  groups[l.id]={g,mat,tracks,dots,stems,st,fleet,on:true};
   for(const path of l.paths){
     const len=[0];
     for(let i=1;i<path.length;i++)len.push(len[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
     const total=len.at(-1), n=Math.max(1,Math.round(total/5));
-    for(let i=0;i<n;i++){
-      const m=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color:0xffffff}));
-      const halo=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,depthWrite:false}));
-      halo.scale.setScalar(1.9);m.add(halo);g.add(m);
-      trains.push({m,path,len,total,at:2*total*i/n});
-    }
+    for(let i=0;i<n;i++)trains.push({id:l.id,path,len,total,at:2*total*i/n});
+  }
+}
+
+/* drawing trains: each car sits on the track, turned to follow it */
+const car=new THREE.Object3D();car.rotation.order='YZX';
+function pointAt(path,len,d){
+  let lo=0,hi=len.length-1;
+  while(hi-lo>1){const mid=(lo+hi)>>1;len[mid]<=d?lo=mid:hi=mid}
+  const a=path[lo],b=path[hi],k=Math.max(0,Math.min(1,(d-len[lo])/((len[hi]-len[lo])||1)));
+  return [a[0]+(b[0]-a[0])*k,yOf(a[2]+(b[2]-a[2])*k),-(a[1]+(b[1]-a[1])*k)];
+}
+function drawTrain(id,path,len,d,dir){          // d: distance of the middle of the train along the path
+  const {fleet:[ends,mids]}=groups[id],total=len.at(-1);
+  const size=dotSize*.8,gap=size*2,half=gap*(CARS-1)/2;
+  d=total>2*half?Math.max(half,Math.min(total-half,d)):total/2;
+  for(let i=0;i<CARS;i++){
+    const mesh=i===0||i===CARS-1?ends:mids;
+    if(mesh.count>=mesh.instanceMatrix.count)return;
+    const at=d+dir*(half-i*gap),p=pointAt(path,len,at),e=Math.max(size*.5,.01);
+    const a=pointAt(path,len,at-dir*e),b=pointAt(path,len,at+dir*e);
+    const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];
+    car.position.set(p[0],p[1]+size*.5,p[2]);
+    car.rotation.set(0,Math.atan2(-dz,dx)+(i===CARS-1?Math.PI:0),(i===CARS-1?-1:1)*Math.atan2(dy,Math.hypot(dx,dz)));
+    car.scale.setScalar(size);car.updateMatrix();mesh.setMatrixAt(mesh.count++,car.matrix);
   }
 }
 
@@ -430,7 +471,7 @@ const liveLines=JSON.parse($('order').textContent).map(([sys,id,list])=>{
     if(prev)join(prev,i);
     prev=i;
   }
-  return{sys,id,at,next,cars:[]};
+  return{sys,id,at,next,legs:{},trains:[]};
 });
 const feeds={};let live=false, blocked=0;
 function stepsTo(line,dest){                   // stops from each station to the destination
@@ -438,62 +479,82 @@ function stepsTo(line,dest){                   // stops from each station to the
   for(const a of queue)for(const b of line.next[a])if(!(b in n)){n[b]=n[a]+1;queue.push(b)}
   return n;
 }
-function along(line,a,b,f){                    // the point a fraction f of the way from a to b, following the track
-  for(const path of lineById[line.id].paths){
-    const near=q=>{let best=.25,at=-1;path.forEach((p,i)=>{const d=Math.hypot(p[0]-q.x,p[1]-q.y);if(d<best){best=d;at=i}});return at};
-    const i=near(a),j=near(b);
-    if(i<0||j<0||i===j)continue;
-    const dir=j>i?1:-1,seg=(k)=>Math.hypot(path[k+dir][0]-path[k][0],path[k+dir][1]-path[k][1]);
-    let total=0;for(let k=i;k!==j;k+=dir)total+=seg(k);
-    let left=total*f,k=i;
-    while(k+dir!==j&&left>seg(k)){left-=seg(k);k+=dir}
-    const t=Math.min(1,left/(seg(k)||1)),p=path[k],q=path[k+dir];
-    return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t];
-  }
-  return [a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,a.h+(b.h-a.h)*f];
+const SPEED=34/3600, DWELL=25;                 // km a second between stops, and seconds at a platform
+function leg(line,a,b){                        // the stretch of track from station a to station b
+  return line.legs[a+' '+b]??=(()=>{
+    const p=line.at[a],q=line.at[b];
+    const measure=path=>{const len=[0];for(let i=1;i<path.length;i++)len.push(len[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));return len};
+    for(const path of lineById[line.id].paths){
+      const near=s=>{let best=.25,at=-1;path.forEach((v,i)=>{const d=Math.hypot(v[0]-s.x,v[1]-s.y);if(d<best){best=d;at=i}});return at};
+      const i=near(p),j=near(q);
+      if(i>=0&&j>=0&&i!==j){const len=measure(path);return{path,len,from:len[i],to:len[j]}}
+    }
+    const path=[[p.x,p.y,p.h],[q.x,q.y,q.h]],len=measure(path);
+    return{path,len,from:0,to:len[1]};
+  })();
 }
-function positions(line){
+const seconds=g=>Math.max(45,Math.abs(g.to-g.from)/SPEED);
+function positions(line){                       // one entry per train: the station it is due at, and when
   const feed=feeds[line.sys];
   if(!feed?.rows)return[];
   const byDest={};
   for(const r of feed.rows){
-    const id=r.StationID,dest=r.DestinationStationID,age=(Date.now()-Date.parse(r.SrcUpdateTime))/60000;
+    const id=r.StationID,dest=r.DestinationStationID,src=Date.parse(r.SrcUpdateTime),age=(Date.now()-src)/60000;
     if(!line.next[id]||!line.next[dest]||r.EstimateTime==null||r.ServiceStatus!==0||!(age<STALE))continue;
     const etas=byDest[dest]??={},eta=r.EstimateTime;
-    if(!etas[id]||eta<etas[id].eta)etas[id]={eta,left:Math.max(0,eta-Math.max(0,age))};
+    if(!etas[id]||eta<etas[id].eta)etas[id]={eta,due:src+eta*60000};
   }
   const out=[];
   for(const [dest,etas] of Object.entries(byDest)){
     const n=stepsTo(line,dest);
-    for(const [id,{eta,left}] of Object.entries(etas)){
-      const before=line.next[id].filter(u=>n[u]>n[id]);
+    for(const [id,{eta,due}] of Object.entries(etas)){
+      const before=line.next[id].filter(u=>n[u]>n[id]&&line.at[u]);
       // if a station further back expects a train no later than this one, that is this train: count it there
       if(before.some(u=>etas[u]&&etas[u].eta<=eta))continue;
-      const from=before.find(u=>etas[u])??before[0];
-      if(eta>(from?4:0)||!line.at[id])continue;
-      const a=line.at[id],b=line.at[from];
-      out.push(b?along(line,a,b,Math.min(1,left/2)):[a.x,a.y,a.h]);
+      if(eta>(before.length?4:0)||!line.at[id])continue;
+      out.push({id,due,n,back:before.find(u=>etas[u])??before[0]});
     }
   }
   return out;
 }
+function whereNow(line,{id,due,n,back},now){    // [leg, fraction of it covered]
+  const ahead=a=>line.next[a].find(v=>n[v]<n[a]&&line.at[v]);
+  const behind=a=>a===id?back:line.next[a].find(u=>n[u]>n[a]&&line.at[u]);
+  let t=(now-due)/1000,a=id;
+  if(t<0){                                      // still on the way to the station it is due at
+    for(let u=behind(a);u;u=behind(a)){
+      const g=leg(line,u,a),run=seconds(g);
+      if(-t<=run)return[g,1+t/run];
+      t+=run+DWELL;a=u;
+      if(t>=0)return[g,0];
+    }
+    const v=ahead(a);
+    return v?[leg(line,a,v),0]:null;
+  }
+  let last=back?leg(line,back,a):null;          // past it: wait at the platform, then carry on
+  for(;;){
+    const v=ahead(a);
+    if(!v)return last?[last,1]:null;
+    const g=leg(line,a,v),run=seconds(g);
+    if(t<DWELL)return[g,0];
+    t-=DWELL;
+    if(t<run)return[g,t/run];
+    t-=run;a=v;last=g;
+  }
+}
 let computed=0;
 function drawLive(){
-  const stale=performance.now()-computed>500;
-  if(stale)computed=performance.now();
+  const recount=performance.now()-computed>500;
+  if(recount)computed=performance.now();
+  const now=Date.now();
   for(const line of liveLines){
-    const g=groups[line.id];
-    if(stale){
-      const where=live&&showTrains?positions(line):[];
-      while(line.cars.length<where.length){
-        const color=new THREE.Color(g.mat.color);
-        const m=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color:0xffffff}));
-        const halo=new THREE.Mesh(car,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,depthWrite:false}));
-        halo.scale.setScalar(1.9);m.add(halo);g.g.add(m);line.cars.push(m);
-      }
-      line.cars.forEach((m,i)=>{m.visible=i<where.length;m.userData.at=where[i]});
+    if(recount)line.trains=showTrains?positions(line):[];
+    for(const train of line.trains){
+      const at=whereNow(line,train,now);
+      if(!at)continue;
+      const [g,f]=at;
+      drawTrain(line.id,g.path,g.len,g.from+(g.to-g.from)*f,g.to>g.from?1:-1);
     }
-    for(const m of line.cars)if(m.visible){const [x,y,h]=m.userData.at;m.position.set(x,yOf(h),-y);m.scale.setScalar(dotSize*.9)}
   }
 }
 function wanted(){                             // the one system being looked at
@@ -572,9 +633,8 @@ const find=exact=>{
 $('search').oninput=()=>find(true);
 $('search').onkeydown=e=>{if(e.key==='Enter')find(false)};
 const flip=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',on);fn(on)};
-const simulated=()=>{for(const t of trains)t.m.visible=showTrains&&!live};
-flip('tTrains',on=>{showTrains=on;simulated();computed=0;tickLive()});
-flip('tLive',on=>{live=on;simulated();computed=0;if(on)tickLive();else $('liveinfo').textContent=''});
+flip('tTrains',on=>{showTrains=on;computed=0;tickLive()});
+flip('tLive',on=>{live=on;computed=0;if(on)tickLive();else $('liveinfo').textContent=''});
 flip('tLabels',on=>showLabels=on);
 flip('tGround',on=>{ground.visible=on;grid.visible=on});
 flip('tTop',on=>{top=on;if(on)setStreet(false);fly(controls.target.clone(),camera.position.distanceTo(controls.target))});
@@ -606,17 +666,15 @@ renderer.setAnimationLoop(()=>{
   for(const a of held.values())step(a,dt);
   controls.update();
   sizeDots();
+  for(const g of Object.values(groups))for(const m of g.fleet)m.count=0;
   if(showTrains&&!live)for(const t of trains){
     t.at=(t.at+dt*.35)%(2*t.total);                  // out and back
-    const d=t.at<t.total?t.at:2*t.total-t.at;
-    let lo=0,hi=t.len.length-1;
-    while(hi-lo>1){const mid=(lo+hi)>>1;t.len[mid]<=d?lo=mid:hi=mid}
-    const a=t.path[lo],b=t.path[hi],k=(d-t.len[lo])/((t.len[hi]-t.len[lo])||1);
-    t.m.position.set(a[0]+(b[0]-a[0])*k,yOf(a[2]+(b[2]-a[2])*k),-(a[1]+(b[1]-a[1])*k));
-    t.m.scale.setScalar(dotSize*.8);
+    const out=t.at<t.total;
+    drawTrain(t.id,t.path,t.len,out?t.at:2*t.total-t.at,out?1:-1);
   }
+  if(live)drawLive();
+  for(const g of Object.values(groups))for(const m of g.fleet)m.instanceMatrix.needsUpdate=true;
   if(here){meDot.scale.setScalar(dotSize*1.5);meRim.scale.setScalar(dotSize*(2.3+.3*Math.sin(clock.elapsedTime*3)))}
-  drawLive();
   if(selected){marker.scale.setScalar(dotSize*2.4);marker.quaternion.copy(camera.quaternion)}
   renderer.render(scene,camera);
   drawLabels();

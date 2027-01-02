@@ -7,7 +7,7 @@ Used by [Mountain View through time](../../mountain-view-through-time/), where i
 - `history-map.js`: defines `HistoryMap.start(city)`, `HistoryMap.projector(west, north, unitsPerDegree)` (its `.back` goes from map units to latitude and longitude), and `HistoryMap.spoken` and `HistoryMap.clip`, which the recorder uses
 - `history-map.css`: the look
 - `tools/`: scripts that work on any map. Run them from the repo root:
-  - `node shared/history-map/tools/export_data.js taipei-through-time` writes readable lists to the map's `data/` folder. It stops if a story, place or line names a source or shape that does not exist, or if two places share an id. Run it after every change to a map's content.
+  - `node shared/history-map/tools/export_data.js taipei-through-time` writes readable lists to the map's `data/` folder. It stops if a story, place or line names a source or shape that does not exist, or if two places share an id. Run it after every change to a map's content. A map can add lists of its own in `tools/extra_data.js`, as Taipei does for migration and pictures.
   - `tools/narrate.mjs` records the stories with Kokoro. See Narration below.
 
 There is no build step. A change here reaches every map that uses it, so check each of them before pushing.
@@ -69,7 +69,7 @@ outlines: [{
 
 ### Other settings
 
-Optional: `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
+Optional: `sheetBox` (where the old maps sit, if they cover only part of the frame), `sheetShift` (`{1899: [26, -32]}` moves one old map to line it up, in map units), `peopleExtra(api, cite)` (HTML under the population chart), `pop.other` with `pop2` on each step (a second place on the chart, dashed), `then` (older city limits), `hoods`, `streetsUrl`, `placesUrl`, `elev`, `streetInfo`, `streetWay`, `spotsExtra`, `spotShape`, `roadName`, `until`, `agri`, `defs`, `keyExtra`, `alwaysNamed`, `mainRoad`, `pinNamesFrom`.
 
 For drawings of your own, `extras(api)`, `waysExtra(api)` and `waterExtra(api)` return SVG. `api` gives the current state (`i`, `on`, `sel`, `mode`, `k`, `G`) and a few helpers. Give a shape `data-mark="id"` to open a place, or `data-x="kind:3"` to open `cards.kind(3)`.
 

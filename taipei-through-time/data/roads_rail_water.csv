@@ -1,5 +1,6 @@
 id,name,local_name,kind,from,to,basis,notes,sources
-city,City limits today,臺北市界,city,1700s,2020s,A,"Today’s boundary, drawn in every period for comparison. It took this shape in 1968, when six districts joined. It is traced by eye, and its eastern and southern corners run off this map.",osm hist
+city,Outer edge of New Taipei today,新北市界,city,1700s,2020s,A,"Today’s outer boundary of Taipei and New Taipei together, drawn in every period for comparison. Land outside it is faded.",osm ntc
+tpcity,Taipei city limits today,臺北市界,city,1700s,2020s,A,"Today’s boundary of Taipei City, which took this shape in 1968, when six towns joined. Everything around it is New Taipei.",osm hist
 wall,Taipei city wall,臺北城牆,wall,1880s,1890s,D,"Built between 1882 and 1884, with five gates. Demolition began in 1900 and was almost finished by the end of 1904, so it is drawn for the 1880s and 1890s. Today’s Zhonghua, Zhongxiao West, Zhongshan South and Aiguo West roads follow its line.",walls zhwall u1904
 zsn,Zhongshan North Road,中山北路,art,1900s,2020s,D,"The road to the Taiwan Grand Shrine, which opened in 1901. Officials and imperial envoys used it, and Crown Prince Hirohito drove along it in 1923.",shrroad shrine u1904
 ring,Ring boulevards,三線路,art,1900s,2020s,D,"Laid out where the city wall had stood and finished in 1909, with three lanes divided by trees. Now Zhonghua, Zhongxiao West, Zhongshan South and Aiguo West roads.",zhwall u1904
@@ -36,3 +37,18 @@ o,Zhonghe–Xinlu line,中和新蘆線,metro,1990s,2020s,D,"Zhonghe opened on 24
 bl,Bannan line,板南線,metro,1990s,2020s,D,"Longshan Temple to City Hall opened on 24 December 1999. Both ends were extended in 2000, and Nangang opened in December 2008.",mrtdates metro osm
 y,Circular line,環狀線,metro,2020s,2020s,D,Opened on 31 January 2020. Most of it is in New Taipei.,metro osm
 canal,Xinsheng canal,堀川,water,1930s,1960s,A,"A long drainage canal, drawn in blue on the 1945 plan. Xinsheng Road runs over it today. When each part was covered is not certain.",u1945 a1974
+west,West Coast railway,縱貫線,rail,1890s,2020s,A,"The main line south-west through Banqiao, Shulin and Yingge, and east through Xizhi to Keelung. Drawn on today’s route, which differs in places from the line of the 1890s.",hist tms osm
+yilanl,Yilan line,宜蘭線,rail,1920s,2020s,D,"Built from 1917 and finished in 1924, up the Keelung River and round the northeast coast.",yilan osm
+pingxil,Pingxi line,平溪線,rail,1920s,2020s,D,Opened in 1921 to carry coal out of the valley. When the mines closed in the 1980s residents fought to keep it.,pingxi osm
+shenaol,Shen’ao line,深澳線,rail,1970s,2020s,A,"A short coast branch from Ruifang. No opening date was checked, so the first period shown is an estimate.",osm
+hsr,High-speed rail,高速鐵路,rail,2000s,2020s,D,High-speed trains reached Taipei main station in March 2007.,tms osm
+fwy3,Freeway 3,國道三號,fwy,1990s,2020s,A,The second north–south freeway. It is shown from the 1990s; exact opening dates of each part were not checked.,osm xdian
+fwy5,Freeway 5,國道五號,fwy,2000s,2020s,A,Through the mountains towards Yilan. The first period shown is an estimate.,osm
+p1,Provincial Highway 1,台1線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+p2,Provincial Highway 2,台2線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+p3,Provincial Highway 3,台3線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+p9,Provincial Highway 9,台9線,art,1970s,2020s,A,A main road on today’s map. Older roads ran along much of it; it is shown from the 1970s because its history was not traced.,osm
+airport,Taoyuan Airport line,機場捷運,metro,2010s,2020s,D,Opened in March 2017.,xzhuang osm
+danhail,Danhai light rail,淡海輕軌,metro,2010s,2020s,D,The first part opened in December 2018 and a second in November 2020.,danhai osm
+ankengl,Ankeng light rail,安坑輕軌,metro,2020s,2020s,D,Opened in February 2023.,ankeng osm
+sanyingl,Sanying line,三鶯線,metro,2020s,2020s,D,"Opened on 30 June 2026, to Sanxia and Yingge.",sanying osm

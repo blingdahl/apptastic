@@ -2,7 +2,7 @@
 // Run from the repo root: node shared/history-map/tools/export_data.js mountain-view-through-time
 const fs=require('fs'),path=require('path'),folder=process.argv[2];
 if(!folder){console.error('Which map? For example: node '+path.relative('',__filename)+' taipei-through-time');process.exit(2)}
-const{city}=require('./load.js')(folder),{STEPS,ROUTES,MARKS,SRC,GEO}=city,dec=i=>STEPS[i]?STEPS[i].d:'';
+const{city,read}=require('./load.js')(folder),{STEPS,ROUTES,MARKS,SRC,GEO}=city,dec=i=>STEPS[i]?STEPS[i].d:'';
 const json=f=>f?JSON.parse(fs.readFileSync(path.join(folder,f),'utf8')):null,streets=json(city.streetsUrl),spots=json(city.placesUrl);
 // ---------- check ----------
 const ids=new Set(SRC.map(s=>s[0])),used=new Set(),bad=[],need=(where,list)=>{for(const x of list||[]){used.add(x);if(!ids.has(x))bad.push(where+': no source called '+x)}};
@@ -12,6 +12,8 @@ for(const r of ROUTES){need(r.n,r.r);if(r.k!=='city')for(const g of r.seg)if(!GE
 for(const h of city.hoods||[])need(h[0],h[3]);for(const s of spots||[])need(s[1],s[7]);
 const marks=new Set(MARKS.map(m=>m.id));for(const o of city.outlines||[])if(!marks.has(o.mark))bad.push('outline for a place that is not there: '+o.mark);
 const twice=list=>list.filter((x,i)=>list.indexOf(x)!==i);for(const x of twice(MARKS.map(m=>m.id)))bad.push('two places share the id '+x);
+// A map can add lists of its own in tools/extra_data.js: check() runs here, write() at the end.
+const own=path.resolve(folder,'tools/extra_data.js'),extra=fs.existsSync(own)?require(own):null;if(extra)extra.check({city,read,need,bad,folder});
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}
 // ---------- write ----------
 fs.mkdirSync(path.join(folder,'data'),{recursive:true});
@@ -25,5 +27,6 @@ csv('sources.csv',['id','title','url','note'],SRC);
 if(streets){const first=new Map();for(const[n,f,found,,t]of streets){if(!n||t===4)continue;const o=first.get(n);if(!o||f<o[0])first.set(n,[f,found])}
   csv('streets.csv',['name','first_drawn','seen_on_a_survey_sheet'],[...first].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,[f,s]])=>[n,dec(f),s?'yes':'no']))}
 if(spots)csv('parks_and_schools.csv',['kind','name','shown_from','lat','lon','basis','how_dated'],spots.map(([k,n,f,q,,w,b])=>[k,n,dec(f),...latlon(q),b,w]));
+if(extra)extra.write({city,read,csv});
 console.log(`${MARKS.length} places, ${ROUTES.length} lines, ${SRC.length} sources`);
 const same=twice([...SRC.map(s=>s[0])]),idle=[...ids].filter(x=>!used.has(x));if(same.length)console.log('sources listed twice:',same.join(' '));if(idle.length)console.log('sources not found in any story, place, line or area (the page may still use them in code):',idle.join(' '));

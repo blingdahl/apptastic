@@ -1,0 +1,43 @@
+city,place,came_from,went_to
+Taipei,Nantou,378,425
+Taipei,Chiayi City,290,364
+Taipei,Chiayi County,347,461
+Taipei,Keelung,1601,2790
+Taipei,Yilan,1451,2753
+Taipei,Pingtung,514,538
+Taipei,Changhua,848,823
+Taipei,New Taipei,29506,56772
+Taipei,Hsinchu City,886,1169
+Taipei,Hsinchu County,917,1561
+Taipei,Taoyuan,4751,10688
+Taipei,Penghu,199,167
+Taipei,Taichung,2798,4701
+Taipei,Tainan,1582,2134
+Taipei,Taitung,327,366
+Taipei,Hualien,621,700
+Taipei,Miaoli,584,932
+Taipei,Lienchiang (Matsu),94,69
+Taipei,Kinmen,493,287
+Taipei,Yunlin,693,641
+Taipei,Kaohsiung,2326,3021
+New Taipei,Nantou,855,835
+New Taipei,Chiayi City,539,546
+New Taipei,Chiayi County,1108,1169
+New Taipei,Keelung,3097,3790
+New Taipei,Yilan,2569,3868
+New Taipei,Pingtung,1174,1148
+New Taipei,Changhua,2060,1526
+New Taipei,Hsinchu City,1105,1256
+New Taipei,Hsinchu County,1323,2158
+New Taipei,Taoyuan,13670,23442
+New Taipei,Penghu,505,402
+New Taipei,Taichung,4521,6056
+New Taipei,Taipei,56772,29506
+New Taipei,Tainan,2345,2900
+New Taipei,Taitung,803,805
+New Taipei,Hualien,1437,1435
+New Taipei,Miaoli,1279,1725
+New Taipei,Lienchiang (Matsu),352,194
+New Taipei,Kinmen,2136,787
+New Taipei,Yunlin,2315,1939
+New Taipei,Kaohsiung,3684,3844

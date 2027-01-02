@@ -31,6 +31,8 @@ def chains(ways):
     return out
 osm=json.load(open('wide/creeks_osm.json'))['elements']
 G=dict(tr);segs={}
+# traced off the 1899 sheet, which sits (-26,+32) from today's coordinates (see shift99.py)
+for k in [k for k in G if k.endswith(('99','99a','99b'))]: G[k]=[[x+26,y-32] for x,y in G[k]]
 for key,names in (('stevens',('Stevens Creek',)),('perm',('Permanente Creek','Permanente Diversion Channel'))):
     segs[key]=[]
     for n,c in enumerate(chains([w for w in osm if w['tags']['name'] in names])):
